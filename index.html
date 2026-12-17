@@ -47,6 +47,7 @@ footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem;
   <button class="tab" onclick="openTab('qr',this)">📱 صانع QR</button>
   <button class="tab" onclick="openTab('pass',this)">🔐 كلمة مرور</button>
   <button class="tab" onclick="openTab('text',this)">📝 عداد النصوص</button>
+  <button class="tab" onclick="openTab('prank',this)">🎭 صانع المقالب</button>
 </div>
 <main>
   <div id="fancy" class="tool-box active">
@@ -123,7 +124,26 @@ footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem;
       <div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div>
     </div>
   </div>
+  <div id="prank" class="tool-box">
+    <h2>🎭 صانع روابط المقالب (شاشة التهكير الوهمية)</h2>
+    <p class="desc">اكتب اسم صديقك والرسالة المضحكة التي ستظهر له بعد انتهاء المقلب، ثم انسخ الرابط وأرسله له!</p>
+    <input type="text" id="pr-name" placeholder="اسم صديقك (مثال: محمد)">
+    <textarea id="pr-msg" rows="3" placeholder="رسالتك بعد انكشاف المقلب (مثال: تعيش وتاكل غيرها يا بطل 😂)"></textarea>
+    <button class="btn" style="background:#ef4444;" onclick="makePrank()">إنشاء رابط المقلب</button>
+    <div id="pr-res" class="result-area" style="display:none;">
+      <p id="pr-link" style="word-break:break-all;color:#f87171;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p>
+      <button class="btn btn-green" onclick="copyRaw(document.getElementById('pr-link').innerText,this)">نسخ رابط المقلب</button>
+    </div>
+  </div>
 </main>
+<div id="prank-screen" style="display:none;position:fixed;inset:0;background:#000;color:#0f0;z-index:9999;padding:25px;font-family:monospace;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+  <div id="pr-logs" style="text-align:left;direction:ltr;width:100%;max-width:500px;font-size:0.95rem;line-height:1.6;"></div>
+  <div id="pr-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;font-family:system-ui,sans-serif;">
+    <h1 style="font-size:2.5rem;margin-bottom:10px;">😂 مقلب!</h1>
+    <h3 id="pr-show-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3>
+    <button class="btn" onclick="location.href=location.pathname">ادخل للموقع الرئيسي</button>
+  </div>
+</div>
 <footer>صُنع بحب بواسطة أحمد © 2026</footer>
 <script>
 let sTag=document.createElement('script');
@@ -216,6 +236,47 @@ function countText(){
   document.getElementById('c-words').innerText=w;document.getElementById('c-chars').innerText=t.length;document.getElementById('c-time').innerText=Math.ceil(w/200);
 }
 function copyRaw(txt,btn){navigator.clipboard.writeText(txt);let o=btn.innerText;btn.innerText='تم النسخ ✓';setTimeout(()=>btn.innerText=o,1500);}
+
+function makePrank(){
+  let n=document.getElementById("pr-name").value.trim()||"صديقي";
+  let m=document.getElementById("pr-msg").value.trim()||"تعيش وتاكل غيرها 😂";
+  let data=btoa(unescape(encodeURIComponent(JSON.stringify({n:n,m:m}))));
+  let url=location.origin+location.pathname+"?p="+data;
+  document.getElementById("pr-link").innerText=url;
+  document.getElementById("pr-res").style.display="block";
+}
+(function checkPrank(){
+  let params=new URLSearchParams(location.search);
+  let p=params.get("p");
+  if(!p)return;
+  try{
+    let obj=JSON.parse(decodeURIComponent(escape(atob(p))));
+    let scr=document.getElementById("prank-screen");
+    let logs=document.getElementById("pr-logs");
+    scr.style.display="flex";
+    let lines=[
+      "> Connecting to device of ["+obj.n+"]...",
+      "> Bypassing security firewall... [OK]",
+      "> Accessing Gallery & WhatsApp messages... [100%]",
+      "> Uploading data to public server...",
+      "<span style='color:#ef4444;font-weight:bold;font-size:1.2rem;'>⚠️ WARNING: SYSTEM COMPROMISED! ⚠️</span>"
+    ];
+    let idx=0;
+    let iv=setInterval(()=>{
+      if(idx<lines.length){
+        logs.innerHTML+=lines[idx]+"<br><br>";
+        idx++;
+      }else{
+        clearInterval(iv);
+        setTimeout(()=>{
+          logs.style.display="none";
+          document.getElementById("pr-show-msg").innerText=obj.m;
+          document.getElementById("pr-reveal").style.display="block";
+        },1800);
+      }
+    },850);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
