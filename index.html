@@ -280,10 +280,11 @@ function revealPrank(msg){
       },800);
     }
     else if(obj.t==="run"){
+      window.currentPrankMsg = "كنت متأكد إنك رح توافق! 😂\n" + obj.m;
       stg.innerHTML=`<h2 style="margin-bottom:25px;font-size:1.6rem;">يا ${obj.n}.. جاوب بصراحة 👇</h2>
       <p style="font-size:1.3rem;color:#60a5fa;margin-bottom:30px;">${obj.q}</p>
       <div style="display:flex;gap:15px;justify-content:center;align-items:center;min-height:120px;">
-        <button class="btn btn-green" style="font-size:1.2rem;padding:14px 30px;" onclick="revealPrank('كنت متأكد إنك رح توافق! 😂\n'+decodeURIComponent('${encodeURIComponent(obj.m)}'))">نعم أكيد 😍</button>
+        <button class="btn btn-green" style="font-size:1.2rem;padding:14px 30px;" onclick="revealPrank(window.currentPrankMsg)">نعم أكيد 😍</button>
         <button id="run-btn" class="btn" style="background:#ef4444;font-size:1.1rem;padding:12px 24px;transition:0.15s;" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا مستحيل ❌</button>
       </div>`;
     }
