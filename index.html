@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموقع الرسمي | الإبداع الرقمي</title>
+<style>
+:root {
+  --bg: #07090e;
+  --surface: #111622;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #3b82f6;
+  --secondary: #8b5cf6;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+/* شريط التنقل */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(7, 9, 14, 0.8); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 15px 5%;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-size: 1.3rem; font-weight: 800; background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: 0.3s; }
+.nav-links a:hover { color: #fff; }
+
+/* الواجهة الرئيسية Hero */
+.hero {
+  min-height: 95vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 100px 20px 60px; position: relative;
+}
+.hero::before {
+  content: ''; position: absolute; width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%);
+  top: 15%; z-index: -1; filter: blur(40px);
+}
+.badge {
+  background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #60a5fa; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; margin-bottom: 20px;
+}
+.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; max-width: 800px; line-height: 1.2; margin-bottom: 20px; }
+.hero h1 span { background: linear-gradient(90deg, #60a5fa, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: var(--muted); max-width: 600px; font-size: 1.05rem; margin-bottom: 30px; }
+.btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+.btn {
+  padding: 12px 28px; border-radius: 12px; font-weight: 600; text-decoration: none;
+  transition: 0.3s; cursor: pointer; border: none; font-size: 1rem;
+}
+.btn-primary { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: #fff; box-shadow: 0 4px 20px rgba(59,130,246,0.35); }
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
+.btn-outline { background: var(--surface); color: #fff; border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); }
+
+/* الأقسام */
+section { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+.sec-title { text-align: center; margin-bottom: 50px; }
+.sec-title h2 { font-size: 2rem; margin-bottom: 10px; }
+.sec-title p { color: var(--muted); }
+
+/* بطاقات الخدمات */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 28px; transition: 0.3s; position: relative; overflow: hidden;
+}
+.card:hover { transform: translateY(-5px); border-color: rgba(139, 92, 246, 0.4); }
+.icon {
+  width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.15);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px;
+}
+.card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+/* الإحصائيات */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+  padding: 40px 20px; text-align: center; margin: 40px 5%;
+}
+.stat h3 { font-size: 2.2rem; color: #60a5fa; font-weight: 800; }
+.stat p { color: var(--muted); font-size: 0.9rem; }
+
+/* نموذج التواصل */
+.contact-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+  padding: 35px; max-width: 600px; margin: 0 auto;
+}
+.form-group { margin-bottom: 16px; }
+.form-group input, .form-group textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  color: #fff; padding: 14px; border-radius: 12px; font-size: 1rem; outline: none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+#toast {
+  display: none; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981;
+  color: #34d399; padding: 12px; border-radius: 10px; text-align: center; margin-top: 15px;
+}
+
+footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ منصتي الرقمية</div>
+  <div class="nav-links">
+    <a href="#services">الخدمات</a>
+    <a href="#stats">الإنجازات</a>
+    <a href="#contact">تواصل معنا</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">✨ تصميم عصري متكامل</div>
+  <h1>نبني المستقبل الرقمي <span>بأفكار مبتكرة</span> وتصميم استثنائي</h1>
+  <p>منصة متكاملة لعرض المشاريع، الخدمات التقنية، والأفكار الإبداعية بأعلى معايير السرعة والجمال البصري.</p>
+  <div class="btns">
+    <a href="#services" class="btn btn-primary">استكشف الخدمات</a>
+    <a href="#contact" class="btn btn-outline">تواصل الآن</a>
+  </div>
+</div>
+
+<section id="services">
+  <div class="sec-title">
+    <h2>ماذا نقدم؟</h2>
+    <p>حلول رقمية مصممة بعناية لتناسب طموحاتك</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>أداء فائق السرعة</h3>
+      <p>تصميم خفيف وسريع الاستجابة يعمل بسلاسة تامة على جميع الهواتف الذكية والشاشات.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>واجهات عصرية</h3>
+      <p>ألوان داكنة مريحة للعين مع تأثيرات ضوئية وتدرجات لونية تمنح موقعك هوية فريدة.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>بنية مرنة وقابلة للتطوير</h3>
+      <p>كود نظيف ومنظم يمكنك تعديله بسهولة وإضافة أقسام أو صفحات جديدة في أي وقت.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stats" id="stats">
+  <div class="stat"><h3>+150</h3><p>مشروع منجز</p></div>
+  <div class="stat"><h3>99%</h3><p>رضا العملاء</p></div>
+  <div class="stat"><h3>24/7</h3><p>دعم متواصل</p></div>
+</div>
+
+<section id="contact">
+  <div class="sec-title">
+    <h2>تواصل معنا</h2>
+    <p>هل لديك فكرة مشروع؟ أرسل رسالتك وسنرد عليك قريباً</p>
+  </div>
+  <div class="contact-box">
+    <form onsubmit="event.preventDefault(); document.getElementById('toast').style.display='block'; this.reset();">
+      <div class="form-group"><input type="text" placeholder="الاسم الكامل" required></div>
+      <div class="form-group"><input type="email" placeholder="البريد الإلكتروني" required></div>
+      <div class="form-group"><textarea rows="4" placeholder="اكتب تفاصيل رسالتك هنا..." required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الرسالة</button>
+      <div id="toast">✓ تم إرسال رسالتك بنجاح!</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2026 | تم التصميم والبرمجة على الهاتف
+</footer>
+
+</body>
+</html>
