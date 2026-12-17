@@ -3,177 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الموقع الرسمي | الإبداع الرقمي</title>
+<title>صندوق الأدوات الذكية | Smart Tools</title>
 <style>
 :root {
-  --bg: #07090e;
-  --surface: #111622;
-  --border: rgba(255, 255, 255, 0.08);
+  --bg: #090d16;
+  --card: #111827;
+  --border: #1f2937;
   --primary: #3b82f6;
-  --secondary: #8b5cf6;
-  --text: #f8fafc;
-  --muted: #94a3b8;
+  --accent: #10b981;
+  --text: #f9fafb;
+  --muted: #9ca3af;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-
-/* شريط التنقل */
-nav {
-  position: fixed; top: 0; width: 100%; z-index: 100;
-  background: rgba(7, 9, 14, 0.8); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border); padding: 15px 5%;
-  display: flex; justify-content: space-between; align-items: center;
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+header {
+  background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border); padding: 16px 5%;
+  display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50;
 }
-.logo { font-size: 1.3rem; font-weight: 800; background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.nav-links { display: flex; gap: 20px; }
-.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: 0.3s; }
-.nav-links a:hover { color: #fff; }
-
-/* الواجهة الرئيسية Hero */
-.hero {
-  min-height: 95vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  text-align: center; padding: 100px 20px 60px; position: relative;
+.logo { font-size: 1.25rem; font-weight: 800; color: #60a5fa; display: flex; align-items: center; gap: 8px; }
+.tabs {
+  display: flex; gap: 8px; overflow-x: auto; padding: 15px 5%;
+  max-width: 900px; width: 100%; margin: 0 auto; scrollbar-width: none;
 }
-.hero::before {
-  content: ''; position: absolute; width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%);
-  top: 15%; z-index: -1; filter: blur(40px);
+.tab {
+  background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  padding: 10px 18px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+  font-weight: 600; font-size: 0.9rem; transition: 0.2s;
 }
-.badge {
-  background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #60a5fa; padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; margin-bottom: 20px;
+.tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+main { flex: 1; max-width: 900px; width: 100%; margin: 10px auto 40px; padding: 0 5%; }
+.tool-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 25px; display: none; animation: fade 0.25s ease;
 }
-.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; max-width: 800px; line-height: 1.2; margin-bottom: 20px; }
-.hero h1 span { background: linear-gradient(90deg, #60a5fa, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.hero p { color: var(--muted); max-width: 600px; font-size: 1.05rem; margin-bottom: 30px; }
-.btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+.tool-box.active { display: block; }
+h2 { font-size: 1.35rem; margin-bottom: 8px; }
+p.desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+input, textarea, select {
+  width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff;
+  padding: 12px 15px; border-radius: 12px; font-size: 1rem; margin-bottom: 14px; outline: none;
+}
+input:focus, textarea:focus { border-color: var(--primary); }
 .btn {
-  padding: 12px 28px; border-radius: 12px; font-weight: 600; text-decoration: none;
-  transition: 0.3s; cursor: pointer; border: none; font-size: 1rem;
+  background: var(--primary); color: #fff; border: none; padding: 12px 22px;
+  border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
 }
-.btn-primary { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: #fff; box-shadow: 0 4px 20px rgba(59,130,246,0.35); }
-.btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
-.btn-outline { background: var(--surface); color: #fff; border: 1px solid var(--border); }
-.btn-outline:hover { border-color: var(--primary); }
-
-/* الأقسام */
-section { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
-.sec-title { text-align: center; margin-bottom: 50px; }
-.sec-title h2 { font-size: 2rem; margin-bottom: 10px; }
-.sec-title p { color: var(--muted); }
-
-/* بطاقات الخدمات */
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-  padding: 28px; transition: 0.3s; position: relative; overflow: hidden;
+.btn:hover { opacity: 0.9; }
+.btn-green { background: var(--accent); }
+.result-area {
+  margin-top: 20px; padding: 15px; background: var(--bg); border: 1px dashed var(--border);
+  border-radius: 12px; text-align: center;
 }
-.card:hover { transform: translateY(-5px); border-color: rgba(139, 92, 246, 0.4); }
-.icon {
-  width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.15);
-  display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px;
-}
-.card h3 { font-size: 1.25rem; margin-bottom: 10px; }
-.card p { color: var(--muted); font-size: 0.95rem; }
-
-/* الإحصائيات */
-.stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-  padding: 40px 20px; text-align: center; margin: 40px 5%;
-}
-.stat h3 { font-size: 2.2rem; color: #60a5fa; font-weight: 800; }
-.stat p { color: var(--muted); font-size: 0.9rem; }
-
-/* نموذج التواصل */
-.contact-box {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-  padding: 35px; max-width: 600px; margin: 0 auto;
-}
-.form-group { margin-bottom: 16px; }
-.form-group input, .form-group textarea {
-  width: 100%; background: var(--bg); border: 1px solid var(--border);
-  color: #fff; padding: 14px; border-radius: 12px; font-size: 1rem; outline: none;
-}
-.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
-#toast {
-  display: none; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981;
-  color: #34d399; padding: 12px; border-radius: 10px; text-align: center; margin-top: 15px;
-}
-
-footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+.stat-card { background: var(--bg); padding: 15px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+.stat-card h3 { color: #60a5fa; font-size: 1.5rem; }
+.stat-card span { color: var(--muted); font-size: 0.8rem; }
+footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+@keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="logo">⚡ منصتي الرقمية</div>
-  <div class="nav-links">
-    <a href="#services">الخدمات</a>
-    <a href="#stats">الإنجازات</a>
-    <a href="#contact">تواصل معنا</a>
-  </div>
-</nav>
+<header>
+  <div class="logo">🛠️ صندوق الأدوات الذكية</div>
+  <span style="font-size: 0.8rem; color: var(--muted);">مجاني وسريع</span>
+</header>
 
-<div class="hero">
-  <div class="badge">✨ تصميم عصري متكامل</div>
-  <h1>نبني المستقبل الرقمي <span>بأفكار مبتكرة</span> وتصميم استثنائي</h1>
-  <p>منصة متكاملة لعرض المشاريع، الخدمات التقنية، والأفكار الإبداعية بأعلى معايير السرعة والجمال البصري.</p>
-  <div class="btns">
-    <a href="#services" class="btn btn-primary">استكشف الخدمات</a>
-    <a href="#contact" class="btn btn-outline">تواصل الآن</a>
-  </div>
+<div class="tabs">
+  <button class="tab active" onclick="openTab('qr', this)">📱 صانع QR</button>
+  <button class="tab" onclick="openTab('wa', this)">💬 رابط واتساب</button>
+  <button class="tab" onclick="openTab('pass', this)">🔐 كلمة مرور</button>
+  <button class="tab" onclick="openTab('text', this)">📝 عداد النصوص</button>
 </div>
 
-<section id="services">
-  <div class="sec-title">
-    <h2>ماذا نقدم؟</h2>
-    <p>حلول رقمية مصممة بعناية لتناسب طموحاتك</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div class="icon">🚀</div>
-      <h3>أداء فائق السرعة</h3>
-      <p>تصميم خفيف وسريع الاستجابة يعمل بسلاسة تامة على جميع الهواتف الذكية والشاشات.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>واجهات عصرية</h3>
-      <p>ألوان داكنة مريحة للعين مع تأثيرات ضوئية وتدرجات لونية تمنح موقعك هوية فريدة.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🛡️</div>
-      <h3>بنية مرنة وقابلة للتطوير</h3>
-      <p>كود نظيف ومنظم يمكنك تعديله بسهولة وإضافة أقسام أو صفحات جديدة في أي وقت.</p>
+<main>
+  <!-- أداة 1: QR -->
+  <div id="qr" class="tool-box active">
+    <h2>توليد رمز QR فوري</h2>
+    <p class="desc">اكتب أي رابط أو نص لتحويله إلى رمز QR جاهز للمسح والحفظ</p>
+    <input type="text" id="qr-input" placeholder="https://example.com أو أي نص...">
+    <button class="btn" onclick="makeQR()">توليد الرمز</button>
+    <div id="qr-res" class="result-area" style="display:none;">
+      <img id="qr-img" src="" alt="QR Code" style="border-radius:10px; max-width:200px; background:#fff; padding:10px;">
+      <br><br>
+      <a id="qr-dl" class="btn btn-green" download="qrcode.png" style="text-decoration:none; display:inline-block;">تحميل الصورة</a>
     </div>
   </div>
-</section>
 
-<div class="stats" id="stats">
-  <div class="stat"><h3>+150</h3><p>مشروع منجز</p></div>
-  <div class="stat"><h3>99%</h3><p>رضا العملاء</p></div>
-  <div class="stat"><h3>24/7</h3><p>دعم متواصل</p></div>
-</div>
-
-<section id="contact">
-  <div class="sec-title">
-    <h2>تواصل معنا</h2>
-    <p>هل لديك فكرة مشروع؟ أرسل رسالتك وسنرد عليك قريباً</p>
+  <!-- أداة 2: واتساب -->
+  <div id="wa" class="tool-box">
+    <h2>صانع روابط واتساب المباشرة</h2>
+    <p class="desc">ابدأ محادثة واتساب مع أي رقم فوراً دون الحاجة لحفظه في جهات الاتصال</p>
+    <input type="tel" id="wa-num" placeholder="رقم الهاتف مع رمز الدولة (مثال: 9639xxxxxxxx)">
+    <input type="text" id="wa-msg" placeholder="الرسالة الترحيبية (اختياري)">
+    <button class="btn btn-green" onclick="makeWA()">إنشاء الرابط</button>
+    <div id="wa-res" class="result-area" style="display:none;">
+      <p id="wa-link" style="word-break:break-all; color:#60a5fa; margin-bottom:12px; direction:ltr;"></p>
+      <button class="btn" onclick="copyText('wa-link', this)">نسخ الرابط</button>
+      <a id="wa-open" href="#" target="_blank" class="btn btn-green" style="text-decoration:none; margin-right:8px;">فتح واتساب</a>
+    </div>
   </div>
-  <div class="contact-box">
-    <form onsubmit="event.preventDefault(); document.getElementById('toast').style.display='block'; this.reset();">
-      <div class="form-group"><input type="text" placeholder="الاسم الكامل" required></div>
-      <div class="form-group"><input type="email" placeholder="البريد الإلكتروني" required></div>
-      <div class="form-group"><textarea rows="4" placeholder="اكتب تفاصيل رسالتك هنا..." required></textarea></div>
-      <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الرسالة</button>
-      <div id="toast">✓ تم إرسال رسالتك بنجاح!</div>
-    </form>
+
+  <!-- أداة 3: كلمة مرور -->
+  <div id="pass" class="tool-box">
+    <h2>مولد كلمات المرور القوية</h2>
+    <p class="desc">أنشئ كلمة مرور عشوائية غير قابلة للتخمين لحماية حساباتك</p>
+    <select id="pass-len">
+      <option value="12">طول 12 حرف (قوية)</option>
+      <option value="16" selected>طول 16 حرف (قوية جداً)</option>
+      <option value="24">طول 24 حرف (فائقة الأمان)</option>
+    </select>
+    <button class="btn" onclick="makePass()">توليد كلمة مرور</button>
+    <div id="pass-res" class="result-area" style="display:none;">
+      <h3 id="pass-val" style="font-family:monospace; letter-spacing:1px; margin-bottom:12px; direction:ltr;"></h3>
+      <button class="btn btn-green" onclick="copyText('pass-val', this)">نسخ كلمة المرور</button>
+    </div>
   </div>
-</section>
 
-<footer>
-  جميع الحقوق محفوظة © 2026 | تم التصميم والبرمجة على الهاتف
-</footer>
+  <!-- أداة 4: عداد النصوص -->
+  <div id="text" class="tool-box">
+    <h2>محلل وعداد النصوص</h2>
+    <p class="desc">الصق أي مقال أو نص لحساب عدد الكلمات والحروف ووقت القراءة</p>
+    <textarea id="txt-area" rows="6" placeholder="اكتب أو الصق النص هنا..." oninput="countText()"></textarea>
+    <div class="stats-grid">
+      <div class="stat-card"><h3 id="c-words">0</h3><span>كلمة</span></div>
+      <div class="stat-card"><h3 id="c-chars">0</h3><span>حرف</span></div>
+      <div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div>
+    </div>
+  </div>
+</main>
 
+<footer>تم التطوير والنشر بواسطة أحمد © 2026</footer>
+
+<script>
+function openTab(id, el) {
+  document.querySelectorAll('.tool-box').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+function makeQR() {
+  let val = document.getElementById('qr-input').value.trim();
+  if (!val) return alert('الرجاء إدخال نص أو رابط');
+  let url = 'https://qrserver.com' + encodeURIComponent(val);
+  document.getElementById('qr-img').src = url;
+  document.getElementById('qr-dl').href = url;
+  document.getElementById('qr-res').style.display = 'block';
+}
+
+function makeWA() {
+  let num = document.getElementById('wa-num').value.replace(/[^0-9]/g, '');
+  let msg = document.getElementById('wa-msg').value.trim();
+  if (!num) return alert('الرجاء إدخال رقم الهاتف');
+  let url = 'https://wa.me' + num + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  document.getElementById('wa-link').innerText = url;
+  document.getElementById('wa-open').href = url;
+  document.getElementById('wa-res').style.display = 'block';
+}
+
+function makePass() {
+  let len = parseInt(document.getElementById('pass-len').value);
+  let chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_+';
+  let pass = '';
+  for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  document.getElementById('pass-val').innerText = pass;
+  document.getElementById('pass-res').style.display = 'block';
+}
+
+function countText() {
+  let txt = document.getElementById('txt-area').value;
+  let words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  document.getElementById('c-words').innerText = words;
+  document.getElementById('c-chars').innerText = txt.length;
+  document.getElementById('c-time').innerText = Math.ceil(words / 200);
+}
+
+function copyText(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  let old = btn.innerText;
+  btn.innerText = 'تم النسخ ✓';
+  setTimeout(() => btn.innerText = old, 1500);
+}
+</script>
 </body>
 </html>
