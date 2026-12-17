@@ -47,7 +47,10 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
 <body>
 <header>
   <div class="logo" onclick="goHome()">⚡ موقع أحمد المجاني</div>
-  <button id="home-btn" class="home-btn" onclick="goHome()">🏠 الرئيسية</button>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button id="edit-nick-btn" class="home-btn" style="border-color:#60a5fa;color:#60a5fa;" onclick="openNickModal()">✏️ اسمي</button>
+    <button id="home-btn" class="home-btn" onclick="goHome()">🏠 الرئيسية</button>
+  </div>
 </header>
 <div id="home-view">
   <h1 class="hero-title">مرحباً بك في موقع أحمد المجاني 100%</h1>
@@ -269,6 +272,14 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <h1 id="ov-title" style="font-size:2.2rem;margin-bottom:10px;">😂 مقلب!</h1><h3 id="ov-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3><button class="btn" onclick="location.href=location.pathname">ادخل لموقع أحمد الرئيسي</button>
   </div>
 </div>
+<div id="nick-modal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.92);z-index:9998;padding:25px;justify-content:center;align-items:center;text-align:center;">
+  <div style="background:#111827;border:2px solid #3b82f6;padding:25px;border-radius:20px;max-width:400px;width:100%;">
+    <h2 style="color:#60a5fa;margin-bottom:8px;">🎭 اختر اسمك المستعار</h2>
+    <p style="color:#9ca3af;font-size:0.88rem;margin-bottom:15px;">لن يظهر اسم حسابك الحقيقي في Google للآخرين؛ اكتب الاسم الذي تحب أن يراك به الجميع:</p>
+    <input type="text" id="modal-nick-in" placeholder="اكتب اسمك أو لقبك هنا..." onkeypress="if(event.key==='Enter') confirmModalNick()">
+    <button class="btn btn-green" style="width:100%;" onclick="confirmModalNick()">حفظ الاسم والمتابعة ✓</button>
+  </div>
+</div>
 <footer>جميع الحقوق محفوظة © 2026 | موقع أحمد المجاني 100%</footer>
 <script type="module">
 const cdn = 'https://www.gstatic.' + 'com/firebasejs/10.12.0/';
@@ -297,13 +308,17 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
     show("ngl-logged-out","none"); show("ngl-logged-in","block"); show("chat-logged-out","none"); show("chat-logged-in","block");
     show("nick-box","flex"); show("poll-logged-out","none"); show("poll-creator","block"); show("mf-logged-out","none"); show("mf-lobby","block");
-    document.getElementById("user-name").innerText = user.displayName || "مستخدم";
-    document.getElementById("chat-nick").value = localStorage.getItem("ahmad_nick") || user.displayName || "";
-    document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + user.uid + "&uname=" + encodeURIComponent(user.displayName || "صديقك");
+    show("edit-nick-btn","inline-block");
+    let savedNick = localStorage.getItem("ahmad_nick_" + user.uid);
+    if (!savedNick) {
+      document.getElementById("nick-modal").style.display = "flex";
+      savedNick = "عضو جديد";
+    }
+    window.applyNickEverywhere(savedNick);
     window.loadMessages(); window.startChatListener(); window.loadPolls();
   } else {
     show("ngl-logged-out","block"); show("ngl-logged-in","none"); show("chat-logged-out","block"); show("chat-logged-in","none");
-    show("nick-box","none"); show("poll-logged-out","block"); show("poll-creator","none"); show("mf-logged-out","block"); show("mf-lobby","none"); show("mf-room-view","none");
+    show("nick-box","none"); show("edit-nick-btn","none"); show("poll-logged-out","block"); show("poll-creator","none"); show("mf-logged-out","block"); show("mf-lobby","none"); show("mf-room-view","none");
     window.loadPolls();
   }
 });
@@ -323,7 +338,29 @@ window.sendAnonMsg = async (toUid) => {
   document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h2>✅ تم إرسال رسالتك المجهولة!</h2><br><button class="btn" onclick="location.href=location.pathname">العودة للموقع</button></div>`;
 };
 
-window.saveNick = () => { let v = document.getElementById("chat-nick").value.trim(); if(v){ localStorage.setItem("ahmad_nick", v); alert("تم حفظ الاسم: " + v); } };
+
+window.openNickModal = () => {
+  if (!currentUser) return;
+  document.getElementById("modal-nick-in").value = localStorage.getItem("ahmad_nick_" + currentUser.uid) || "";
+  document.getElementById("nick-modal").style.display = "flex";
+};
+window.confirmModalNick = () => {
+  if (!currentUser) return;
+  let val = document.getElementById("modal-nick-in").value.trim();
+  if (!val) return alert("يرجى كتابة اسم مستعار أولاً!");
+  localStorage.setItem("ahmad_nick_" + currentUser.uid, val);
+  document.getElementById("nick-modal").style.display = "none";
+  window.applyNickEverywhere(val);
+};
+window.applyNickEverywhere = (nick) => {
+  if (!currentUser) return;
+  document.getElementById("user-name").innerText = nick;
+  document.getElementById("chat-nick").value = nick;
+  document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + currentUser.uid + "&uname=" + encodeURIComponent(nick);
+};
+window.getNick = () => currentUser ? (localStorage.getItem("ahmad_nick_" + currentUser.uid) || "عضو") : "زائر";
+
+window.saveNick = () => { let v = document.getElementById("chat-nick").value.trim(); if(v && currentUser){ localStorage.setItem("ahmad_nick_" + currentUser.uid, v); window.applyNickEverywhere(v); alert("تم حفظ اسمك: " + v); } };
 window.addEmoji = (em) => { document.getElementById("chat-input").value += em; document.getElementById("chat-input").focus(); };
 window.setReply = (name, text) => { replyToObj = { name: name, text: text.substring(0, 40) }; document.getElementById("reply-txt").innerText = `رد على ${name}: "${replyToObj.text}"`; document.getElementById("reply-preview").style.display = "flex"; };
 window.cancelReply = () => { replyToObj = null; document.getElementById("reply-preview").style.display = "none"; };
