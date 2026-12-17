@@ -3,73 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة أحمد الشاملة | 10 أدوات وألعاب</title>
+<title>موقع أحمد المجاني 100%</title>
 <style>
-:root { --bg:#090d16; --card:#111827; --border:#1f2937; --primary:#3b82f6; --accent:#10b981; --purple:#8b5cf6; --orange:#f59e0b; --pink:#ec4899; --text:#f9fafb; --muted:#9ca3af; }
+:root { --bg:#070a12; --card:#111827; --border:#1f2937; --primary:#3b82f6; --accent:#10b981; --purple:#8b5cf6; --orange:#f59e0b; --pink:#ec4899; --red:#ef4444; --text:#f9fafb; --muted:#9ca3af; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; }
 body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
-header { background:rgba(17,24,39,0.92); border-bottom:1px solid var(--border); padding:16px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
-.logo { font-size:1.25rem; font-weight:800; color:#60a5fa; }
-.tabs { display:flex; gap:8px; overflow-x:auto; padding:15px 5%; max-width:950px; width:100%; margin:0 auto; scrollbar-width:none; }
-.tab { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:10px 16px; border-radius:12px; cursor:pointer; white-space:nowrap; font-weight:600; font-size:0.9rem; }
+header { background:rgba(17,24,39,0.92); border-bottom:1px solid var(--border); padding:15px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
+.logo { font-size:1.2rem; font-weight:800; color:#60a5fa; cursor:pointer; }
+.home-btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:7px 14px; border-radius:10px; cursor:pointer; font-size:0.85rem; display:none; }
+#home-view { flex:1; max-width:900px; width:100%; margin:0 auto; padding:40px 5%; text-align:center; }
+.hero-title { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:900; margin-bottom:10px; background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-sub { color:var(--muted); margin-bottom:35px; font-size:1rem; }
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; text-align:right; }
+.menu-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; cursor:pointer; transition:0.25s; }
+.menu-card:hover { transform:translateY(-4px); border-color:var(--primary); }
+.menu-card .ico { font-size:2.2rem; margin-bottom:12px; display:block; }
+.menu-card h3 { font-size:1.15rem; margin-bottom:6px; }
+.menu-card p { color:var(--muted); font-size:0.85rem; line-height:1.5; }
+.sec-view { display:none; flex:1; max-width:900px; width:100%; margin:15px auto 40px; padding:0 5%; }
+.tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:15px; scrollbar-width:none; }
+.tab { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:9px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; font-weight:600; font-size:0.88rem; }
 .tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
-main { flex:1; max-width:950px; width:100%; margin:10px auto 40px; padding:0 5%; }
-.tool-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:25px; display:none; }
+.tool-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px; display:none; }
 .tool-box.active { display:block; }
-h2 { font-size:1.35rem; margin-bottom:8px; }
-p.desc { color:var(--muted); font-size:0.9rem; margin-bottom:20px; }
-input, textarea, select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:12px 15px; border-radius:12px; font-size:1rem; margin-bottom:14px; outline:none; }
-.btn { background:var(--primary); color:#fff; border:none; padding:12px 22px; border-radius:12px; font-weight:600; cursor:pointer; font-size:0.95rem; }
-.btn-green { background:var(--accent); } .btn-purple { background:var(--purple); } .btn-orange { background:var(--orange); color:#000; } .btn-pink { background:var(--pink); }
-.result-area { margin-top:20px; padding:20px; background:var(--bg); border:1px dashed var(--border); border-radius:12px; text-align:center; }
-.fancy-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:12px 15px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; }
+h2 { font-size:1.3rem; margin-bottom:8px; }
+p.desc { color:var(--muted); font-size:0.88rem; margin-bottom:18px; line-height:1.5; }
+input, textarea, select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:12px 14px; border-radius:12px; font-size:0.95rem; margin-bottom:12px; outline:none; }
+.btn { background:var(--primary); color:#fff; border:none; padding:12px 20px; border-radius:12px; font-weight:600; cursor:pointer; font-size:0.92rem; }
+.btn-green { background:var(--accent); } .btn-purple { background:var(--purple); } .btn-orange { background:var(--orange); color:#000; } .btn-pink { background:var(--pink); } .btn-red { background:var(--red); }
+.result-area { margin-top:18px; padding:18px; background:var(--bg); border:1px dashed var(--border); border-radius:14px; text-align:center; }
+.fancy-item, .msg-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:12px 15px; border-radius:12px; border:1px solid var(--border); margin-bottom:10px; text-align:right; gap:10px; }
 .row-inputs { display:flex; gap:8px; margin-bottom:10px; } .row-inputs input { margin-bottom:0; }
-.xo-board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:300px; margin:20px auto; }
-.xo-cell { aspect-ratio:1; background:var(--bg); border:2px solid var(--border); border-radius:14px; font-size:2.5rem; font-weight:800; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.xo-board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:280px; margin:15px auto; }
+.xo-cell { aspect-ratio:1; background:var(--bg); border:2px solid var(--border); border-radius:14px; font-size:2.3rem; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; }
 .xo-cell.x { color:#60a5fa; } .xo-cell.o { color:#f472b6; }
-.score-bar { display:flex; justify-content:space-around; background:var(--bg); padding:12px; border-radius:12px; border:1px solid var(--border); max-width:300px; margin:0 auto; }
+.score-bar { display:flex; justify-content:space-around; background:var(--bg); padding:10px; border-radius:12px; border:1px solid var(--border); max-width:280px; margin:0 auto; }
 .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px; }
-.stat-card { background:var(--bg); padding:15px; border-radius:12px; text-align:center; border:1px solid var(--border); }
-.stat-card h3 { color:#60a5fa; font-size:1.5rem; } .stat-card span { color:var(--muted); font-size:0.8rem; }
-footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+.stat-card { background:var(--bg); padding:14px; border-radius:12px; text-align:center; border:1px solid var(--border); }
+.stat-card h3 { color:#60a5fa; font-size:1.4rem; }
+footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem; border-top:1px solid var(--border); }
 </style>
 </head>
 <body>
-<header><div class="logo">⚡ منصة أحمد الشاملة</div><span style="font-size:0.8rem;color:var(--muted);">10 أدوات وألعاب</span></header>
-<div class="tabs">
-  <button class="tab active" onclick="openTab('fancy',this)">✨ زخرفة الأسماء</button>
-  <button class="tab" onclick="openTab('wheel',this)">🎲 قرعة الأصحاب</button>
-  <button class="tab" onclick="openTab('xo',this)">🎮 لعبة X-O</button>
-  <button class="tab" onclick="openTab('truth',this)">🔥 صراحة وتحدي</button>
-  <button class="tab" onclick="openTab('gpa',this)">🎓 حاسبة المعدل</button>
-  <button class="tab" onclick="openTab('split',this)">💸 تقسيم الحساب</button>
-  <button class="tab" onclick="openTab('wa',this)">💬 رابط واتساب</button>
-  <button class="tab" onclick="openTab('qr',this)">📱 صانع QR</button>
-  <button class="tab" onclick="openTab('pass',this)">🔐 كلمة مرور</button>
-  <button class="tab" onclick="openTab('text',this)">📝 عداد النصوص</button>
-  <button class="tab" onclick="openTab('prank',this)">🎭 صانع المقالب</button>
+<header>
+  <div class="logo" onclick="goHome()">⚡ موقع أحمد المجاني</div>
+  <button id="home-btn" class="home-btn" onclick="goHome()">🏠 الرئيسية</button>
+</header>
+
+<div id="home-view">
+  <h1 class="hero-title">مرحباً بك في موقع أحمد المجاني 100%</h1>
+  <p class="hero-sub">اختر القسم الذي يناسبك واستمتع بأقوى الأدوات والألعاب والرسائل السرية مجاناً</p>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="openSection('sec-tools')"><span class="ico">🛠️</span><h3>1. صندوق الأدوات الذكية</h3><p>زخرفة الأسماء، حاسبة المعدل، تقسيم الفاتورة، واتساب، QR، كلمات مرور، وعداد النصوص.</p></div>
+    <div class="menu-card" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>صانع المقالب الأربعة، لعبة صراحة وتحدي (بدون تكرار)، قرعة الأصحاب، وتحدي X-O.</p></div>
+    <div class="menu-card" onclick="openSection('sec-crush')"><span class="ico">💘</span><h3>3. رادار الإعجاب السري</h3><p>اكتب يوزر الإنستا لمن تحب وأنشئ رابط تطابق سري لا يكشف اسمك إلا إذا بادلك الشعور!</p></div>
+    <div class="menu-card" onclick="openSection('sec-love')"><span class="ico">❤️</span><h3>4. مقياس الحب والتوافق</h3><p>اكتب اسمين واكتشف نسبة الحب والانسجام بينهما مع تحليل طريف لثنائيكما.</p></div>
+    <div class="menu-card" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك دون كشف أسمائهم!</p></div>
+  </div>
 </div>
-<main>
+<div id="sec-tools" class="sec-view">
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('sec-tools','fancy',this)">✨ زخرفة الأسماء</button>
+    <button class="tab" onclick="openTab('sec-tools','gpa',this)">🎓 حاسبة المعدل</button>
+    <button class="tab" onclick="openTab('sec-tools','split',this)">💸 تقسيم الحساب</button>
+    <button class="tab" onclick="openTab('sec-tools','wa',this)">💬 رابط واتساب</button>
+    <button class="tab" onclick="openTab('sec-tools','qr',this)">📱 صانع QR</button>
+    <button class="tab" onclick="openTab('sec-tools','pass',this)">🔐 كلمة مرور</button>
+    <button class="tab" onclick="openTab('sec-tools','text',this)">📝 عداد النصوص</button>
+  </div>
   <div id="fancy" class="tool-box active">
     <h2>زخرفة الأسماء والبايو</h2><p class="desc">اكتب اسمك بالعربي أو الإنجليزي واحصل على أشكال مزخرفة للنسخ</p>
     <input type="text" id="fancy-in" placeholder="اكتب اسمك هنا..." oninput="makeFancy()"><div id="fancy-list"></div>
-  </div>
-  <div id="wheel" class="tool-box">
-    <h2>قرعة الأصحاب واختيار الفائز</h2><p class="desc">اكتب الأسماء أو الخيارات واسحب القرعة!</p>
-    <textarea id="wheel-names" rows="4" placeholder="اكتب كل اسم في سطر جديد..."></textarea>
-    <button class="btn btn-purple" onclick="spinWheel()">🎲 اسحب القرعة الآن</button>
-    <div id="wheel-res" class="result-area" style="display:none;"><p style="color:var(--muted);">الاختيار الفائز:</p><h2 id="winner-name" style="font-size:2rem;color:#34d399;margin-top:8px;"></h2></div>
-  </div>
-  <div id="xo" class="tool-box">
-    <h2>تحدي X-O بين الأصحاب</h2><p class="desc">الدور الآن للاعب: <strong id="xo-turn" style="color:#60a5fa;">X</strong></p>
-    <div class="score-bar"><span>لاعب X: <strong id="sc-x" style="color:#60a5fa;">0</strong></span><span>لاعب O: <strong id="sc-o" style="color:#f472b6;">0</strong></span></div>
-    <div class="xo-board" id="xo-board"></div>
-    <div style="text-align:center;"><p id="xo-status" style="margin-bottom:12px;font-weight:bold;color:var(--accent);"></p><button class="btn" onclick="resetXO()">جولة جديدة</button></div>
-  </div>
-  <div id="truth" class="tool-box">
-    <h2>لعبة صراحة وتحدي (بدون تكرار)</h2><p class="desc">اختر سؤال صراحة أو تحدي جريء للجلسة!</p>
-    <div style="display:flex;gap:10px;justify-content:center;"><button class="btn btn-pink" onclick="getChallenge('truth')">🗣️ سؤال صراحة</button><button class="btn btn-orange" onclick="getChallenge('dare')">⚡ تحدي جريء</button></div>
-    <div id="td-res" class="result-area" style="display:none;"><span id="td-type" style="font-size:0.85rem;color:var(--muted);"></span><h3 id="td-text" style="font-size:1.3rem;margin-top:10px;line-height:1.6;"></h3></div>
   </div>
   <div id="gpa" class="tool-box">
     <h2>حاسبة المعدل الجامعي والمدرسي</h2><p class="desc">أدخل علاماتك (من 100) وعدد الساعات لحساب معدلك</p>
@@ -91,41 +95,36 @@ footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem;
     <input type="tel" id="wa-num" placeholder="رقم الهاتف مع رمز الدولة (مثال: 9639xxxxxxxx)">
     <input type="text" id="wa-msg" placeholder="الرسالة (اختياري)">
     <button class="btn btn-green" onclick="makeWA()">إنشاء الرابط</button>
-    <div id="wa-res" class="result-area" style="display:none;">
-      <p id="wa-link" style="word-break:break-all;color:#60a5fa;margin-bottom:12px;direction:ltr;"></p>
-      <button class="btn" onclick="copyRaw(document.getElementById('wa-link').innerText,this)">نسخ الرابط</button>
-      <a id="wa-open" href="#" target="_blank" class="btn btn-green" style="text-decoration:none;margin-right:8px;">فتح واتساب</a>
-    </div>
+    <div id="wa-res" class="result-area" style="display:none;"><p id="wa-link" style="word-break:break-all;color:#60a5fa;margin-bottom:12px;direction:ltr;"></p><button class="btn" onclick="copyRaw(document.getElementById('wa-link').innerText,this)">نسخ الرابط</button><a id="wa-open" href="#" target="_blank" class="btn btn-green" style="text-decoration:none;margin-right:8px;">فتح واتساب</a></div>
   </div>
   <div id="qr" class="tool-box">
     <h2>توليد رمز QR فوري</h2><p class="desc">حوّل أي نص أو رابط إلى صورة باركود جاهزة للمسح</p>
     <input type="text" id="qr-input" placeholder="اكتب النص أو الرابط هنا...">
     <button class="btn" onclick="makeQR()">توليد الباركود</button>
-    <div id="qr-res" class="result-area" style="display:none;">
-      <canvas id="qr-canvas" style="border-radius:12px;background:#fff;padding:12px;max-width:100%;"></canvas><br><br>
-      <button class="btn btn-green" onclick="downloadQR()">تحميل الصورة (PNG)</button>
-    </div>
+    <div id="qr-res" class="result-area" style="display:none;"><canvas id="qr-canvas" style="border-radius:12px;background:#fff;padding:12px;max-width:100%;"></canvas><br><br><button class="btn btn-green" onclick="downloadQR()">تحميل الصورة (PNG)</button></div>
   </div>
   <div id="pass" class="tool-box">
     <h2>مولد كلمات المرور القوية</h2><p class="desc">أنشئ كلمة مرور عشوائية آمنة لحماية حساباتك</p>
     <select id="pass-len"><option value="12">12 حرف</option><option value="16" selected>16 حرف</option><option value="24">24 حرف</option></select>
     <button class="btn" onclick="makePass()">توليد كلمة مرور</button>
-    <div id="pass-res" class="result-area" style="display:none;">
-      <h3 id="pass-val" style="font-family:monospace;letter-spacing:1px;margin-bottom:12px;direction:ltr;"></h3>
-      <button class="btn btn-green" onclick="copyRaw(document.getElementById('pass-val').innerText,this)">نسخ كلمة المرور</button>
-    </div>
+    <div id="pass-res" class="result-area" style="display:none;"><h3 id="pass-val" style="font-family:monospace;letter-spacing:1px;margin-bottom:12px;direction:ltr;"></h3><button class="btn btn-green" onclick="copyRaw(document.getElementById('pass-val').innerText,this)">نسخ كلمة المرور</button></div>
   </div>
   <div id="text" class="tool-box">
     <h2>محلل وعداد النصوص</h2><p class="desc">احسب عدد الكلمات والحروف ووقت القراءة لأي نص</p>
     <textarea id="txt-area" rows="5" placeholder="اكتب أو الصق النص هنا..." oninput="countText()"></textarea>
-    <div class="stats-grid">
-      <div class="stat-card"><h3 id="c-words">0</h3><span>كلمة</span></div>
-      <div class="stat-card"><h3 id="c-chars">0</h3><span>حرف</span></div>
-      <div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div>
-    </div>
+    <div class="stats-grid"><div class="stat-card"><h3 id="c-words">0</h3><span>كلمة</span></div><div class="stat-card"><h3 id="c-chars">0</h3><span>حرف</span></div><div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div></div>
   </div>
-  <div id="prank" class="tool-box">
-    <h2>🎭 صانع روابط المقالب (4 مقالب مختلفة)</h2>
+</div>
+
+<div id="sec-games" class="sec-view">
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('sec-games','prank',this)">🎭 صانع المقالب</button>
+    <button class="tab" onclick="openTab('sec-games','truth',this)">🔥 صراحة وتحدي</button>
+    <button class="tab" onclick="openTab('sec-games','wheel',this)">🎲 قرعة الأصحاب</button>
+    <button class="tab" onclick="openTab('sec-games','xo',this)">🎮 لعبة X-O</button>
+  </div>
+  <div id="prank" class="tool-box active">
+    <h2>🎭 صانع روابط المقالب (4 مقالب مصلّحة)</h2>
     <p class="desc">اختر نوع المقلب، اكتب اسم صديقك ورسالتك المضحكة، ثم انسخ الرابط وأرسله له!</p>
     <select id="pr-type">
       <option value="hack">💻 1. شاشة التهكير الوهمية (أكواد سريعة)</option>
@@ -134,75 +133,173 @@ footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem;
       <option value="bat">🪫 4. تحذير البطارية 1% وإغلاق الهاتف</option>
     </select>
     <input type="text" id="pr-name" placeholder="اسم صديقك (مثال: محمد)">
-    <input type="text" id="pr-q" placeholder="سؤال الزر الهارب (اختياري - مثال: رح تعزمني عالعشاء؟)">
+    <input type="text" id="pr-q" placeholder="سؤال الزر الهارب (مثال: رح تعزمني عالعشاء؟)">
     <textarea id="pr-msg" rows="2" placeholder="رسالتك بعد انكشاف المقلب (مثال: تعيش وتاكل غيرها 😂)"></textarea>
-    <button class="btn" style="background:#ef4444;" onclick="makePrank()">إنشاء رابط المقلب</button>
-    <div id="pr-res" class="result-area" style="display:none;">
-      <p id="pr-link" style="word-break:break-all;color:#f87171;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p>
-      <button class="btn btn-green" onclick="copyRaw(document.getElementById('pr-link').innerText,this)">نسخ رابط المقلب</button>
-    </div>
+    <button class="btn btn-red" onclick="makePrank()">إنشاء رابط المقلب</button>
+    <div id="pr-res" class="result-area" style="display:none;"><p id="pr-link" style="word-break:break-all;color:#f87171;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-green" onclick="copyRaw(document.getElementById('pr-link').innerText,this)">نسخ رابط المقلب</button></div>
   </div>
-</main>
-<div id="prank-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
-  <div id="pr-stage" style="width:100%;max-width:500px;"></div>
-  <div id="pr-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
-    <h1 style="font-size:2.5rem;margin-bottom:10px;">😂 مقلب!</h1>
-    <h3 id="pr-show-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3>
-    <button class="btn" onclick="location.href=location.pathname">ادخل للموقع الرئيسي</button>
+  <div id="truth" class="tool-box">
+    <h2>لعبة صراحة وتحدي (بدون تكرار)</h2><p class="desc">اختر سؤال صراحة أو تحدي جريء للجلسة!</p>
+    <div style="display:flex;gap:10px;justify-content:center;"><button class="btn btn-pink" onclick="getChallenge('truth')">🗣️ سؤال صراحة</button><button class="btn btn-orange" onclick="getChallenge('dare')">⚡ تحدي جريء</button></div>
+    <div id="td-res" class="result-area" style="display:none;"><span id="td-type" style="font-size:0.85rem;color:var(--muted);"></span><h3 id="td-text" style="font-size:1.3rem;margin-top:10px;line-height:1.6;"></h3></div>
+  </div>
+  <div id="wheel" class="tool-box">
+    <h2>قرعة الأصحاب واختيار الفائز</h2><p class="desc">اكتب الأسماء أو الخيارات واسحب القرعة!</p>
+    <textarea id="wheel-names" rows="4" placeholder="اكتب كل اسم في سطر جديد..."></textarea>
+    <button class="btn btn-purple" onclick="spinWheel()">🎲 اسحب القرعة الآن</button>
+    <div id="wheel-res" class="result-area" style="display:none;"><p style="color:var(--muted);">الاختيار الفائز:</p><h2 id="winner-name" style="font-size:2rem;color:#34d399;margin-top:8px;"></h2></div>
+  </div>
+  <div id="xo" class="tool-box">
+    <h2>تحدي X-O بين الأصحاب</h2><p class="desc">الدور الآن للاعب: <strong id="xo-turn" style="color:#60a5fa;">X</strong></p>
+    <div class="score-bar"><span>لاعب X: <strong id="sc-x" style="color:#60a5fa;">0</strong></span><span>لاعب O: <strong id="sc-o" style="color:#f472b6;">0</strong></span></div>
+    <div class="xo-board" id="xo-board"></div>
+    <div style="text-align:center;"><p id="xo-status" style="margin-bottom:12px;font-weight:bold;color:var(--accent);"></p><button class="btn" onclick="resetXO()">جولة جديدة</button></div>
   </div>
 </div>
-<footer>صُنع بحب بواسطة أحمد © 2026</footer>
+<div id="sec-crush" class="sec-view">
+  <div class="tool-box active">
+    <h2>💘 رادار الإعجاب السري (Secret Crush)</h2>
+    <p class="desc">اكتب يوزر حسابك على إنستغرام ويوزر الشخص الذي تحبه؛ سنعطيك رابطاً سرياً تنشره ستوري أو ترسله له، ولن ينكشف اسمك إلا إذا دخل هو وكتب يوزرك أيضاً!</p>
+    <input type="text" id="cr-me" placeholder="يوزر الإنستا الخاص بك (مثال: ahmad.99)">
+    <input type="text" id="cr-target" placeholder="يوزر الشخص الذي تحبه (مثال: sara.x)">
+    <input type="text" id="cr-hint" placeholder="تلميح سري يظهر له (مثال: معك بنفس الجامعة 😉)">
+    <button class="btn btn-pink" onclick="makeCrushLink()">إنشاء رابط التطابق السري</button>
+    <div id="cr-res" class="result-area" style="display:none;"><p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;">انشر هذا الرابط في الستوري أو أرسله للطرف الثاني:</p><p id="cr-link" style="word-break:break-all;color:#f472b6;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-green" onclick="copyRaw(document.getElementById('cr-link').innerText,this)">نسخ الرابط السري</button></div>
+  </div>
+</div>
+
+<div id="sec-love" class="sec-view">
+  <div class="tool-box active">
+    <h2>❤️ مقياس الحب والتوافق بين اسمين</h2>
+    <p class="desc">اكتب اسمك واسم من تحب لاكتشاف نسبة التوافق والانسجام بينكما!</p>
+    <input type="text" id="lv-1" placeholder="الاسم الأول (مثال: أحمد)">
+    <input type="text" id="lv-2" placeholder="الاسم الثاني (مثال: سارة)">
+    <button class="btn btn-pink" onclick="calcLove()">احسب نسبة الحب 💘</button>
+    <div id="lv-res" class="result-area" style="display:none;"><div style="font-size:3rem;margin-bottom:5px;">💖</div><h2 id="lv-pct" style="font-size:2.8rem;color:#f472b6;"></h2><p id="lv-msg" style="color:#fff;font-size:1.1rem;margin-top:10px;font-weight:bold;"></p></div>
+  </div>
+</div>
+
+<div id="sec-ngl" class="sec-view">
+  <div class="tool-box active">
+    <h2>📩 صارحني - رسائل مجهولة للستوري</h2>
+    <p class="desc">سجّل دخولك بحساب Google للحصول على رابطك الخاص للستوري واستقبال الرسائل المجهولة في صندوق واردك هنا!</p>
+    <div id="ngl-logged-out" style="text-align:center;padding:20px 0;">
+      <button class="btn" style="background:#fff;color:#000;display:inline-flex;align-items:center;gap:10px;font-size:1rem;" onclick="loginGoogle()"><span>🔵</span><span>تسجيل الدخول باستخدام Google</span></button>
+    </div>
+    <div id="ngl-logged-in" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;background:var(--bg);padding:12px;border-radius:12px;">
+        <span>أهلاً بك، <strong id="user-name" style="color:#60a5fa;"></strong></span>
+        <button class="btn btn-red" style="padding:6px 12px;font-size:0.8rem;" onclick="logoutGoogle()">خروج</button>
+      </div>
+      <div class="result-area" style="margin-top:0;margin-bottom:20px;">
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;">رابطك الخاص للستوري (أي شخص يفتحه سيسألك بدون ظهور اسمه):</p>
+        <p id="my-ngl-url" style="word-break:break-all;color:#a78bfa;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p>
+        <button class="btn btn-purple" onclick="copyRaw(document.getElementById('my-ngl-url').innerText,this)">نسخ رابط الستوري</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>📥 صندوق الرسائل المجهولة:</h3>
+        <button class="btn" style="padding:6px 12px;font-size:0.8rem;" onclick="loadMessages()">تحديث 🔄</button>
+      </div>
+      <div id="messages-list"><p style="color:var(--muted);text-align:center;">جاري تحميل الرسائل...</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
+  <div id="ov-stage" style="width:100%;max-width:480px;"></div>
+  <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
+    <h1 id="ov-title" style="font-size:2.2rem;margin-bottom:10px;">😂 مقلب!</h1>
+    <h3 id="ov-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3>
+    <button class="btn" onclick="location.href=location.pathname">ادخل لموقع أحمد الرئيسي</button>
+  </div>
+</div>
+<footer>جميع الحقوق محفوظة © 2026 | موقع أحمد المجاني 100%</footer>
+<script type="module">
+const cdn = 'https://www.gstatic.' + 'com/firebasejs/10.12.0/';
+const { initializeApp } = await import(cdn + 'firebase-app.js');
+const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(cdn + 'firebase-auth.js');
+const { getFirestore, collection, addDoc, query, where, getDocs, deleteDoc, doc, serverTimestamp } = await import(cdn + 'firebase-firestore.js');
+
+const firebaseConfig = {
+  apiKey: "AIzaSyClCOAR9fVEpYdXAzKDEkun276I1xWJtxk",
+  authDomain: "ahmadweb-e127e." + "firebaseapp.com",
+  projectId: "ahmadweb-e127e",
+  storageBucket: "ahmadweb-e127e.firebasestorage.app",
+  messagingSenderId: "1005706225680",
+  appId: "1:1005706225680:web:252b145ebe5e0ede9b0295"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+let currentUser = null;
+
+window.loginGoogle = async () => {
+  try { await signInWithPopup(auth, provider); }
+  catch (e) { alert("خطأ في تسجيل الدخول: " + e.message); }
+};
+window.logoutGoogle = () => signOut(auth);
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  if (user) {
+    document.getElementById("ngl-logged-out").style.display = "none";
+    document.getElementById("ngl-logged-in").style.display = "block";
+    document.getElementById("user-name").innerText = user.displayName || "مستخدم";
+    let link = location.origin + location.pathname + "?to=" + user.uid + "&uname=" + encodeURIComponent(user.displayName || "صديقك");
+    document.getElementById("my-ngl-url").innerText = link;
+    window.loadMessages();
+  } else {
+    document.getElementById("ngl-logged-out").style.display = "block";
+    document.getElementById("ngl-logged-in").style.display = "none";
+  }
+});
+
+window.loadMessages = async () => {
+  if (!currentUser) return;
+  const listEl = document.getElementById("messages-list");
+  listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>جاري جلب الرسائل...</p>";
+  try {
+    const q = query(collection(db, "messages"), where("toUid", "==", currentUser.uid));
+    const snap = await getDocs(q);
+    if (snap.empty) { listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل مجهولة بعد.. انشر رابطك في الستوري!</p>"; return; }
+    let items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0));
+    listEl.innerHTML = items.map(m => `<div class="msg-item"><div style="flex:1;"><p style="font-size:1rem;color:#fff;margin-bottom:4px;">« ${m.text} »</p><span style="font-size:0.75rem;color:#9ca3af;">رسالة مجهولة 🕵️</span></div><button class="btn btn-red" style="padding:6px 10px;font-size:0.8rem;" onclick="delMsg('${m.id}')">حذف</button></div>`).join("");
+  } catch (e) { listEl.innerHTML = "<p style='color:#ef4444;'>تعذر تحميل الرسائل: " + e.message + "</p>"; }
+};
+
+window.delMsg = async (id) => { await deleteDoc(doc(db, "messages", id)); window.loadMessages(); };
+
+window.sendAnonMsg = async (toUid) => {
+  const txt = document.getElementById("anon-txt").value.trim();
+  if (!txt) return alert("اكتب رسالتك أولاً!");
+  const btn = document.getElementById("send-anon-btn");
+  btn.disabled = true; btn.innerText = "جاري الإرسال...";
+  try {
+    await addDoc(collection(db, "messages"), { toUid: toUid, text: txt, time: serverTimestamp() });
+    document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h1 style="font-size:2.5rem;">✅</h1><h2 style="color:#34d399;margin:10px 0;">تم إرسال رسالتك المجهولة بنجاح!</h2><p style="color:#9ca3af;margin-bottom:20px;">لن يعرف أحد هويتك أبداً.</p><button class="btn" onclick="location.href=location.pathname">اصنع رابطك الخاص الآن</button></div>`;
+  } catch (e) { alert("حدث خطأ أثناء الإرسال: " + e.message); btn.disabled = false; btn.innerText = "إرسال الرسالة 🕵️"; }
+};
+</script>
 <script>
 let sTag=document.createElement('script');
 sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js';
 document.head.appendChild(sTag);
 
-function openTab(id,el){document.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active');}
+function encObj(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
+function decObj(s){return JSON.parse(decodeURIComponent(escape(atob(s))));}
+function goHome(){document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none');document.getElementById('home-view').style.display='block';document.getElementById('home-btn').style.display='none';}
+function openSection(id){document.getElementById('home-view').style.display='none';document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';document.getElementById('home-btn').style.display='inline-block';}
+function openTab(secId,tabId,el){let sec=document.getElementById(secId);sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active'));sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(tabId).classList.add('active');el.classList.add('active');}
+
 function makeFancy(){
   let t=document.getElementById('fancy-in').value.trim(),list=document.getElementById('fancy-list');
   if(!t){list.innerHTML='';return;}
   let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`,`°•. ✿ .•° ${t} °•. ✿ .•°`,`【★】${t}【★】`,`么 ${t} 么`];
   list.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:6px 14px;font-size:0.85rem;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join('');
-}
-function spinWheel(){
-  let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x);
-  if(r.length<2)return alert('اكتب اسمين على الأقل!');
-  document.getElementById('wheel-res').style.display='block';
-  let w=document.getElementById('winner-name'),c=0;
-  let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80);
-}
-let board=Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
-function renderXO(){
-  const b=document.getElementById('xo-board');b.innerHTML='';
-  board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);});
-}
-function playXO(i){
-  if(!activeGame||board[i])return;board[i]=turn;renderXO();
-  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  if(wins.some(w=>w.every(idx=>board[idx]===turn))){
-    document.getElementById('xo-status').innerText=`🏆 فاز اللاعب ${turn}`;activeGame=false;
-    if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;
-  }
-  if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;}
-  turn=turn==='X'?'O':'X';let t=document.getElementById('xo-turn');t.innerText=turn;t.style.color=turn==='X'?'#60a5fa':'#f472b6';
-}
-function resetXO(){board=Array(9).fill('');activeGame=true;turn='X';document.getElementById('xo-status').innerText='';document.getElementById('xo-turn').innerText='X';document.getElementById('xo-turn').style.color='#60a5fa';renderXO();}
-renderXO();
-
-const truths=[
-"شو أكتر موقف محرج صار معك قدام الناس وبتتمنى تنساه؟","مين أكتر شخص بتوثق فيه بهالجلسة وبتحكيله أسرارك؟","شو أكتر كذبة كذبتها ومشيت عالكل بدون ما ينتبهوا؟","لو معك مليون دولار هلا، شو أول شي مجنون بتعمله؟","شو أكتر صفة بتكرهها بحالك وبتحاول تغيرها؟","مين الشخص اللي بالجلسة اللي بتحسه بيفهمك من نظرة؟","شو أغرب حلم شفته بحياتك ولسا متذكر تفاصيله؟","شو أكتر شي بتندم إنك عملته أو ما عملته لهلا؟","لو انحطيت بجزيرة لحالك، مين بتاخد معك من الموجودين؟","شو أكتر سر مخبيه عن أهلك لهلا؟","مين أكتر شخص بالجلسة بتحسه عصبي أو بينرفز بسرعة؟","شو أغلى شي ضيعته أو كسرته بحياتك وخبيت الموضوع؟","هل سبق وعملت حالك نايم مشان تتهرب من شغلة؟ شو كانت؟","شو أكتر كلمة بتنقال إلك وبتستفزك فوراً؟","لو قدرت ترجع بالزمن ليوم واحد، أي يوم بتختار وليش؟","مين أكتر شخص بالجلسة بتتوقع يصير غني بالمستقبل؟","شو أسوأ طبخة أكلتها واضطريت تجامل وتقول طيبة؟","شو أكتر تطبيق بتقضي عليه وقت بموبايلك بصراحة؟","هل سبق وبعت رسالة بالغلط لشخص مو مقصود؟ شو كان مكتوب؟","شو أكتر مغامرة مجنونة عملتها مع أصحابك؟"
-];
-const dares=[
-"اتصل على آخر رقم بقائمة المكالمات وقول له: أنا جاي عالطريق جهز الشاي وسكّر فوراً!","خلي الشخص اللي على يمينك يكتب حالة على واتساب أو إنستغرام من حسابك لمدة 10 دقايق!","افتح آخر صورة صورتها بكاميرا موبايلك وورجيها لكل الموجودين بدون أعذار!","اعمل 20 ضغط (Push-ups) قدام الكل هلا!","احكي بلهجة مختلفة تماماً (مثلاً مصري أو خليجي أو فصحى) لمدة 3 دقايق كاملة!","افتح سجل البحث في يوتيوب أو جوجل بموبايلك وورجي آخر 3 شغلات بحثت عنها!","قول نكتة بايخة جداً وحاول تخلي واحد من الموجودين يضحك غصب عنه!","اعمل حالك مذيع أخبار واحكي نشرة أخبار عاجلة عن اللي عم يصير بالجلسة هلا!","خلي الشخص اللي قدامك يبعت إيموجي عشوائي لأول محادثة عندك بواتساب!","غمض عيونك وخلي أصحابك يعطوك أي شي تاكله أو تشربه ولازم تحزر شو هو!","قف وقلّد طريقة مشي أو كلام واحد من الموجودين وخلي الباقي يحزروا مين هو!","اشرب كاسة مي كاملة دفعة وحدة بدون ما تتنفس بالنص!","احكي جملة كاملة بدون ما تحرك شفايفك أبداً وخليهم يفهموها!","صور فيديو سيلفي جماعي بأغرب تعبير وجه ممكن تبعته عالجروب!","اعطي موبايلك مفتوح للشخص اللي على يسارك لمدة 30 ثانية يتصفح الاستوديو!","اتصل على مطعم أو محل واسألهم سؤال غريب بكل جدية!","خلي الكل يختاروا أغنية ولازم تغني مقطع منها بصوت عالي!","ضل ساكت تماماً وما تحكي ولا كلمة لمدة 5 دقايق مهما حاولوا يستفزوك!","غير اسمك على واتساب أو تيليجرام لاسم يختاره أصحابك لمدة ساعة!","تحدى أقوى واحد بالجلسة بمصارعة الأيدي (مكاسرة) قدام الكل!"
-];
-let usedTruths=[],usedDares=[];
-function getChallenge(tp){
-  let l=tp==="truth"?truths:dares,u=tp==="truth"?usedTruths:usedDares;
-  if(u.length>=l.length)u.length=0;
-  let av=l.map((_,i)=>i).filter(i=>!u.includes(i));
-  let pk=av[Math.floor(Math.random()*av.length)];u.push(pk);
-  document.getElementById("td-type").innerText=(tp==="truth"?"🗣️ سؤال صراحة":"⚡ تحدي جريء")+` (${u.length}/${l.length}):`;
-  document.getElementById("td-text").innerText=l[pk];document.getElementById("td-res").style.display="block";
 }
 function addGpaRow(){let d=document.createElement('div');d.className='row-inputs';d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">';document.getElementById('gpa-rows').appendChild(d);}
 function calcGPA(){
@@ -242,78 +339,110 @@ function countText(){
   let t=document.getElementById('txt-area').value,w=t.trim()?t.trim().split(/\s+/).length:0;
   document.getElementById('c-words').innerText=w;document.getElementById('c-chars').innerText=t.length;document.getElementById('c-time').innerText=Math.ceil(w/200);
 }
-function copyRaw(txt,btn){navigator.clipboard.writeText(txt);let o=btn.innerText;btn.innerText='تم النسخ ✓';setTimeout(()=>btn.innerText=o,1500);}
-
 function makePrank(){
-  let t=document.getElementById("pr-type").value;
-  let n=document.getElementById("pr-name").value.trim()||"صديقي";
-  let q=document.getElementById("pr-q").value.trim()||"هل تعترف إني أذكى منك؟ 😎";
-  let m=document.getElementById("pr-msg").value.trim()||"تعيش وتاكل غيرها يا بطل 😂";
-  let data=btoa(unescape(encodeURIComponent(JSON.stringify({t:t,n:n,q:q,m:m}))));
-  let url=location.origin+location.pathname+"?p="+data;
-  document.getElementById("pr-link").innerText=url;
-  document.getElementById("pr-res").style.display="block";
+  let t=document.getElementById('pr-type').value,n=document.getElementById('pr-name').value.trim()||'صديقي',q=document.getElementById('pr-q').value.trim()||'هل تعترف إني أذكى منك؟ 😎',m=document.getElementById('pr-msg').value.trim()||'تعيش وتاكل غيرها يا بطل 😂';
+  let url=location.origin+location.pathname+'?p='+encObj({t:t,n:n,q:q,m:m});
+  document.getElementById('pr-link').innerText=url;document.getElementById('pr-res').style.display='block';
 }
-function revealPrank(msg){
-  document.body.style.transform="none";
-  document.getElementById("pr-stage").style.display="none";
-  document.getElementById("pr-show-msg").innerText=msg;
-  document.getElementById("pr-reveal").style.display="block";
+function revealOv(title,msg,color){
+  document.body.style.transform='none';document.getElementById('ov-stage').style.display='none';
+  document.getElementById('ov-title').innerText=title;document.getElementById('ov-msg').innerText=msg;
+  document.getElementById('ov-reveal').style.borderColor=color||'#ef4444';document.getElementById('ov-reveal').style.display='block';
 }
-(function checkPrank(){
-  let p=new URLSearchParams(location.search).get("p");
-  if(!p)return;
-  try{
-    let obj=JSON.parse(decodeURIComponent(escape(atob(p))));
-    let scr=document.getElementById("prank-screen");
-    let stg=document.getElementById("pr-stage");
-    scr.style.display="flex";
+function moveRunBtn(){let b=document.getElementById('run-btn');if(!b)return;b.style.position='fixed';b.style.left=Math.floor(Math.random()*65+10)+'%';b.style.top=Math.floor(Math.random()*65+15)+'%';}
+const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت عالكل؟","لو معك مليون دولار هلا شو أول شي بتعمله؟","شو أكتر صفة بتكرهها بحالك؟","شو أكتر سر مخبيه عن أهلك؟","هل سبق وبعت رسالة بالغلط لشخص مو مقصود؟","شو أكتر مغامرة مجنونة عملتها مع أصحابك؟","لو قدرت ترجع بالزمن ليوم واحد أي يوم بتختار؟","شو الانطباع الأول اللي أخدته عن الشخص اللي جنبك؟"];
+const dares=["اتصل على آخر رقم وقول له: أنا جاي عالطريق جهز الشاي وسكّر!","خلي اللي على يمينك يكتب حالة واتساب من حسابك لمدة 10 دقايق!","افتح آخر صورة بكاميرا موبايلك وورجيها للكل!","اعمل 20 ضغط قدام الكل هلا!","احكي بلهجة مختلفة تماماً لمدة 3 دقايق!","افتح سجل البحث في يوتيوب وورجي آخر 3 شغلات بحثت عنها!","قف وقلّد طريقة كلام واحد من الموجودين!","اشرب كاسة مي كاملة دفعة وحدة بدون نفس!","غير اسمك على واتساب لاسم يختاره أصحابك لمدة ساعة!","تحدى أقوى واحد بالجلسة بمكاسرة أيدي قدام الكل!"];
+let uT=[],uD=[];
+function getChallenge(tp){
+  let l=tp==='truth'?truths:dares,u=tp==='truth'?uT:uD;
+  if(u.length>=l.length)u.length=0;
+  let av=l.map((_,i)=>i).filter(i=>!u.includes(i));
+  let pk=av[Math.floor(Math.random()*av.length)];u.push(pk);
+  document.getElementById('td-type').innerText=(tp==='truth'?'🗣️ سؤال صراحة':'⚡ تحدي جريء')+` (${u.length}/${l.length}):`;
+  document.getElementById('td-text').innerText=l[pk];document.getElementById('td-res').style.display='block';
+}
+function spinWheel(){
+  let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x);
+  if(r.length<2)return alert('اكتب اسمين على الأقل!');
+  document.getElementById('wheel-res').style.display='block';
+  let w=document.getElementById('winner-name'),c=0;
+  let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80);
+}
+let board=Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
+function renderXO(){
+  const b=document.getElementById('xo-board');b.innerHTML='';
+  board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);});
+}
+function playXO(i){
+  if(!activeGame||board[i])return;board[i]=turn;renderXO();
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  if(wins.some(w=>w.every(idx=>board[idx]===turn))){
+    document.getElementById('xo-status').innerText=`🏆 فاز اللاعب ${turn}`;activeGame=false;
+    if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;
+  }
+  if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;}
+  turn=turn==='X'?'O':'X';let t=document.getElementById('xo-turn');t.innerText=turn;t.style.color=turn==='X'?'#60a5fa':'#f472b6';
+}
+function resetXO(){board=Array(9).fill('');activeGame=true;turn='X';document.getElementById('xo-status').innerText='';document.getElementById('xo-turn').innerText='X';document.getElementById('xo-turn').style.color='#60a5fa';renderXO();}
+renderXO();
 
-    if(obj.t==="hack"){
-      scr.style.background="#000"; scr.style.color="#0f0"; scr.style.fontFamily="monospace";
-      stg.style.textAlign="left"; stg.style.direction="ltr";
-      let lines=["> Connecting to ["+obj.n+"] device...","> Bypassing firewall... [OK]","> Reading WhatsApp & Gallery... [100%]","<span style='color:#ef4444;font-weight:bold;font-size:1.2rem;'>⚠️ SYSTEM COMPROMISED! ⚠️</span>"];
-      let idx=0;
-      let iv=setInterval(()=>{
-        if(idx<lines.length){stg.innerHTML+=lines[idx]+"<br><br>";idx++;}
-        else{clearInterval(iv);setTimeout(()=>revealPrank(obj.m),1600);}
-      },800);
-    }
-    else if(obj.t==="run"){
-      window.currentPrankMsg = "كنت متأكد إنك رح توافق! 😂\n" + obj.m;
-      stg.innerHTML=`<h2 style="margin-bottom:25px;font-size:1.6rem;">يا ${obj.n}.. جاوب بصراحة 👇</h2>
-      <p style="font-size:1.3rem;color:#60a5fa;margin-bottom:30px;">${obj.q}</p>
-      <div style="display:flex;gap:15px;justify-content:center;align-items:center;min-height:120px;">
-        <button class="btn btn-green" style="font-size:1.2rem;padding:14px 30px;" onclick="revealPrank(window.currentPrankMsg)">نعم أكيد 😍</button>
-        <button id="run-btn" class="btn" style="background:#ef4444;font-size:1.1rem;padding:12px 24px;transition:0.15s;" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا مستحيل ❌</button>
-      </div>`;
-    }
-    else if(obj.t==="flip"){
-      document.body.style.transition="transform 0.8s ease";
-      document.body.style.transform="rotate(180deg)";
-      stg.innerHTML=`<h1 style="font-size:3rem;">🙃</h1><h2 style="color:#f59e0b;margin:15px 0;">تم قلب شاشة هاتفك يا ${obj.n}!</h2><p style="color:#9ca3af;">جاري تعطيل مستشعر الدوران...</p>`;
-      setTimeout(()=>revealPrank(obj.m),3800);
-    }
-    else if(obj.t==="bat"){
-      scr.style.background="#1a0505";
-      let sec=5;
-      stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2 style="color:#f87171;margin:12px 0;">تحذير حرج يا ${obj.n}!</h2><p style="font-size:1.1rem;">بطارية الهاتف فارغة تماماً، سيتم إيقاف التشغيل خلال <strong id="bat-sec" style="font-size:1.5rem;color:#fff;">5</strong> ثوانٍ...</p>`;
-      let iv=setInterval(()=>{
-        sec--;
-        let el=document.getElementById("bat-sec");
-        if(el)el.innerText=sec;
-        if(sec<=0){clearInterval(iv);revealPrank(obj.m);}
-      },900);
-    }
-  }catch(e){}
-})();
-function moveRunBtn(){
-  let b=document.getElementById("run-btn");
-  if(!b)return;
-  b.style.position="fixed";
-  b.style.left=Math.floor(Math.random()*70+10)+"%";
-  b.style.top=Math.floor(Math.random()*70+15)+"%";
+function makeCrushLink(){
+  let me=document.getElementById('cr-me').value.replace('@','').trim().toLowerCase(),tg=document.getElementById('cr-target').value.replace('@','').trim().toLowerCase(),hint=document.getElementById('cr-hint').value.trim()||'شخص قريب منك ويتابعك بصمت 😉';
+  if(!me||!tg)return alert('أدخل يوزرك ويوزر الشخص الذي تحبه!');
+  let url=location.origin+location.pathname+'?c='+encObj({m:me,t:tg,h:hint});
+  document.getElementById('cr-link').innerText=url;document.getElementById('cr-res').style.display='block';
 }
+function verifyCrush(meEnc,hint){
+  let guess=document.getElementById('cr-guess').value.replace('@','').trim().toLowerCase();
+  if(!guess)return alert('اكتب يوزر الإنستا أولاً!');
+  if(guess===meEnc){revealOv('🎉 تطابق! (Match)','مبروك! الشخص المعجب بك سراً هو فعلاً (@'+meEnc+')! أنتما الاثنان معجبان ببعضكما ❤️','#10b981');}
+  else{alert('❌ ليس هذا الشخص! حاول تخمين يوزر آخر (تلميح: '+hint+')');}
+}
+function calcLove(){
+  let n1=document.getElementById('lv-1').value.trim(),n2=document.getElementById('lv-2').value.trim();
+  if(!n1||!n2)return alert('اكتب الاسمين أولاً!');
+  let comb=(n1+n2).toLowerCase(),sum=0;
+  for(let i=0;i<comb.length;i++)sum+=comb.charCodeAt(i)*(i+1);
+  let pct=(sum%51)+50;
+  let msg=pct>=90?'توافق أسطوري! قلوبكم خلقوا لبعض 💍❤️':pct>=75?'انسجام رائع ومشاعر قوية جداً 😍🔥':pct>=60?'توافق جميل وفي كيمياء حلوة بينكم 😉✨':'بداية لطيفة وتحتاج شوية اهتمام أكثر 💌';
+  document.getElementById('lv-pct').innerText=pct+'%';document.getElementById('lv-msg').innerText=msg;document.getElementById('lv-res').style.display='block';
+}
+
+(function handleLinks(){
+  let params=new URLSearchParams(location.search),scr=document.getElementById('overlay-screen'),stg=document.getElementById('ov-stage');
+  if(params.get('p')){
+    try{
+      let o=decObj(params.get('p'));scr.style.display='flex';
+      if(o.t==='hack'){
+        scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.textAlign='left';stg.style.direction='ltr';
+        let lines=['> Connecting to ['+o.n+']...','> Bypassing security... [OK]','> Reading Gallery & Chats... [100%]','<span style="color:#ef4444;font-weight:bold;">⚠️ SYSTEM COMPROMISED! ⚠️</span>'];
+        let i=0,iv=setInterval(()=>{if(i<lines.length){stg.innerHTML+=lines[i]+'<br><br>';i++;}else{clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),1500);}},800);
+      }else if(o.t==='run'){
+        window.prMsg='كنت متأكد إنك رح توافق! 😂\n'+o.m;
+        stg.innerHTML=`<h2 style="margin-bottom:20px;">يا ${o.n}.. جاوب بصراحة 👇</h2><p style="font-size:1.3rem;color:#60a5fa;margin-bottom:25px;">${o.q}</p><div style="display:flex;gap:15px;justify-content:center;min-height:100px;"><button class="btn btn-green" onclick="revealOv('😂 مقلب!',window.prMsg)">نعم أكيد 😍</button><button id="run-btn" class="btn btn-red" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا مستحيل ❌</button></div>`;
+      }else if(o.t==='flip'){
+        document.body.style.transition='transform 0.8s';document.body.style.transform='rotate(180deg)';
+        stg.innerHTML=`<h1 style="font-size:3rem;">🙃</h1><h2 style="color:#f59e0b;margin:15px 0;">تم قلب شاشة هاتفك يا ${o.n}!</h2>`;
+        setTimeout(()=>revealOv('😂 مقلب!',o.m),3500);
+      }else if(o.t==='bat'){
+        scr.style.background='#1a0505';let sec=5;
+        stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2 style="color:#f87171;margin:12px 0;">تحذير حرج يا ${o.n}!</h2><p>سيتم إغلاق الهاتف خلال <strong id="b-sec" style="font-size:1.6rem;">5</strong> ثوانٍ...</p>`;
+        let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900);
+      }
+    }catch(e){}
+  }else if(params.get('c')){
+    try{
+      let o=decObj(params.get('c'));scr.style.display='flex';
+      stg.innerHTML=`<div style="background:#111827;border:2px solid #ec4899;padding:25px;border-radius:20px;"><h1 style="font-size:2.5rem;margin-bottom:10px;">💘</h1><h2 style="color:#f472b6;margin-bottom:10px;">في شخص معجب فيك سراً على إنستغرام!</h2><p style="color:#9ca3af;margin-bottom:15px;">تلميح عنه: <strong style="color:#fff;">"${o.h}"</strong></p><p style="font-size:0.9rem;margin-bottom:15px;">النظام لن يكشف اسمه إلا إذا كتبت يوزر الشخص الذي تحبه أنت أيضاً وتطابقتما:</p><input type="text" id="cr-guess" placeholder="اكتب يوزر الشخص الذي تحبه..."><button class="btn btn-pink" style="width:100%;" onclick="verifyCrush('${o.m}','${o.h}')">كشف التطابق 🔍</button></div>`;
+    }catch(e){}
+  }else if(params.get('to')){
+    let toUid=params.get('to'),uName=params.get('uname')||'صديقك';
+    scr.style.display='flex';
+    stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1 style="font-size:2.5rem;margin-bottom:10px;">📩</h1><h2 style="color:#a78bfa;margin-bottom:10px;">أرسل رسالة مجهولة إلى (${uName})</h2><p style="color:#9ca3af;font-size:0.9rem;margin-bottom:15px;">لن يعرف (${uName}) هويتك أو اسمك أبداً! اكتب سؤالك أو صراحتك:</p><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية هنا..."></textarea><button id="send-anon-btn" class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال الرسالة 🕵️</button></div>`;
+  }
+})();
+
+function copyRaw(txt,btn){navigator.clipboard.writeText(txt);let o=btn.innerText;btn.innerText='تم النسخ ✓';setTimeout(()=>btn.innerText=o,1500);}
 </script>
 </body>
 </html>
