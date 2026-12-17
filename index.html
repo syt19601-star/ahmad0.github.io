@@ -125,10 +125,17 @@ footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem;
     </div>
   </div>
   <div id="prank" class="tool-box">
-    <h2>🎭 صانع روابط المقالب (شاشة التهكير الوهمية)</h2>
-    <p class="desc">اكتب اسم صديقك والرسالة المضحكة التي ستظهر له بعد انتهاء المقلب، ثم انسخ الرابط وأرسله له!</p>
+    <h2>🎭 صانع روابط المقالب (4 مقالب مختلفة)</h2>
+    <p class="desc">اختر نوع المقلب، اكتب اسم صديقك ورسالتك المضحكة، ثم انسخ الرابط وأرسله له!</p>
+    <select id="pr-type">
+      <option value="hack">💻 1. شاشة التهكير الوهمية (أكواد سريعة)</option>
+      <option value="run">🏃‍♂️ 2. الزر الهارب (ما بيقدر يضغط لا أبداً!)</option>
+      <option value="flip">🔄 3. مقلب الشاشة المقلوبة والاهتزاز</option>
+      <option value="bat">🪫 4. تحذير البطارية 1% وإغلاق الهاتف</option>
+    </select>
     <input type="text" id="pr-name" placeholder="اسم صديقك (مثال: محمد)">
-    <textarea id="pr-msg" rows="3" placeholder="رسالتك بعد انكشاف المقلب (مثال: تعيش وتاكل غيرها يا بطل 😂)"></textarea>
+    <input type="text" id="pr-q" placeholder="سؤال الزر الهارب (اختياري - مثال: رح تعزمني عالعشاء؟)">
+    <textarea id="pr-msg" rows="2" placeholder="رسالتك بعد انكشاف المقلب (مثال: تعيش وتاكل غيرها 😂)"></textarea>
     <button class="btn" style="background:#ef4444;" onclick="makePrank()">إنشاء رابط المقلب</button>
     <div id="pr-res" class="result-area" style="display:none;">
       <p id="pr-link" style="word-break:break-all;color:#f87171;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p>
@@ -136,9 +143,9 @@ footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem;
     </div>
   </div>
 </main>
-<div id="prank-screen" style="display:none;position:fixed;inset:0;background:#000;color:#0f0;z-index:9999;padding:25px;font-family:monospace;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
-  <div id="pr-logs" style="text-align:left;direction:ltr;width:100%;max-width:500px;font-size:0.95rem;line-height:1.6;"></div>
-  <div id="pr-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;font-family:system-ui,sans-serif;">
+<div id="prank-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+  <div id="pr-stage" style="width:100%;max-width:500px;"></div>
+  <div id="pr-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
     <h1 style="font-size:2.5rem;margin-bottom:10px;">😂 مقلب!</h1>
     <h3 id="pr-show-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3>
     <button class="btn" onclick="location.href=location.pathname">ادخل للموقع الرئيسي</button>
@@ -238,45 +245,74 @@ function countText(){
 function copyRaw(txt,btn){navigator.clipboard.writeText(txt);let o=btn.innerText;btn.innerText='تم النسخ ✓';setTimeout(()=>btn.innerText=o,1500);}
 
 function makePrank(){
+  let t=document.getElementById("pr-type").value;
   let n=document.getElementById("pr-name").value.trim()||"صديقي";
-  let m=document.getElementById("pr-msg").value.trim()||"تعيش وتاكل غيرها 😂";
-  let data=btoa(unescape(encodeURIComponent(JSON.stringify({n:n,m:m}))));
+  let q=document.getElementById("pr-q").value.trim()||"هل تعترف إني أذكى منك؟ 😎";
+  let m=document.getElementById("pr-msg").value.trim()||"تعيش وتاكل غيرها يا بطل 😂";
+  let data=btoa(unescape(encodeURIComponent(JSON.stringify({t:t,n:n,q:q,m:m}))));
   let url=location.origin+location.pathname+"?p="+data;
   document.getElementById("pr-link").innerText=url;
   document.getElementById("pr-res").style.display="block";
 }
+function revealPrank(msg){
+  document.body.style.transform="none";
+  document.getElementById("pr-stage").style.display="none";
+  document.getElementById("pr-show-msg").innerText=msg;
+  document.getElementById("pr-reveal").style.display="block";
+}
 (function checkPrank(){
-  let params=new URLSearchParams(location.search);
-  let p=params.get("p");
+  let p=new URLSearchParams(location.search).get("p");
   if(!p)return;
   try{
     let obj=JSON.parse(decodeURIComponent(escape(atob(p))));
     let scr=document.getElementById("prank-screen");
-    let logs=document.getElementById("pr-logs");
+    let stg=document.getElementById("pr-stage");
     scr.style.display="flex";
-    let lines=[
-      "> Connecting to device of ["+obj.n+"]...",
-      "> Bypassing security firewall... [OK]",
-      "> Accessing Gallery & WhatsApp messages... [100%]",
-      "> Uploading data to public server...",
-      "<span style='color:#ef4444;font-weight:bold;font-size:1.2rem;'>⚠️ WARNING: SYSTEM COMPROMISED! ⚠️</span>"
-    ];
-    let idx=0;
-    let iv=setInterval(()=>{
-      if(idx<lines.length){
-        logs.innerHTML+=lines[idx]+"<br><br>";
-        idx++;
-      }else{
-        clearInterval(iv);
-        setTimeout(()=>{
-          logs.style.display="none";
-          document.getElementById("pr-show-msg").innerText=obj.m;
-          document.getElementById("pr-reveal").style.display="block";
-        },1800);
-      }
-    },850);
+
+    if(obj.t==="hack"){
+      scr.style.background="#000"; scr.style.color="#0f0"; scr.style.fontFamily="monospace";
+      stg.style.textAlign="left"; stg.style.direction="ltr";
+      let lines=["> Connecting to ["+obj.n+"] device...","> Bypassing firewall... [OK]","> Reading WhatsApp & Gallery... [100%]","<span style='color:#ef4444;font-weight:bold;font-size:1.2rem;'>⚠️ SYSTEM COMPROMISED! ⚠️</span>"];
+      let idx=0;
+      let iv=setInterval(()=>{
+        if(idx<lines.length){stg.innerHTML+=lines[idx]+"<br><br>";idx++;}
+        else{clearInterval(iv);setTimeout(()=>revealPrank(obj.m),1600);}
+      },800);
+    }
+    else if(obj.t==="run"){
+      stg.innerHTML=`<h2 style="margin-bottom:25px;font-size:1.6rem;">يا ${obj.n}.. جاوب بصراحة 👇</h2>
+      <p style="font-size:1.3rem;color:#60a5fa;margin-bottom:30px;">${obj.q}</p>
+      <div style="display:flex;gap:15px;justify-content:center;align-items:center;min-height:120px;">
+        <button class="btn btn-green" style="font-size:1.2rem;padding:14px 30px;" onclick="revealPrank('كنت متأكد إنك رح توافق! 😂\n'+decodeURIComponent('${encodeURIComponent(obj.m)}'))">نعم أكيد 😍</button>
+        <button id="run-btn" class="btn" style="background:#ef4444;font-size:1.1rem;padding:12px 24px;transition:0.15s;" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا مستحيل ❌</button>
+      </div>`;
+    }
+    else if(obj.t==="flip"){
+      document.body.style.transition="transform 0.8s ease";
+      document.body.style.transform="rotate(180deg)";
+      stg.innerHTML=`<h1 style="font-size:3rem;">🙃</h1><h2 style="color:#f59e0b;margin:15px 0;">تم قلب شاشة هاتفك يا ${obj.n}!</h2><p style="color:#9ca3af;">جاري تعطيل مستشعر الدوران...</p>`;
+      setTimeout(()=>revealPrank(obj.m),3800);
+    }
+    else if(obj.t==="bat"){
+      scr.style.background="#1a0505";
+      let sec=5;
+      stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2 style="color:#f87171;margin:12px 0;">تحذير حرج يا ${obj.n}!</h2><p style="font-size:1.1rem;">بطارية الهاتف فارغة تماماً، سيتم إيقاف التشغيل خلال <strong id="bat-sec" style="font-size:1.5rem;color:#fff;">5</strong> ثوانٍ...</p>`;
+      let iv=setInterval(()=>{
+        sec--;
+        let el=document.getElementById("bat-sec");
+        if(el)el.innerText=sec;
+        if(sec<=0){clearInterval(iv);revealPrank(obj.m);}
+      },900);
+    }
   }catch(e){}
 })();
+function moveRunBtn(){
+  let b=document.getElementById("run-btn");
+  if(!b)return;
+  b.style.position="fixed";
+  b.style.left=Math.floor(Math.random()*70+10)+"%";
+  b.style.top=Math.floor(Math.random()*70+15)+"%";
+}
 </script>
 </body>
 </html>
