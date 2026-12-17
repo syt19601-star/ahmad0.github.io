@@ -124,13 +124,15 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <button class="tab" onclick="openTab('sec-games','xo',this)">🎮 لعبة X-O</button>
   </div>
   <div id="prank" class="tool-box active">
-    <h2>🎭 صانع روابط المقالب (4 مقالب مصلّحة)</h2>
+    <h2>🎭 صانع روابط المقالب (6 مقالب مصلّحة)</h2>
     <p class="desc">اختر نوع المقلب، اكتب اسم صديقك ورسالتك المضحكة، ثم انسخ الرابط وأرسله له!</p>
     <select id="pr-type">
       <option value="hack">💻 1. شاشة التهكير الوهمية (أكواد سريعة)</option>
       <option value="run">🏃‍♂️ 2. الزر الهارب (ما بيقدر يضغط لا أبداً!)</option>
       <option value="flip">🔄 3. مقلب الشاشة المقلوبة والاهتزاز</option>
       <option value="bat">🪫 4. تحذير البطارية 1% وإغلاق الهاتف</option>
+      <option value="crack">💥 5. مقلب كسر زجاج الشاشة المفاجئ</option>
+      <option value="virus">🚨 6. فيروس تشفير الصور وجهات الاتصال</option>
     </select>
     <input type="text" id="pr-name" placeholder="اسم صديقك (مثال: محمد)">
     <input type="text" id="pr-q" placeholder="سؤال الزر الهارب (مثال: رح تعزمني عالعشاء؟)">
@@ -289,8 +291,15 @@ let sTag=document.createElement('script');
 sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js';
 document.head.appendChild(sTag);
 
-function encObj(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
-function decObj(s){return JSON.parse(decodeURIComponent(escape(atob(s))));}
+function encObj(o){
+  let b64 = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decObj(s){
+  let b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+  while(b64.length % 4) b64 += "=";
+  return JSON.parse(decodeURIComponent(escape(atob(b64))));
+}
 function goHome(){document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none');document.getElementById('home-view').style.display='block';document.getElementById('home-btn').style.display='none';}
 function openSection(id){document.getElementById('home-view').style.display='none';document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';document.getElementById('home-btn').style.display='inline-block';}
 function openTab(secId,tabId,el){let sec=document.getElementById(secId);sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active'));sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(tabId).classList.add('active');el.classList.add('active');}
@@ -412,7 +421,8 @@ function calcLove(){
   let params=new URLSearchParams(location.search),scr=document.getElementById('overlay-screen'),stg=document.getElementById('ov-stage');
   if(params.get('p')){
     try{
-      let o=decObj(params.get('p'));scr.style.display='flex';
+      let o=decObj(params.get('p'));
+      scr.style.display='flex';
       if(o.t==='hack'){
         scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.textAlign='left';stg.style.direction='ltr';
         let lines=['> Connecting to ['+o.n+']...','> Bypassing security... [OK]','> Reading Gallery & Chats... [100%]','<span style="color:#ef4444;font-weight:bold;">⚠️ SYSTEM COMPROMISED! ⚠️</span>'];
@@ -428,8 +438,16 @@ function calcLove(){
         scr.style.background='#1a0505';let sec=5;
         stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2 style="color:#f87171;margin:12px 0;">تحذير حرج يا ${o.n}!</h2><p>سيتم إغلاق الهاتف خلال <strong id="b-sec" style="font-size:1.6rem;">5</strong> ثوانٍ...</p>`;
         let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900);
+      }else if(o.t==='crack'){
+        scr.style.background='radial-gradient(circle at center, #1e293b 0%, #000 100%)';
+        stg.innerHTML=`<svg viewBox="0 0 200 200" style="width:240px;height:240px;stroke:#fff;stroke-width:1.5;fill:none;opacity:0.85;"><path d="M100 100 L20 10 M100 100 L180 30 M100 100 L190 150 M100 100 L40 190 M100 100 L10 110 M60 55 L90 40 L130 65 L145 115 L110 145 L65 130 Z"/></svg><h2 style="color:#ef4444;margin-top:10px;">💥 انكسرت شاشة هاتفك يا ${o.n}!</h2><p style="color:#9ca3af;margin-top:6px;">تم رصد ضغط عالي على زجاج الشاشة...</p>`;
+        setTimeout(()=>revealOv('😂 مقلب!',o.m),3500);
+      }else if(o.t==='virus'){
+        scr.style.background='#220404';let pct=0;
+        stg.innerHTML=`<h1 style="font-size:3.5rem;">🚨</h1><h2 style="color:#ef4444;margin:10px 0;">فيروس خطير في جهاز ${o.n}!</h2><p style="margin-bottom:15px;">جاري تشفير الصور وإرسالها لجهات الاتصال...</p><div style="background:#000;border-radius:10px;height:22px;width:100%;overflow:hidden;border:1px solid #ef4444;"><div id="v-bar" style="background:#ef4444;height:100%;width:0%;"></div></div><p id="v-txt" style="margin-top:8px;font-weight:bold;">0%</p>`;
+        let iv=setInterval(()=>{pct+=20;let b=document.getElementById('v-bar'),tx=document.getElementById('v-txt');if(b)b.style.width=pct+'%';if(tx)tx.innerText=pct+'%';if(pct>=100){clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),700);}},700);
       }
-    }catch(e){}
+    }catch(e){alert("خطأ: "+e.message);}
   }else if(params.get('c')){
     try{
       let o=decObj(params.get('c'));scr.style.display='flex';
