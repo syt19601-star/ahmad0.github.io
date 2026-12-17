@@ -59,6 +59,8 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <div class="menu-card" onclick="openSection('sec-crush')"><span class="ico">💘</span><h3>3. رادار الإعجاب السري</h3><p>اكتب يوزر الإنستا لمن تحب وأنشئ رابط تطابق سري لا يكشف اسمك إلا إذا بادلك الشعور!</p></div>
     <div class="menu-card" onclick="openSection('sec-love')"><span class="ico">❤️</span><h3>4. مقياس الحب والتوافق</h3><p>اكتب اسمين واكتشف نسبة الحب والانسجام بينهما مع تحليل طريف لثنائيكما.</p></div>
     <div class="menu-card" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك دون كشف أسمائهم!</p></div>
+    <div class="menu-card" onclick="openSection('sec-chat')"><span class="ico">💬</span><h3>6. غرفة الدردشة الحية</h3><p>تواصل وتحدث مباشرة مع جميع زوار الموقع لحظة بلحظة بحسابك في Google!</p></div>
+    <div class="menu-card" onclick="openSection('sec-poll')"><span class="ico">🗳️</span><h3>7. مستشار القرارات (تصويت)</h3><p>محتار بين خيارين أو أكثر؟ انشر استطلاعك ودع الناس تصوّت لمساعدتك في اتخاذ القرار!</p></div>
   </div>
 </div>
 <div id="sec-tools" class="sec-view">
@@ -207,6 +209,52 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
   </div>
 </div>
 
+<div id="sec-chat" class="sec-view">
+  <div class="tool-box active">
+    <h2>💬 غرفة الدردشة الجماعية الحية</h2>
+    <p class="desc">تحدث مع أصدقائك وزوار الموقع مباشرة! (يظهر اسمك وصورتك من Google)</p>
+    <div id="chat-logged-out" style="text-align:center;padding:15px 0;">
+      <button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك بحساب Google للمشاركة في الشات</button>
+    </div>
+    <div id="chat-logged-in" style="display:none;">
+      <div id="chat-box" style="height:340px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;">
+        <p style="color:var(--muted);text-align:center;">جاري تحميل المحادثة...</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="chat-input" placeholder="اكتب رسالتك للجميع..." style="margin-bottom:0;" onkeypress="if(event.key==='Enter') sendChatMsg()">
+        <button class="btn btn-green" onclick="sendChatMsg()">إرسال ➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-poll" class="sec-view">
+  <div class="tool-box active">
+    <h2>🗳️ مستشار القرارات (استطلاعات الرأي)</h2>
+    <p class="desc">محتار بين أمرين أو أكثر؟ انشر سؤالك وخياراتك ليصوّت الناس وتأخذ القرار الصح!</p>
+    <div id="poll-logged-out" style="text-align:center;padding:10px 0;margin-bottom:15px;background:var(--bg);border-radius:12px;">
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px;">سجّل دخولك بحساب Google لنشر استطلاع جديد أو التصويت:</p>
+      <button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 تسجيل الدخول بحساب Google</button>
+    </div>
+    <div id="poll-creator" style="display:none;background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--border);margin-bottom:22px;">
+      <h3 style="font-size:1.05rem;margin-bottom:10px;color:#60a5fa;">➕ انشر حيرتك / استطلاع جديد:</h3>
+      <input type="text" id="poll-q" placeholder="اكتب سؤالك (مثال: محتار أشتري آيفون 15 ولا سامسونج S24؟)">
+      <div id="poll-opts-list">
+        <input type="text" class="p-opt" placeholder="الخيار الأول">
+        <input type="text" class="p-opt" placeholder="الخيار الثاني">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" style="background:#374151;" onclick="addPollOpt()">+ إضافة خيار آخر</button>
+        <button class="btn btn-purple" onclick="createPoll()">نشر الاستطلاع للجميع 🚀</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>📊 الاستطلاعات المفتوحة للتصويت:</h3>
+      <button class="btn" style="padding:5px 12px;font-size:0.8rem;" onclick="loadPolls()">تحديث 🔄</button>
+    </div>
+    <div id="polls-feed"><p style="color:var(--muted);text-align:center;">جاري تحميل الاستطلاعات...</p></div>
+  </div>
+</div>
 <div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
   <div id="ov-stage" style="width:100%;max-width:480px;"></div>
   <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
@@ -248,6 +296,12 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
     document.getElementById("ngl-logged-out").style.display = "none";
     document.getElementById("ngl-logged-in").style.display = "block";
+    document.getElementById("chat-logged-out").style.display = "none";
+    document.getElementById("chat-logged-in").style.display = "block";
+    document.getElementById("poll-logged-out").style.display = "none";
+    document.getElementById("poll-creator").style.display = "block";
+    window.startChatListener();
+    window.loadPolls();
     document.getElementById("user-name").innerText = user.displayName || "مستخدم";
     let link = location.origin + location.pathname + "?to=" + user.uid + "&uname=" + encodeURIComponent(user.displayName || "صديقك");
     document.getElementById("my-ngl-url").innerText = link;
@@ -255,6 +309,11 @@ onAuthStateChanged(auth, (user) => {
   } else {
     document.getElementById("ngl-logged-out").style.display = "block";
     document.getElementById("ngl-logged-in").style.display = "none";
+    document.getElementById("chat-logged-out").style.display = "block";
+    document.getElementById("chat-logged-in").style.display = "none";
+    document.getElementById("poll-logged-out").style.display = "block";
+    document.getElementById("poll-creator").style.display = "none";
+    window.loadPolls();
   }
 });
 
