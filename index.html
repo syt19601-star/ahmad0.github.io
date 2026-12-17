@@ -11,33 +11,33 @@ body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; 
 header { background:rgba(17,24,39,0.92); border-bottom:1px solid var(--border); padding:15px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
 .logo { font-size:1.2rem; font-weight:800; color:#60a5fa; cursor:pointer; }
 .home-btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:7px 14px; border-radius:10px; cursor:pointer; font-size:0.85rem; display:none; }
-#home-view { flex:1; max-width:900px; width:100%; margin:0 auto; padding:40px 5%; text-align:center; }
-.hero-title { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:900; margin-bottom:10px; background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-.hero-sub { color:var(--muted); margin-bottom:35px; font-size:1rem; }
-.menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; text-align:right; }
-.menu-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; cursor:pointer; transition:0.25s; }
-.menu-card:hover { transform:translateY(-4px); border-color:var(--primary); }
-.menu-card .ico { font-size:2.2rem; margin-bottom:12px; display:block; }
-.menu-card h3 { font-size:1.15rem; margin-bottom:6px; }
-.menu-card p { color:var(--muted); font-size:0.85rem; line-height:1.5; }
+#home-view { flex:1; max-width:950px; width:100%; margin:0 auto; padding:35px 5%; text-align:center; }
+.hero-title { font-size:clamp(1.8rem,5vw,2.5rem); font-weight:900; margin-bottom:10px; background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-sub { color:var(--muted); margin-bottom:30px; font-size:0.98rem; }
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; text-align:right; }
+.menu-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; cursor:pointer; transition:0.2s; }
+.menu-card:hover { transform:translateY(-3px); border-color:var(--primary); }
+.menu-card .ico { font-size:2rem; margin-bottom:10px; display:block; }
+.menu-card h3 { font-size:1.1rem; margin-bottom:5px; }
+.menu-card p { color:var(--muted); font-size:0.83rem; line-height:1.45; }
 .sec-view { display:none; flex:1; max-width:900px; width:100%; margin:15px auto 40px; padding:0 5%; }
 .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:15px; scrollbar-width:none; }
 .tab { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:9px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; font-weight:600; font-size:0.88rem; }
 .tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
-.tool-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px; display:none; }
+.tool-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; display:none; }
 .tool-box.active { display:block; }
-h2 { font-size:1.3rem; margin-bottom:8px; }
-p.desc { color:var(--muted); font-size:0.88rem; margin-bottom:18px; line-height:1.5; }
+h2 { font-size:1.28rem; margin-bottom:8px; }
+p.desc { color:var(--muted); font-size:0.88rem; margin-bottom:16px; line-height:1.5; }
 input, textarea, select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:12px 14px; border-radius:12px; font-size:0.95rem; margin-bottom:12px; outline:none; }
-.btn { background:var(--primary); color:#fff; border:none; padding:12px 20px; border-radius:12px; font-weight:600; cursor:pointer; font-size:0.92rem; }
+.btn { background:var(--primary); color:#fff; border:none; padding:11px 18px; border-radius:12px; font-weight:600; cursor:pointer; font-size:0.9rem; }
 .btn-green { background:var(--accent); } .btn-purple { background:var(--purple); } .btn-orange { background:var(--orange); color:#000; } .btn-pink { background:var(--pink); } .btn-red { background:var(--red); }
-.result-area { margin-top:18px; padding:18px; background:var(--bg); border:1px dashed var(--border); border-radius:14px; text-align:center; }
-.fancy-item, .msg-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:12px 15px; border-radius:12px; border:1px solid var(--border); margin-bottom:10px; text-align:right; gap:10px; }
+.result-area { margin-top:16px; padding:16px; background:var(--bg); border:1px dashed var(--border); border-radius:14px; text-align:center; }
+.fancy-item, .msg-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:11px 14px; border-radius:12px; border:1px solid var(--border); margin-bottom:9px; text-align:right; gap:10px; }
 .row-inputs { display:flex; gap:8px; margin-bottom:10px; } .row-inputs input { margin-bottom:0; }
-.xo-board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:280px; margin:15px auto; }
-.xo-cell { aspect-ratio:1; background:var(--bg); border:2px solid var(--border); border-radius:14px; font-size:2.3rem; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.xo-board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:270px; margin:15px auto; }
+.xo-cell { aspect-ratio:1; background:var(--bg); border:2px solid var(--border); border-radius:14px; font-size:2.2rem; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; }
 .xo-cell.x { color:#60a5fa; } .xo-cell.o { color:#f472b6; }
-.score-bar { display:flex; justify-content:space-around; background:var(--bg); padding:10px; border-radius:12px; border:1px solid var(--border); max-width:280px; margin:0 auto; }
+.score-bar { display:flex; justify-content:space-around; background:var(--bg); padding:10px; border-radius:12px; border:1px solid var(--border); max-width:270px; margin:0 auto; }
 .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px; }
 .stat-card { background:var(--bg); padding:14px; border-radius:12px; text-align:center; border:1px solid var(--border); }
 .stat-card h3 { color:#60a5fa; font-size:1.4rem; }
@@ -49,18 +49,20 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
   <div class="logo" onclick="goHome()">⚡ موقع أحمد المجاني</div>
   <button id="home-btn" class="home-btn" onclick="goHome()">🏠 الرئيسية</button>
 </header>
-
 <div id="home-view">
   <h1 class="hero-title">مرحباً بك في موقع أحمد المجاني 100%</h1>
   <p class="hero-sub">اختر القسم الذي يناسبك واستمتع بأقوى الأدوات والألعاب والرسائل السرية مجاناً</p>
   <div class="menu-grid">
     <div class="menu-card" onclick="openSection('sec-tools')"><span class="ico">🛠️</span><h3>1. صندوق الأدوات الذكية</h3><p>زخرفة الأسماء، حاسبة المعدل، تقسيم الفاتورة، واتساب، QR، كلمات مرور، وعداد النصوص.</p></div>
-    <div class="menu-card" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>صانع المقالب الأربعة، لعبة صراحة وتحدي (بدون تكرار)، قرعة الأصحاب، وتحدي X-O.</p></div>
+    <div class="menu-card" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>6 مقالب مصلّحة، صراحة وتحدي، قرعة الأصحاب، X-O، واختبار سرعة ردة الفعل.</p></div>
     <div class="menu-card" onclick="openSection('sec-crush')"><span class="ico">💘</span><h3>3. رادار الإعجاب السري</h3><p>اكتب يوزر الإنستا لمن تحب وأنشئ رابط تطابق سري لا يكشف اسمك إلا إذا بادلك الشعور!</p></div>
     <div class="menu-card" onclick="openSection('sec-love')"><span class="ico">❤️</span><h3>4. مقياس الحب والتوافق</h3><p>اكتب اسمين واكتشف نسبة الحب والانسجام بينهما مع تحليل طريف لثنائيكما.</p></div>
-    <div class="menu-card" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك دون كشف أسمائهم!</p></div>
-    <div class="menu-card" onclick="openSection('sec-chat')"><span class="ico">💬</span><h3>6. غرفة الدردشة الحية</h3><p>تواصل وتحدث مباشرة مع جميع زوار الموقع لحظة بلحظة بحسابك في Google!</p></div>
-    <div class="menu-card" onclick="openSection('sec-poll')"><span class="ico">🗳️</span><h3>7. مستشار القرارات (تصويت)</h3><p>محتار بين خيارين أو أكثر؟ انشر استطلاعك ودع الناس تصوّت لمساعدتك في اتخاذ القرار!</p></div>
+    <div class="menu-card" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك بسرية.</p></div>
+    <div class="menu-card" onclick="openSection('sec-chat')"><span class="ico">💬</span><h3>6. غرفة الدردشة الحية</h3><p>تحدث مباشرة مع زوار الموقع مع ميزة الرد، التفاعلات، والاسم المستعار!</p></div>
+    <div class="menu-card" onclick="openSection('sec-poll')"><span class="ico">🗳️</span><h3>7. مستشار القرارات (تصويت)</h3><p>محتار بين خيارين أو أكثر؟ انشر استطلاعك ودع الناس تصوّت لمساعدتك في القرار!</p></div>
+    <div class="menu-card" onclick="openSection('sec-confess')"><span class="ico">📢</span><h3>8. حائط الاعترافات العامة</h3><p>اكتب اعترافك أو فضفضتك للجميع بدون ظهور اسمك وتفاعل مع اعترافات الآخرين!</p></div>
+    <div class="menu-card" onclick="openSection('sec-ideas')"><span class="ico">💡</span><h3>9. بنك الأفكار والمقترحات</h3><p>اقترح ميزات جديدة للموقع أو أفكار مشاريع وصوّت للأفكار الأفضل!</p></div>
+    <div class="menu-card" onclick="openSection('sec-mafia')" style="border-color:#ef4444;"><span class="ico">🕵️</span><h3>10. لعبة المافيا أونلاين</h3><p>أنشئ غرفة مع أصحابك! توزيع أدوار سري وشات ذكي للنهار والليل وتصويت حي!</p></div>
   </div>
 </div>
 <div id="sec-tools" class="sec-view">
@@ -74,11 +76,11 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <button class="tab" onclick="openTab('sec-tools','text',this)">📝 عداد النصوص</button>
   </div>
   <div id="fancy" class="tool-box active">
-    <h2>زخرفة الأسماء والبايو</h2><p class="desc">اكتب اسمك بالعربي أو الإنجليزي واحصل على أشكال مزخرفة للنسخ</p>
+    <h2>زخرفة الأسماء والبايو</h2><p class="desc">اكتب اسمك واحصل على أشكال مزخرفة للنسخ</p>
     <input type="text" id="fancy-in" placeholder="اكتب اسمك هنا..." oninput="makeFancy()"><div id="fancy-list"></div>
   </div>
   <div id="gpa" class="tool-box">
-    <h2>حاسبة المعدل الجامعي والمدرسي</h2><p class="desc">أدخل علاماتك (من 100) وعدد الساعات لحساب معدلك</p>
+    <h2>حاسبة المعدل الجامعي والمدرسي</h2><p class="desc">أدخل علاماتك (من 100) وعدد الساعات</p>
     <div id="gpa-rows">
       <div class="row-inputs"><input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3"></div>
       <div class="row-inputs"><input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3"></div>
@@ -87,7 +89,7 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <div id="gpa-res" class="result-area" style="display:none;"><h3 id="gpa-val" style="font-size:1.8rem;color:#60a5fa;"></h3><p id="gpa-grade" style="color:var(--accent);margin-top:5px;font-weight:bold;"></p></div>
   </div>
   <div id="split" class="tool-box">
-    <h2>تقسيم الفاتورة بين الأصحاب</h2><p class="desc">احسب حصة كل شخص من الفاتورة بسرعة</p>
+    <h2>تقسيم الفاتورة بين الأصحاب</h2><p class="desc">احسب حصة كل شخص من الفاتورة</p>
     <input type="number" id="sp-total" placeholder="المبلغ الإجمالي"><input type="number" id="sp-people" placeholder="عدد الأشخاص">
     <button class="btn btn-orange" onclick="calcSplit()">قسّم المبلغ</button>
     <div id="sp-res" class="result-area" style="display:none;"><p style="color:var(--muted);">حصة كل شخص:</p><h2 id="sp-each" style="font-size:2rem;color:#fbbf24;margin-top:6px;"></h2></div>
@@ -100,41 +102,41 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <div id="wa-res" class="result-area" style="display:none;"><p id="wa-link" style="word-break:break-all;color:#60a5fa;margin-bottom:12px;direction:ltr;"></p><button class="btn" onclick="copyRaw(document.getElementById('wa-link').innerText,this)">نسخ الرابط</button><a id="wa-open" href="#" target="_blank" class="btn btn-green" style="text-decoration:none;margin-right:8px;">فتح واتساب</a></div>
   </div>
   <div id="qr" class="tool-box">
-    <h2>توليد رمز QR فوري</h2><p class="desc">حوّل أي نص أو رابط إلى صورة باركود جاهزة للمسح</p>
+    <h2>توليد رمز QR فوري</h2><p class="desc">حوّل أي نص أو رابط إلى صورة باركود</p>
     <input type="text" id="qr-input" placeholder="اكتب النص أو الرابط هنا...">
     <button class="btn" onclick="makeQR()">توليد الباركود</button>
     <div id="qr-res" class="result-area" style="display:none;"><canvas id="qr-canvas" style="border-radius:12px;background:#fff;padding:12px;max-width:100%;"></canvas><br><br><button class="btn btn-green" onclick="downloadQR()">تحميل الصورة (PNG)</button></div>
   </div>
   <div id="pass" class="tool-box">
-    <h2>مولد كلمات المرور القوية</h2><p class="desc">أنشئ كلمة مرور عشوائية آمنة لحماية حساباتك</p>
+    <h2>مولد كلمات المرور القوية</h2><p class="desc">أنشئ كلمة مرور عشوائية آمنة</p>
     <select id="pass-len"><option value="12">12 حرف</option><option value="16" selected>16 حرف</option><option value="24">24 حرف</option></select>
     <button class="btn" onclick="makePass()">توليد كلمة مرور</button>
     <div id="pass-res" class="result-area" style="display:none;"><h3 id="pass-val" style="font-family:monospace;letter-spacing:1px;margin-bottom:12px;direction:ltr;"></h3><button class="btn btn-green" onclick="copyRaw(document.getElementById('pass-val').innerText,this)">نسخ كلمة المرور</button></div>
   </div>
   <div id="text" class="tool-box">
-    <h2>محلل وعداد النصوص</h2><p class="desc">احسب عدد الكلمات والحروف ووقت القراءة لأي نص</p>
+    <h2>محلل وعداد النصوص</h2><p class="desc">احسب عدد الكلمات والحروف ووقت القراءة</p>
     <textarea id="txt-area" rows="5" placeholder="اكتب أو الصق النص هنا..." oninput="countText()"></textarea>
     <div class="stats-grid"><div class="stat-card"><h3 id="c-words">0</h3><span>كلمة</span></div><div class="stat-card"><h3 id="c-chars">0</h3><span>حرف</span></div><div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div></div>
   </div>
 </div>
-
 <div id="sec-games" class="sec-view">
   <div class="tabs">
     <button class="tab active" onclick="openTab('sec-games','prank',this)">🎭 صانع المقالب</button>
     <button class="tab" onclick="openTab('sec-games','truth',this)">🔥 صراحة وتحدي</button>
     <button class="tab" onclick="openTab('sec-games','wheel',this)">🎲 قرعة الأصحاب</button>
     <button class="tab" onclick="openTab('sec-games','xo',this)">🎮 لعبة X-O</button>
+    <button class="tab" onclick="openTab('sec-games','react',this)">⏱️ سرعة ردة الفعل</button>
   </div>
   <div id="prank" class="tool-box active">
     <h2>🎭 صانع روابط المقالب (6 مقالب مصلّحة)</h2>
     <p class="desc">اختر نوع المقلب، اكتب اسم صديقك ورسالتك المضحكة، ثم انسخ الرابط وأرسله له!</p>
     <select id="pr-type">
-      <option value="hack">💻 1. شاشة التهكير الوهمية (أكواد سريعة)</option>
-      <option value="run">🏃‍♂️ 2. الزر الهارب (ما بيقدر يضغط لا أبداً!)</option>
-      <option value="flip">🔄 3. مقلب الشاشة المقلوبة والاهتزاز</option>
+      <option value="hack">💻 1. شاشة التهكير الوهمية</option>
+      <option value="run">🏃‍♂️ 2. الزر الهارب (لا يمكن الضغط على لا)</option>
+      <option value="flip">🔄 3. مقلب الشاشة المقلوبة</option>
       <option value="bat">🪫 4. تحذير البطارية 1% وإغلاق الهاتف</option>
-      <option value="crack">💥 5. مقلب كسر زجاج الشاشة المفاجئ</option>
-      <option value="virus">🚨 6. فيروس تشفير الصور وجهات الاتصال</option>
+      <option value="crack">💥 5. مقلب كسر زجاج الشاشة</option>
+      <option value="virus">🚨 6. فيروس تشفير الصور والملفات</option>
     </select>
     <input type="text" id="pr-name" placeholder="اسم صديقك (مثال: محمد)">
     <input type="text" id="pr-q" placeholder="سؤال الزر الهارب (مثال: رح تعزمني عالعشاء؟)">
@@ -159,71 +161,56 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
     <div class="xo-board" id="xo-board"></div>
     <div style="text-align:center;"><p id="xo-status" style="margin-bottom:12px;font-weight:bold;color:var(--accent);"></p><button class="btn" onclick="resetXO()">جولة جديدة</button></div>
   </div>
+  <div id="react" class="tool-box">
+    <h2>⏱️ اختبار سرعة ردة الفعل</h2><p class="desc">انتظر حتى يتحول المربع إلى الأخضر ثم اضغط بأقصى سرعة!</p>
+    <div id="rt-box" onclick="handleRtClick()" style="background:#ef4444;height:170px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:bold;cursor:pointer;user-select:none;margin-bottom:15px;">اضغط هنا للبدء</div>
+    <h3 style="margin-bottom:10px;">🏆 أسرع 5 لاعبين بالموقع:</h3>
+    <div id="rt-board"><p style="color:var(--muted);font-size:0.85rem;">جاري التحميل...</p></div>
+  </div>
 </div>
+
 <div id="sec-crush" class="sec-view">
   <div class="tool-box active">
-    <h2>💘 رادار الإعجاب السري (Secret Crush)</h2>
-    <p class="desc">اكتب يوزر حسابك على إنستغرام ويوزر الشخص الذي تحبه؛ سنعطيك رابطاً سرياً تنشره ستوري أو ترسله له، ولن ينكشف اسمك إلا إذا دخل هو وكتب يوزرك أيضاً!</p>
-    <input type="text" id="cr-me" placeholder="يوزر الإنستا الخاص بك (مثال: ahmad.99)">
-    <input type="text" id="cr-target" placeholder="يوزر الشخص الذي تحبه (مثال: sara.x)">
-    <input type="text" id="cr-hint" placeholder="تلميح سري يظهر له (مثال: معك بنفس الجامعة 😉)">
+    <h2>💘 رادار الإعجاب السري</h2><p class="desc">اكتب يوزر الإنستا تبعك ويوزر من تحب؛ لن ينكشف اسمك إلا إذا دخل وكتب يوزرك أيضاً!</p>
+    <input type="text" id="cr-me" placeholder="يوزر الإنستا الخاص بك"><input type="text" id="cr-target" placeholder="يوزر الشخص الذي تحبه"><input type="text" id="cr-hint" placeholder="تلميح سري يظهر له">
     <button class="btn btn-pink" onclick="makeCrushLink()">إنشاء رابط التطابق السري</button>
-    <div id="cr-res" class="result-area" style="display:none;"><p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;">انشر هذا الرابط في الستوري أو أرسله للطرف الثاني:</p><p id="cr-link" style="word-break:break-all;color:#f472b6;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-green" onclick="copyRaw(document.getElementById('cr-link').innerText,this)">نسخ الرابط السري</button></div>
+    <div id="cr-res" class="result-area" style="display:none;"><p id="cr-link" style="word-break:break-all;color:#f472b6;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-green" onclick="copyRaw(document.getElementById('cr-link').innerText,this)">نسخ الرابط السري</button></div>
   </div>
 </div>
 
 <div id="sec-love" class="sec-view">
   <div class="tool-box active">
-    <h2>❤️ مقياس الحب والتوافق بين اسمين</h2>
-    <p class="desc">اكتب اسمك واسم من تحب لاكتشاف نسبة التوافق والانسجام بينكما!</p>
-    <input type="text" id="lv-1" placeholder="الاسم الأول (مثال: أحمد)">
-    <input type="text" id="lv-2" placeholder="الاسم الثاني (مثال: سارة)">
+    <h2>❤️ مقياس الحب والتوافق</h2><p class="desc">اكتب اسمين لاكتشاف نسبة التوافق والانسجام!</p>
+    <input type="text" id="lv-1" placeholder="الاسم الأول"><input type="text" id="lv-2" placeholder="الاسم الثاني">
     <button class="btn btn-pink" onclick="calcLove()">احسب نسبة الحب 💘</button>
-    <div id="lv-res" class="result-area" style="display:none;"><div style="font-size:3rem;margin-bottom:5px;">💖</div><h2 id="lv-pct" style="font-size:2.8rem;color:#f472b6;"></h2><p id="lv-msg" style="color:#fff;font-size:1.1rem;margin-top:10px;font-weight:bold;"></p></div>
+    <div id="lv-res" class="result-area" style="display:none;"><h2 id="lv-pct" style="font-size:2.8rem;color:#f472b6;"></h2><p id="lv-msg" style="color:#fff;font-size:1.1rem;margin-top:10px;font-weight:bold;"></p></div>
   </div>
 </div>
-
 <div id="sec-ngl" class="sec-view">
   <div class="tool-box active">
-    <h2>📩 صارحني - رسائل مجهولة للستوري</h2>
-    <p class="desc">سجّل دخولك بحساب Google للحصول على رابطك الخاص للستوري واستقبال الرسائل المجهولة في صندوق واردك هنا!</p>
-    <div id="ngl-logged-out" style="text-align:center;padding:20px 0;">
-      <button class="btn" style="background:#fff;color:#000;display:inline-flex;align-items:center;gap:10px;font-size:1rem;" onclick="loginGoogle()"><span>🔵</span><span>تسجيل الدخول باستخدام Google</span></button>
-    </div>
+    <h2>📩 صارحني - رسائل مجهولة للستوري</h2><p class="desc">سجّل دخولك بحساب Google للحصول على رابطك الخاص واستقبال الرسائل المجهولة!</p>
+    <div id="ngl-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 تسجيل الدخول باستخدام Google</button></div>
     <div id="ngl-logged-in" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;background:var(--bg);padding:12px;border-radius:12px;">
-        <span>أهلاً بك، <strong id="user-name" style="color:#60a5fa;"></strong></span>
-        <button class="btn btn-red" style="padding:6px 12px;font-size:0.8rem;" onclick="logoutGoogle()">خروج</button>
-      </div>
-      <div class="result-area" style="margin-top:0;margin-bottom:20px;">
-        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;">رابطك الخاص للستوري (أي شخص يفتحه سيسألك بدون ظهور اسمه):</p>
-        <p id="my-ngl-url" style="word-break:break-all;color:#a78bfa;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p>
-        <button class="btn btn-purple" onclick="copyRaw(document.getElementById('my-ngl-url').innerText,this)">نسخ رابط الستوري</button>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3>📥 صندوق الرسائل المجهولة:</h3>
-        <button class="btn" style="padding:6px 12px;font-size:0.8rem;" onclick="loadMessages()">تحديث 🔄</button>
-      </div>
-      <div id="messages-list"><p style="color:var(--muted);text-align:center;">جاري تحميل الرسائل...</p></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;background:var(--bg);padding:12px;border-radius:12px;"><span>أهلاً، <strong id="user-name" style="color:#60a5fa;"></strong></span><button class="btn btn-red" style="padding:6px 12px;font-size:0.8rem;" onclick="logoutGoogle()">خروج</button></div>
+      <div class="result-area" style="margin-top:0;margin-bottom:18px;"><p id="my-ngl-url" style="word-break:break-all;color:#a78bfa;margin-bottom:10px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-purple" onclick="copyRaw(document.getElementById('my-ngl-url').innerText,this)">نسخ رابط الستوري</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📥 صندوق الرسائل:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadMessages()">تحديث 🔄</button></div>
+      <div id="messages-list"></div>
     </div>
   </div>
 </div>
 
 <div id="sec-chat" class="sec-view">
   <div class="tool-box active">
-    <h2>💬 غرفة الدردشة الجماعية الحية</h2>
-    <p class="desc">تحدث مع أصدقائك وزوار الموقع مباشرة! (يظهر اسمك وصورتك من Google)</p>
-    <div id="chat-logged-out" style="text-align:center;padding:15px 0;">
-      <button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك بحساب Google للمشاركة في الشات</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+      <h2>💬 غرفة الدردشة الاحترافية</h2>
+      <div id="nick-box" style="display:none;gap:6px;"><input type="text" id="chat-nick" placeholder="اسم مستعار..." style="width:130px;padding:6px 10px;margin:0;font-size:0.85rem;"><button class="btn" style="padding:6px 10px;font-size:0.8rem;" onclick="saveNick()">حفظ</button></div>
     </div>
+    <div id="chat-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للمشاركة</button></div>
     <div id="chat-logged-in" style="display:none;">
-      <div id="chat-box" style="height:340px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;">
-        <p style="color:var(--muted);text-align:center;">جاري تحميل المحادثة...</p>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <input type="text" id="chat-input" placeholder="اكتب رسالتك للجميع..." style="margin-bottom:0;" onkeypress="if(event.key==='Enter') sendChatMsg()">
-        <button class="btn btn-green" onclick="sendChatMsg()">إرسال ➤</button>
-      </div>
+      <div id="chat-box" style="height:340px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px;"></div>
+      <div id="reply-preview" style="display:none;background:#1e293b;padding:7px 12px;border-radius:10px;margin-bottom:8px;justify-content:space-between;align-items:center;border-right:3px solid #3b82f6;"><span id="reply-txt" style="font-size:0.82rem;color:#cbd5e1;"></span><span style="cursor:pointer;color:#ef4444;" onclick="cancelReply()">✖</span></div>
+      <div style="display:flex;gap:6px;padding-bottom:8px;"><button class="tab" style="padding:5px 10px;" onclick="addEmoji('😂')">😂</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('❤️')">❤️</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('🔥')">🔥</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('👑')">👑</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('😎')">😎</button></div>
+      <div style="display:flex;gap:8px;"><input type="text" id="chat-input" placeholder="اكتب رسالتك..." style="margin:0;" onkeypress="if(event.key==='Enter') sendChatMsg()"><button class="btn btn-green" onclick="sendChatMsg()">إرسال</button></div>
     </div>
   </div>
 </div>
@@ -231,36 +218,55 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
 <div id="sec-poll" class="sec-view">
   <div class="tool-box active">
     <h2>🗳️ مستشار القرارات (استطلاعات الرأي)</h2>
-    <p class="desc">محتار بين أمرين أو أكثر؟ انشر سؤالك وخياراتك ليصوّت الناس وتأخذ القرار الصح!</p>
-    <div id="poll-logged-out" style="text-align:center;padding:10px 0;margin-bottom:15px;background:var(--bg);border-radius:12px;">
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px;">سجّل دخولك بحساب Google لنشر استطلاع جديد أو التصويت:</p>
-      <button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 تسجيل الدخول بحساب Google</button>
+    <div id="poll-logged-out" style="text-align:center;padding:10px;margin-bottom:15px;background:var(--bg);border-radius:12px;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك لنشر استطلاع أو التصويت</button></div>
+    <div id="poll-creator" style="display:none;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px;">
+      <input type="text" id="poll-q" placeholder="اكتب سؤالك أو حيرتك..."><div id="poll-opts-list"><input type="text" class="p-opt" placeholder="الخيار الأول"><input type="text" class="p-opt" placeholder="الخيار الثاني"></div>
+      <div style="display:flex;gap:8px;"><button class="btn" style="background:#374151;" onclick="addPollOpt()">+ خيار</button><button class="btn btn-purple" onclick="createPoll()">نشر الاستطلاع 🚀</button></div>
     </div>
-    <div id="poll-creator" style="display:none;background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--border);margin-bottom:22px;">
-      <h3 style="font-size:1.05rem;margin-bottom:10px;color:#60a5fa;">➕ انشر حيرتك / استطلاع جديد:</h3>
-      <input type="text" id="poll-q" placeholder="اكتب سؤالك (مثال: محتار أشتري آيفون 15 ولا سامسونج S24؟)">
-      <div id="poll-opts-list">
-        <input type="text" class="p-opt" placeholder="الخيار الأول">
-        <input type="text" class="p-opt" placeholder="الخيار الثاني">
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn" style="background:#374151;" onclick="addPollOpt()">+ إضافة خيار آخر</button>
-        <button class="btn btn-purple" onclick="createPoll()">نشر الاستطلاع للجميع 🚀</button>
-      </div>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3>📊 الاستطلاعات المفتوحة للتصويت:</h3>
-      <button class="btn" style="padding:5px 12px;font-size:0.8rem;" onclick="loadPolls()">تحديث 🔄</button>
-    </div>
-    <div id="polls-feed"><p style="color:var(--muted);text-align:center;">جاري تحميل الاستطلاعات...</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📊 الاستطلاعات المفتوحة:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadPolls()">تحديث 🔄</button></div>
+    <div id="polls-feed"></div>
   </div>
 </div>
+
+<div id="sec-confess" class="sec-view">
+  <div class="tool-box active">
+    <h2>📢 حائط الاعترافات العامة</h2><p class="desc">اكتب اعترافك للجميع بدون ظهور اسمك!</p>
+    <textarea id="cf-txt" rows="3" placeholder="اكتب اعترافك السري هنا..."></textarea><button class="btn btn-pink" onclick="postConfess()">نشر الاعتراف 🕵️</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;"><h3>📜 أحدث الاعترافات:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadConfess()">تحديث 🔄</button></div>
+    <div id="cf-feed"></div>
+  </div>
+</div>
+
+<div id="sec-ideas" class="sec-view">
+  <div class="tool-box active">
+    <h2>💡 بنك الأفكار والمقترحات</h2><p class="desc">اقترح أفكاراً وصوّت للأفضل!</p>
+    <input type="text" id="id-title" placeholder="عنوان الفكرة..."><textarea id="id-desc" rows="2" placeholder="شرح الفكرة..."></textarea><button class="btn btn-orange" onclick="postIdea()">نشر الفكرة 💡</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;"><h3>🚀 الأفكار المقترحة:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadIdeas()">تحديث 🔄</button></div>
+    <div id="id-feed"></div>
+  </div>
+</div>
+
+<div id="sec-mafia" class="sec-view">
+  <div class="tool-box active">
+    <h2>🕵️ لعبة المافيا أونلاين (بالشات الذكي)</h2>
+    <div id="mf-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للعب المافيا</button></div>
+    <div id="mf-lobby" style="display:none;">
+      <button class="btn btn-red" style="width:100%;margin-bottom:15px;" onclick="createMafiaRoom()">➕ إنشاء غرفة جديدة</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="mf-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinMafiaRoom()">دخول</button></div></div>
+    </div>
+    <div id="mf-room-view" style="display:none;"></div>
+    <div id="mf-chat-wrap" style="display:none;margin-top:15px;background:var(--bg);padding:15px;border-radius:16px;border:1px solid var(--border);">
+      <h4 id="mf-chat-title" style="margin-bottom:10px;color:#60a5fa;">💬 نقاش الغرفة</h4>
+      <div id="mf-chat-box" style="height:190px;overflow-y:auto;background:#070a12;padding:10px;border-radius:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;border:1px solid #1f2937;"></div>
+      <div id="mf-chat-controls" style="display:flex;gap:8px;"><input type="text" id="mf-chat-in" placeholder="اكتب رأيك..." style="margin:0;" onkeypress="if(event.key==='Enter') sendMafiaChat()"><button class="btn btn-green" onclick="sendMafiaChat()">إرسال</button></div>
+    </div>
+  </div>
+</div>
+
 <div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
   <div id="ov-stage" style="width:100%;max-width:480px;"></div>
   <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
-    <h1 id="ov-title" style="font-size:2.2rem;margin-bottom:10px;">😂 مقلب!</h1>
-    <h3 id="ov-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3>
-    <button class="btn" onclick="location.href=location.pathname">ادخل لموقع أحمد الرئيسي</button>
+    <h1 id="ov-title" style="font-size:2.2rem;margin-bottom:10px;">😂 مقلب!</h1><h3 id="ov-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3><button class="btn" onclick="location.href=location.pathname">ادخل لموقع أحمد الرئيسي</button>
   </div>
 </div>
 <footer>جميع الحقوق محفوظة © 2026 | موقع أحمد المجاني 100%</footer>
@@ -268,7 +274,7 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
 const cdn = 'https://www.gstatic.' + 'com/firebasejs/10.12.0/';
 const { initializeApp } = await import(cdn + 'firebase-app.js');
 const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(cdn + 'firebase-auth.js');
-const { getFirestore, collection, addDoc, query, where, getDocs, deleteDoc, doc, serverTimestamp } = await import(cdn + 'firebase-firestore.js');
+const { getFirestore, collection, addDoc, query, where, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, onSnapshot, orderBy, limit, serverTimestamp } = await import(cdn + 'firebase-firestore.js');
 
 const firebaseConfig = {
   apiKey: "AIzaSyClCOAR9fVEpYdXAzKDEkun276I1xWJtxk",
@@ -279,247 +285,221 @@ const firebaseConfig = {
   appId: "1:1005706225680:web:252b145ebe5e0ede9b0295"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-let currentUser = null;
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+let currentUser = null, chatUnsub = null, replyToObj = null, curMafiaCode = null, mafiaUnsub = null;
 
-window.loginGoogle = async () => {
-  try { await signInWithPopup(auth, provider); }
-  catch (e) { alert("خطأ في تسجيل الدخول: " + e.message); }
-};
+window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("خطأ: " + e.message); } };
 window.logoutGoogle = () => signOut(auth);
 
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
+  const show = (id, v) => { let el = document.getElementById(id); if(el) el.style.display = v; };
   if (user) {
-    document.getElementById("ngl-logged-out").style.display = "none";
-    document.getElementById("ngl-logged-in").style.display = "block";
-    document.getElementById("chat-logged-out").style.display = "none";
-    document.getElementById("chat-logged-in").style.display = "block";
-    document.getElementById("poll-logged-out").style.display = "none";
-    document.getElementById("poll-creator").style.display = "block";
-    window.startChatListener();
-    window.loadPolls();
+    show("ngl-logged-out","none"); show("ngl-logged-in","block"); show("chat-logged-out","none"); show("chat-logged-in","block");
+    show("nick-box","flex"); show("poll-logged-out","none"); show("poll-creator","block"); show("mf-logged-out","none"); show("mf-lobby","block");
     document.getElementById("user-name").innerText = user.displayName || "مستخدم";
-    let link = location.origin + location.pathname + "?to=" + user.uid + "&uname=" + encodeURIComponent(user.displayName || "صديقك");
-    document.getElementById("my-ngl-url").innerText = link;
-    window.loadMessages();
+    document.getElementById("chat-nick").value = localStorage.getItem("ahmad_nick") || user.displayName || "";
+    document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + user.uid + "&uname=" + encodeURIComponent(user.displayName || "صديقك");
+    window.loadMessages(); window.startChatListener(); window.loadPolls();
   } else {
-    document.getElementById("ngl-logged-out").style.display = "block";
-    document.getElementById("ngl-logged-in").style.display = "none";
-    document.getElementById("chat-logged-out").style.display = "block";
-    document.getElementById("chat-logged-in").style.display = "none";
-    document.getElementById("poll-logged-out").style.display = "block";
-    document.getElementById("poll-creator").style.display = "none";
+    show("ngl-logged-out","block"); show("ngl-logged-in","none"); show("chat-logged-out","block"); show("chat-logged-in","none");
+    show("nick-box","none"); show("poll-logged-out","block"); show("poll-creator","none"); show("mf-logged-out","block"); show("mf-lobby","none"); show("mf-room-view","none");
     window.loadPolls();
   }
 });
 
 window.loadMessages = async () => {
   if (!currentUser) return;
-  const listEl = document.getElementById("messages-list");
-  listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>جاري جلب الرسائل...</p>";
-  try {
-    const q = query(collection(db, "messages"), where("toUid", "==", currentUser.uid));
-    const snap = await getDocs(q);
-    if (snap.empty) { listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل مجهولة بعد.. انشر رابطك في الستوري!</p>"; return; }
-    let items = [];
-    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-    items.sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0));
-    listEl.innerHTML = items.map(m => `<div class="msg-item"><div style="flex:1;"><p style="font-size:1rem;color:#fff;margin-bottom:4px;">« ${m.text} »</p><span style="font-size:0.75rem;color:#9ca3af;">رسالة مجهولة 🕵️</span></div><button class="btn btn-red" style="padding:6px 10px;font-size:0.8rem;" onclick="delMsg('${m.id}')">حذف</button></div>`).join("");
-  } catch (e) { listEl.innerHTML = "<p style='color:#ef4444;'>تعذر تحميل الرسائل: " + e.message + "</p>"; }
+  const listEl = document.getElementById("messages-list"), snap = await getDocs(query(collection(db, "messages"), where("toUid", "==", currentUser.uid)));
+  if (snap.empty) { listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل بعد..</p>"; return; }
+  let items = new Array(); snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+  items.sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0));
+  listEl.innerHTML = items.map(m => `<div class="msg-item"><div style="flex:1;"><p style="color:#fff;">« ${m.text} »</p><span style="font-size:0.75rem;color:#9ca3af;">رسالة مجهولة 🕵️</span></div><button class="btn btn-red" style="padding:5px 10px;font-size:0.8rem;" onclick="delMsg('${m.id}')">حذف</button></div>`).join("");
 };
-
 window.delMsg = async (id) => { await deleteDoc(doc(db, "messages", id)); window.loadMessages(); };
-
 window.sendAnonMsg = async (toUid) => {
-  const txt = document.getElementById("anon-txt").value.trim();
-  if (!txt) return alert("اكتب رسالتك أولاً!");
-  const btn = document.getElementById("send-anon-btn");
-  btn.disabled = true; btn.innerText = "جاري الإرسال...";
-  try {
-    await addDoc(collection(db, "messages"), { toUid: toUid, text: txt, time: serverTimestamp() });
-    document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h1 style="font-size:2.5rem;">✅</h1><h2 style="color:#34d399;margin:10px 0;">تم إرسال رسالتك المجهولة بنجاح!</h2><p style="color:#9ca3af;margin-bottom:20px;">لن يعرف أحد هويتك أبداً.</p><button class="btn" onclick="location.href=location.pathname">اصنع رابطك الخاص الآن</button></div>`;
-  } catch (e) { alert("حدث خطأ أثناء الإرسال: " + e.message); btn.disabled = false; btn.innerText = "إرسال الرسالة 🕵️"; }
+  const txt = document.getElementById("anon-txt").value.trim(); if (!txt) return alert("اكتب رسالتك!");
+  await addDoc(collection(db, "messages"), { toUid: toUid, text: txt, time: serverTimestamp() });
+  document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h2>✅ تم إرسال رسالتك المجهولة!</h2><br><button class="btn" onclick="location.href=location.pathname">العودة للموقع</button></div>`;
 };
+
+window.saveNick = () => { let v = document.getElementById("chat-nick").value.trim(); if(v){ localStorage.setItem("ahmad_nick", v); alert("تم حفظ الاسم: " + v); } };
+window.addEmoji = (em) => { document.getElementById("chat-input").value += em; document.getElementById("chat-input").focus(); };
+window.setReply = (name, text) => { replyToObj = { name: name, text: text.substring(0, 40) }; document.getElementById("reply-txt").innerText = `رد على ${name}: "${replyToObj.text}"`; document.getElementById("reply-preview").style.display = "flex"; };
+window.cancelReply = () => { replyToObj = null; document.getElementById("reply-preview").style.display = "none"; };
+window.startChatListener = () => {
+  if (chatUnsub) return;
+  chatUnsub = onSnapshot(query(collection(db, "live_chat"), orderBy("time", "asc"), limit(50)), (snap) => {
+    const box = document.getElementById("chat-box"); box.innerHTML = "";
+    snap.forEach(d => {
+      let m = d.data(), isMe = currentUser && m.uid === currentUser.uid, reacts = m.reacts || {};
+      let rHtml = ["❤️","😂","🔥","👍"].map(em => `<span onclick="toggleReact('${d.id}','${em}')" style="cursor:pointer;background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:8px;font-size:0.75rem;">${em}${(reacts[em]||new Array()).length>0?" "+(reacts[em]||new Array()).length:""}</span>`).join(" ");
+      let repHtml = m.replyTo ? `<div style="background:rgba(0,0,0,0.3);border-right:2px solid #60a5fa;padding:4px 8px;border-radius:6px;font-size:0.78rem;color:#cbd5e1;margin-bottom:5px;"><strong>${m.replyTo.name}:</strong> ${m.replyTo.text}</div>` : "";
+      let div = document.createElement("div");
+      div.style.cssText = `background:${isMe ? "#1e3a8a" : "#1f2937"};padding:10px 14px;border-radius:16px;max-width:85%;align-self:${isMe ? "flex-start" : "flex-end"};text-align:right;`;
+      div.innerHTML = `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><strong style="font-size:0.8rem;color:#93c5fd;">${m.name}</strong><span style="cursor:pointer;color:#34d399;font-size:0.75rem;margin-right:auto;" onclick="setReply('${m.name.replace(/'/g,"")}','${m.text.replace(/'/g,"")}')">رد</span>${isMe ? `<span style="cursor:pointer;color:#f87171;font-size:0.75rem;margin-right:6px;" onclick="delChatMsg('${d.id}')">حذف</span>` : ""}</div>${repHtml}<p style="font-size:0.95rem;color:#fff;margin-bottom:6px;">${m.text}</p><div>${rHtml}</div>`;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  });
+};
+window.sendChatMsg = async () => {
+  if (!currentUser) return;
+  const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if (!txt) return; inp.value = "";
+  let payload = { uid: currentUser.uid, name: localStorage.getItem("ahmad_nick") || currentUser.displayName || "مستخدم", text: txt, reacts: {}, time: serverTimestamp() };
+  if (replyToObj) { payload.replyTo = replyToObj; window.cancelReply(); }
+  await addDoc(collection(db, "live_chat"), payload);
+};
+window.toggleReact = async (id, em) => {
+  if (!currentUser) return;
+  const ref = doc(db, "live_chat", id), snap = await getDoc(ref); if (!snap.exists()) return;
+  let r = snap.data().reacts || {}, a = r[em] || new Array();
+  r[em] = a.includes(currentUser.uid) ? a.filter(u => u !== currentUser.uid) : [...a, currentUser.uid];
+  await updateDoc(ref, { reacts: r });
+};
+window.delChatMsg = async (id) => { await deleteDoc(doc(db, "live_chat", id)); };
+window.addPollOpt = () => { const l = document.getElementById("poll-opts-list"); if(l.children.length<8){ let i=document.createElement("input"); i.className="p-opt"; i.placeholder="خيار إضافي"; l.appendChild(i); } };
+window.createPoll = async () => {
+  if (!currentUser) return;
+  const q = document.getElementById("poll-q").value.trim(), opts = Array.from(document.querySelectorAll(".p-opt")).map(i => i.value.trim()).filter(x => x);
+  if (!q || opts.length < 2) return alert("اكتب السؤال وخيارين على الأقل!");
+  await addDoc(collection(db, "polls"), { ownerUid: currentUser.uid, ownerName: currentUser.displayName || "مستخدم", question: q, options: opts.map(o => ({ text: o, votes: 0 })), voters: new Array(), time: serverTimestamp() });
+  document.getElementById("poll-q").value = ""; window.loadPolls();
+};
+window.loadPolls = async () => {
+  const feed = document.getElementById("polls-feed"), snap = await getDocs(collection(db, "polls"));
+  if (snap.empty) { feed.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد استطلاعات بعد..</p>"; return; }
+  let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+  feed.innerHTML = arr.map(p => {
+    let tot = p.options.reduce((s, o) => s + o.votes, 0), isOwn = currentUser && p.ownerUid === currentUser.uid;
+    let optsHtml = p.options.map((o, idx) => { let pct = tot > 0 ? Math.round((o.votes / tot) * 100) : 0; return `<div onclick="votePoll('${p.id}',${idx})" style="position:relative;background:#1f2937;border-radius:10px;padding:10px;margin-bottom:6px;cursor:pointer;overflow:hidden;"><div style="position:absolute;top:0;bottom:0;right:0;width:${pct}%;background:rgba(59,130,246,0.3);"></div><div style="position:relative;display:flex;justify-content:space-between;"><span>${o.text}</span><strong>${pct}% (${o.votes})</strong></div></div>`; }).join("");
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:0.8rem;color:#a78bfa;">${p.ownerName}</span>${isOwn?`<button class="btn btn-red" style="padding:4px 8px;font-size:0.75rem;" onclick="delPoll('${p.id}')">حذف</button>`:""}</div><h3 style="margin-bottom:10px;">${p.question}</h3>${optsHtml}</div>`;
+  }).join("");
+};
+window.votePoll = async (id, idx) => {
+  if (!currentUser) return alert("سجل دخول للتصويت!");
+  const ref = doc(db, "polls", id), snap = await getDoc(ref); if (!snap.exists()) return;
+  let d = snap.data(); if (d.voters?.includes(currentUser.uid)) return alert("صوّت مسبقاً!");
+  d.options[idx].votes++; await updateDoc(ref, { options: d.options, voters: [...(d.voters||new Array()), currentUser.uid] }); window.loadPolls();
+};
+window.delPoll = async (id) => { await deleteDoc(doc(db, "polls", id)); window.loadPolls(); };
+
+window.postConfess = async () => { let t = document.getElementById("cf-txt").value.trim(); if(!t)return; document.getElementById("cf-txt").value=""; await addDoc(collection(db,"confessions"),{text:t,likes:0,time:serverTimestamp()}); window.loadConfess(); };
+window.loadConfess = async () => { const f = document.getElementById("cf-feed"), s = await getDocs(collection(db,"confessions")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML = a.map(c=>`<div class="msg-item"><p>« ${c.text} »</p><button class="btn btn-pink" style="padding:5px 10px;" onclick="likeConfess('${c.id}',${c.likes||0})">❤️ ${c.likes||0}</button></div>`).join(""); };
+window.likeConfess = async (id, c) => { await updateDoc(doc(db,"confessions",id),{likes:c+1}); window.loadConfess(); };
+
+window.postIdea = async () => { if(!currentUser)return alert("سجل دخول!"); let t=document.getElementById("id-title").value.trim(),d=document.getElementById("id-desc").value.trim(); if(!t)return; document.getElementById("id-title").value=""; document.getElementById("id-desc").value=""; await addDoc(collection(db,"ideas"),{title:t,desc:d,author:currentUser.displayName||"عضو",votes:1,voters:[currentUser.uid]}); window.loadIdeas(); };
+window.loadIdeas = async () => { const f = document.getElementById("id-feed"), s = await getDocs(collection(db,"ideas")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); a.sort((x,y)=>(y.votes||0)-(x.votes||0)); f.innerHTML = a.map(i=>`<div class="msg-item"><div><strong style="color:#fbbf24;">${i.title}</strong><p style="font-size:0.85rem;color:#cbd5e1;">${i.desc}</p></div><button class="btn btn-green" style="padding:5px 10px;" onclick="voteIdea('${i.id}')">⬆️ ${i.votes||0}</button></div>`).join(""); };
+window.voteIdea = async (id) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"ideas",id),s=await getDoc(r); let d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("صوّت مسبقاً!"); await updateDoc(r,{votes:(d.votes||0)+1,voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadIdeas(); };
+
+window.saveRtScore = async (ms) => { if(!currentUser)return; await addDoc(collection(db,"reaction_scores"),{name:currentUser.displayName||"لاعب",ms:ms}); window.loadRtBoard(); };
+window.loadRtBoard = async () => { const b=document.getElementById("rt-board"),s=await getDocs(collection(db,"reaction_scores")); let a=new Array(); s.forEach(d=>a.push(d.data())); a.sort((x,y)=>x.ms-y.ms); b.innerHTML = a.slice(0,5).map((x,i)=>`<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#34d399;">${x.ms} ms</strong></div>`).join(""); };
+function roleAr(r){ return r==="mafia"?"🔫 مافيا":r==="doctor"?"💉 طبيب":r==="detective"?"🔍 محقق":"🧑‍🌾 مواطن بريء"; }
+window.createMafiaRoom = async () => {
+  if(!currentUser)return; let code=Math.floor(1000+Math.random()*9000).toString();
+  let me={uid:currentUser.uid,name:localStorage.getItem("ahmad_nick")||currentUser.displayName||"لاعب",role:"",alive:true};
+  await setDoc(doc(db,"mafia_rooms",code),{code:code,host:currentUser.uid,phase:"lobby",players:[me],messages:new Array(),nightActions:{},dayVotes:{},lastLog:"بانتظار اللاعبين..."});
+  listenMafia(code);
+};
+window.joinMafiaRoom = async () => {
+  if(!currentUser)return; let code=document.getElementById("mf-code-in").value.trim(),ref=doc(db,"mafia_rooms",code),snap=await getDoc(ref);
+  if(!snap.exists())return alert("الغرفة غير موجودة!"); let d=snap.data();
+  if(!d.players.some(p=>p.uid===currentUser.uid)){ let me={uid:currentUser.uid,name:localStorage.getItem("ahmad_nick")||currentUser.displayName||"لاعب",role:"",alive:true}; await updateDoc(ref,{players:[...d.players,me]}); }
+  listenMafia(code);
+};
+function listenMafia(code){ curMafiaCode=code; document.getElementById("mf-lobby").style.display="none"; document.getElementById("mf-room-view").style.display="block"; if(mafiaUnsub)mafiaUnsub(); mafiaUnsub=onSnapshot(doc(db,"mafia_rooms",code),(s)=>{ if(s.exists()) renderMafia(s.data()); }); }
+function renderMafia(room){
+  const rv=document.getElementById("mf-room-view"), isHost=currentUser&&room.host===currentUser.uid, me=room.players.find(p=>p.uid===currentUser.uid);
+  updateMafiaChat(room,me);
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز الغرفة:</p><h1 style="font-size:2.6rem;color:#ef4444;margin:8px 0;">${room.code}</h1><p style="margin-bottom:12px;">اللاعبون (${room.players.length}): ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-green" onclick="startMafia()">ابدأ اللعبة 🚀</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  if(room.phase==="ended"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">${room.lastLog}</h2><div style="margin:15px 0;">${room.players.map(p=>`<p>${p.name}: ${roleAr(p.role)}</p>`).join("")}</div><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
+  let alive=room.players.filter(p=>p.alive), head=`<div style="background:#1e293b;padding:12px;border-radius:12px;margin-bottom:12px;"><p>دورك: <strong>${roleAr(me.role)}</strong> • ${me.alive?"حي ❤️":"مُقصى 💀"}</p><p style="color:#fbbf24;margin-top:5px;">📢 ${room.lastLog}</p></div>`;
+  if(room.phase==="night"){
+    let act=`<p>الليل حلّ.. انتظر انتهاء المهام 🌙</p>`;
+    if(me.alive && ["mafia","doctor","detective"].includes(me.role)){ act = room.nightActions?.[me.uid] ? `<p style="color:#34d399;">✓ تم تسجيل اختيارك!</p>` : alive.filter(p=>me.role==="doctor"||p.uid!==me.uid).map(p=>`<button class="btn" style="width:100%;margin-bottom:6px;background:#1f2937;" onclick="nightAct('${p.uid}')">${p.name}</button>`).join(""); }
+    rv.innerHTML=head+`<div style="background:#050811;padding:15px;border-radius:14px;"><h3 style="color:#60a5fa;margin-bottom:10px;">🌙 مرحلة الليل</h3>${act}${isHost?`<button class="btn btn-orange" style="width:100%;margin-top:10px;" onclick="endNight()">إنهاء الليل ☀️</button>`:""}</div>`;
+  } else {
+    let voted=room.dayVotes?.[me.uid], vHtml = !me.alive ? `<p>أنت خارج اللعبة</p>` : voted ? `<p style="color:#34d399;">✓ تم التصويت</p>` : alive.filter(p=>p.uid!==me.uid).map(p=>`<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="dayVote('${p.uid}')">طرد: ${p.name}</button>`).join("");
+    rv.innerHTML=head+`<div style="background:#17150b;padding:15px;border-radius:14px;"><h3 style="color:#fbbf24;margin-bottom:10px;">☀️ مرحلة النهار والتصويت</h3>${vHtml}${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:10px;" onclick="endDay()">فرز الأصوات 🌙</button>`:""}</div>`;
+  }
+}
+function updateMafiaChat(room,me){
+  const w=document.getElementById("mf-chat-wrap"),t=document.getElementById("mf-chat-title"),b=document.getElementById("mf-chat-box"),c=document.getElementById("mf-chat-controls");
+  if(!w||!me)return; w.style.display="block";
+  let msgs=(room.messages||new Array()).filter(m=>m.ch==="day"||(m.ch==="mafia"&&me.role==="mafia"));
+  b.innerHTML=msgs.map(m=>`<div style="background:${m.ch==="mafia"?"#3f1515":"#1f2937"};padding:6px 10px;border-radius:8px;font-size:0.85rem;"><strong>${m.s}${m.ch==="mafia"?" (سري)":""}:</strong> ${m.t}</div>`).join("");
+  b.scrollTop=b.scrollHeight;
+  if(room.phase==="ended"||!me.alive){ c.style.display="none"; t.innerText="💬 الشات مغلق"; return; }
+  if(room.phase==="night"){ if(me.role==="mafia"){ c.style.display="flex"; t.innerText="🔫 شات المافيا السري"; } else { c.style.display="none"; t.innerText="🌙 المدينة نائمة"; } }
+  else { c.style.display="flex"; t.innerText="☀️ نقاش النهار العام"; }
+}
+window.sendMafiaChat = async () => { const inp=document.getElementById("mf-chat-in"),txt=inp.value.trim(); if(!txt)return; inp.value=""; const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),me=d.players.find(p=>p.uid===currentUser.uid); await updateDoc(ref,{messages:[...(d.messages||new Array()),{s:me.name,t:txt,ch:d.phase==="night"?"mafia":"day"}]}); };
+window.startMafia = async () => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),pls=[...s.data().players]; if(pls.length<3)return alert("تحتاج 3 لاعبين على الأقل!"); let roles=["mafia","doctor","detective"]; while(roles.length<pls.length)roles.push("citizen"); roles.sort(()=>Math.random()-0.5); pls.forEach((p,i)=>p.role=roles[i]); await updateDoc(ref,{players:pls,phase:"night",nightActions:{},dayVotes:{},lastLog:"حل الليل الأول!"}); };
+window.nightAct = async (tid) => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),me=d.players.find(p=>p.uid===currentUser.uid); if(me.role==="detective"){ let tg=d.players.find(p=>p.uid===tid); alert(`${tg.name} هو ${tg.role==="mafia"?"مافيا 🔫":"بريء 🧑‍🌾"}`); } let a=d.nightActions||{}; a[currentUser.uid]={role:me.role,target:tid}; await updateDoc(ref,{nightActions:a}); };
+window.endNight = async () => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),acts=Object.values(d.nightActions||{}); let k=acts.find(a=>a.role==="mafia"),sv=acts.find(a=>a.role==="doctor"),log="لم يُقتل أحد الليلة ☀️"; if(k){ if(sv&&sv.target===k.target)log="💉 أنقذ الطبيب الضحية!"; else { let v=d.players.find(p=>p.uid===k.target); if(v){v.alive=false;log=`💀 اغتيل ${v.name}!`;} } } let w=winCheck(d.players); await updateDoc(ref,{players:d.players,phase:w?"ended":"day",dayVotes:{},lastLog:w||log}); };
+window.dayVote = async (tid) => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),v=s.data().dayVotes||{}; v[currentUser.uid]=tid; await updateDoc(ref,{dayVotes:v}); };
+window.endDay = async () => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),c={}; Object.values(d.dayVotes||{}).forEach(u=>c[u]=(c[u]||0)+1); let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],log="لم يُطرد أحد."; if(top){ let ex=d.players.find(p=>p.uid===top); if(ex){ex.alive=false;log=`⚖️ طُرد ${ex.name} (${roleAr(ex.role)})!`;} } let w=winCheck(d.players); await updateDoc(ref,{players:d.players,phase:w?"ended":"night",nightActions:{},lastLog:w||log}); };
+function winCheck(pls){ let m=pls.filter(p=>p.alive&&p.role==="mafia").length,g=pls.filter(p=>p.alive&&p.role!=="mafia").length; return m===0?"🎉 فاز المواطنون!":m>=g?"🔫 فازت المافيا!":null; }
+
+window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); },1200); });
 </script>
 <script>
-let sTag=document.createElement('script');
-sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js';
-document.head.appendChild(sTag);
+let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
+function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+function goHome(){ document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById('home-view').style.display='block'; document.getElementById('home-btn').style.display='none'; }
+function openSection(id){ document.getElementById('home-view').style.display='none'; document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById(id).style.display='block'; document.getElementById('home-btn').style.display='inline-block'; }
+function openTab(secId,tabId,el){ let sec=document.getElementById(secId); sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active')); sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.getElementById(tabId).classList.add('active'); el.classList.add('active'); }
 
-function encObj(o){
-  let b64 = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-  return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-function decObj(s){
-  let b64 = s.replace(/-/g, "+").replace(/_/g, "/");
-  while(b64.length % 4) b64 += "=";
-  return JSON.parse(decodeURIComponent(escape(atob(b64))));
-}
-function goHome(){document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none');document.getElementById('home-view').style.display='block';document.getElementById('home-btn').style.display='none';}
-function openSection(id){document.getElementById('home-view').style.display='none';document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';document.getElementById('home-btn').style.display='inline-block';}
-function openTab(secId,tabId,el){let sec=document.getElementById(secId);sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active'));sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(tabId).classList.add('active');el.classList.add('active');}
+function makeFancy(){ let t=document.getElementById('fancy-in').value.trim(),l=document.getElementById('fancy-list'); if(!t){l.innerHTML='';return;} let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`]; l.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:5px 12px;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join(''); }
+function addGpaRow(){ let d=document.createElement('div'); d.className='row-inputs'; d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">'; document.getElementById('gpa-rows').appendChild(d); }
+function calcGPA(){ let m=document.querySelectorAll('.g-mark'),h=document.querySelectorAll('.g-hour'),tp=0,th=0; for(let i=0;i<m.length;i++){let mv=parseFloat(m[i].value),hv=parseFloat(h[i].value);if(!isNaN(mv)&&!isNaN(hv)&&hv>0){tp+=mv*hv;th+=hv;}} if(th===0)return alert('أدخل علامة!'); let avg=(tp/th).toFixed(2); document.getElementById('gpa-val').innerText=avg+' %'; document.getElementById('gpa-grade').innerText='التقدير: '+(avg>=90?'امتياز 🌟':avg>=80?'جيد جداً 👏':avg>=70?'جيد 👍':'مقبول 👌'); document.getElementById('gpa-res').style.display='block'; }
+function calcSplit(){ let t=parseFloat(document.getElementById('sp-total').value),p=parseInt(document.getElementById('sp-people').value); if(!t||!p)return alert('أدخل البيانات!'); document.getElementById('sp-each').innerText=(t/p).toLocaleString('en-US',{maximumFractionDigits:2}); document.getElementById('sp-res').style.display='block'; }
+function makeWA(){ let n=document.getElementById('wa-num').value.replace(/[^0-9]/g,''),m=document.getElementById('wa-msg').value.trim(); if(!n)return alert('أدخل الرقم!'); let u='https://wa.'+'me/'+n+(m?'?text='+encodeURIComponent(m):''); document.getElementById('wa-link').innerText=u; document.getElementById('wa-open').href=u; document.getElementById('wa-res').style.display='block'; }
+function makeQR(){ let v=document.getElementById('qr-input').value.trim(); if(!v)return alert('أدخل نص!'); new QRious({element:document.getElementById('qr-canvas'),value:v,size:220,level:'H'}); document.getElementById('qr-res').style.display='block'; }
+function downloadQR(){ let a=document.createElement('a'); a.download='qr.png'; a.href=document.getElementById('qr-canvas').toDataURL('image/png'); a.click(); }
+function makePass(){ let l=parseInt(document.getElementById('pass-len').value),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_+'; let p=''; for(let i=0;i<l;i++)p+=c.charAt(Math.floor(Math.random()*c.length)); document.getElementById('pass-val').innerText=p; document.getElementById('pass-res').style.display='block'; }
+function countText(){ let t=document.getElementById('txt-area').value,w=t.trim()?t.trim().split(/\s+/).length:0; document.getElementById('c-words').innerText=w; document.getElementById('c-chars').innerText=t.length; document.getElementById('c-time').innerText=Math.ceil(w/200); }
 
-function makeFancy(){
-  let t=document.getElementById('fancy-in').value.trim(),list=document.getElementById('fancy-list');
-  if(!t){list.innerHTML='';return;}
-  let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`,`°•. ✿ .•° ${t} °•. ✿ .•°`,`【★】${t}【★】`,`么 ${t} 么`];
-  list.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:6px 14px;font-size:0.85rem;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join('');
-}
-function addGpaRow(){let d=document.createElement('div');d.className='row-inputs';d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">';document.getElementById('gpa-rows').appendChild(d);}
-function calcGPA(){
-  let m=document.querySelectorAll('.g-mark'),h=document.querySelectorAll('.g-hour'),tp=0,th=0;
-  for(let i=0;i<m.length;i++){let mv=parseFloat(m[i].value),hv=parseFloat(h[i].value);if(!isNaN(mv)&&!isNaN(hv)&&hv>0){tp+=mv*hv;th+=hv;}}
-  if(th===0)return alert('أدخل علامة واحدة على الأقل');
-  let avg=(tp/th).toFixed(2);
-  document.getElementById('gpa-val').innerText=avg+' %';
-  document.getElementById('gpa-grade').innerText='التقدير: '+(avg>=90?'امتياز 🌟':avg>=80?'جيد جداً 👏':avg>=70?'جيد 👍':avg>=60?'مقبول 👌':'يحتاج اجتهاد 💪');
-  document.getElementById('gpa-res').style.display='block';
-}
-function calcSplit(){
-  let t=parseFloat(document.getElementById('sp-total').value),p=parseInt(document.getElementById('sp-people').value);
-  if(!t||!p||p<=0)return alert('أدخل المبلغ وعدد الأشخاص');
-  document.getElementById('sp-each').innerText=(t/p).toLocaleString('en-US',{maximumFractionDigits:2});
-  document.getElementById('sp-res').style.display='block';
-}
-function makeWA(){
-  let n=document.getElementById('wa-num').value.replace(/[^0-9]/g,''),m=document.getElementById('wa-msg').value.trim();
-  if(!n)return alert('أدخل رقم الهاتف');
-  let u='https://wa.'+'me/'+n+(m?'?text='+encodeURIComponent(m):'');
-  document.getElementById('wa-link').innerText=u;document.getElementById('wa-open').href=u;document.getElementById('wa-res').style.display='block';
-}
-function makeQR(){
-  let v=document.getElementById('qr-input').value.trim();if(!v)return alert('أدخل نص أو رابط');
-  if(typeof QRious==='undefined')return alert('جاري تحميل أداة الباركود، حاول بعد ثانية');
-  new QRious({element:document.getElementById('qr-canvas'),value:v,size:230,level:'H'});
-  document.getElementById('qr-res').style.display='block';
-}
-function downloadQR(){let a=document.createElement('a');a.download='qrcode.png';a.href=document.getElementById('qr-canvas').toDataURL('image/png');a.click();}
-function makePass(){
-  let l=parseInt(document.getElementById('pass-len').value),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_+';
-  let p='';for(let i=0;i<l;i++)p+=c.charAt(Math.floor(Math.random()*c.length));
-  document.getElementById('pass-val').innerText=p;document.getElementById('pass-res').style.display='block';
-}
-function countText(){
-  let t=document.getElementById('txt-area').value,w=t.trim()?t.trim().split(/\s+/).length:0;
-  document.getElementById('c-words').innerText=w;document.getElementById('c-chars').innerText=t.length;document.getElementById('c-time').innerText=Math.ceil(w/200);
-}
-function makePrank(){
-  let t=document.getElementById('pr-type').value,n=document.getElementById('pr-name').value.trim()||'صديقي',q=document.getElementById('pr-q').value.trim()||'هل تعترف إني أذكى منك؟ 😎',m=document.getElementById('pr-msg').value.trim()||'تعيش وتاكل غيرها يا بطل 😂';
-  let url=location.origin+location.pathname+'?p='+encObj({t:t,n:n,q:q,m:m});
-  document.getElementById('pr-link').innerText=url;document.getElementById('pr-res').style.display='block';
-}
-function revealOv(title,msg,color){
-  document.body.style.transform='none';document.getElementById('ov-stage').style.display='none';
-  document.getElementById('ov-title').innerText=title;document.getElementById('ov-msg').innerText=msg;
-  document.getElementById('ov-reveal').style.borderColor=color||'#ef4444';document.getElementById('ov-reveal').style.display='block';
-}
-function moveRunBtn(){let b=document.getElementById('run-btn');if(!b)return;b.style.position='fixed';b.style.left=Math.floor(Math.random()*65+10)+'%';b.style.top=Math.floor(Math.random()*65+15)+'%';}
-const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت عالكل؟","لو معك مليون دولار هلا شو أول شي بتعمله؟","شو أكتر صفة بتكرهها بحالك؟","شو أكتر سر مخبيه عن أهلك؟","هل سبق وبعت رسالة بالغلط لشخص مو مقصود؟","شو أكتر مغامرة مجنونة عملتها مع أصحابك؟","لو قدرت ترجع بالزمن ليوم واحد أي يوم بتختار؟","شو الانطباع الأول اللي أخدته عن الشخص اللي جنبك؟"];
-const dares=["اتصل على آخر رقم وقول له: أنا جاي عالطريق جهز الشاي وسكّر!","خلي اللي على يمينك يكتب حالة واتساب من حسابك لمدة 10 دقايق!","افتح آخر صورة بكاميرا موبايلك وورجيها للكل!","اعمل 20 ضغط قدام الكل هلا!","احكي بلهجة مختلفة تماماً لمدة 3 دقايق!","افتح سجل البحث في يوتيوب وورجي آخر 3 شغلات بحثت عنها!","قف وقلّد طريقة كلام واحد من الموجودين!","اشرب كاسة مي كاملة دفعة وحدة بدون نفس!","غير اسمك على واتساب لاسم يختاره أصحابك لمدة ساعة!","تحدى أقوى واحد بالجلسة بمكاسرة أيدي قدام الكل!"];
-let uT=[],uD=[];
-function getChallenge(tp){
-  let l=tp==='truth'?truths:dares,u=tp==='truth'?uT:uD;
-  if(u.length>=l.length)u.length=0;
-  let av=l.map((_,i)=>i).filter(i=>!u.includes(i));
-  let pk=av[Math.floor(Math.random()*av.length)];u.push(pk);
-  document.getElementById('td-type').innerText=(tp==='truth'?'🗣️ سؤال صراحة':'⚡ تحدي جريء')+` (${u.length}/${l.length}):`;
-  document.getElementById('td-text').innerText=l[pk];document.getElementById('td-res').style.display='block';
-}
-function spinWheel(){
-  let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x);
-  if(r.length<2)return alert('اكتب اسمين على الأقل!');
-  document.getElementById('wheel-res').style.display='block';
-  let w=document.getElementById('winner-name'),c=0;
-  let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80);
-}
-let board=Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
-function renderXO(){
-  const b=document.getElementById('xo-board');b.innerHTML='';
-  board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);});
-}
-function playXO(i){
-  if(!activeGame||board[i])return;board[i]=turn;renderXO();
-  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  if(wins.some(w=>w.every(idx=>board[idx]===turn))){
-    document.getElementById('xo-status').innerText=`🏆 فاز اللاعب ${turn}`;activeGame=false;
-    if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;
-  }
-  if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;}
-  turn=turn==='X'?'O':'X';let t=document.getElementById('xo-turn');t.innerText=turn;t.style.color=turn==='X'?'#60a5fa':'#f472b6';
-}
-function resetXO(){board=Array(9).fill('');activeGame=true;turn='X';document.getElementById('xo-status').innerText='';document.getElementById('xo-turn').innerText='X';document.getElementById('xo-turn').style.color='#60a5fa';renderXO();}
-renderXO();
+function makePrank(){ let t=document.getElementById('pr-type').value,n=document.getElementById('pr-name').value.trim()||'صديقي',q=document.getElementById('pr-q').value.trim()||'هل تعترف إني أذكى منك؟ 😎',m=document.getElementById('pr-msg').value.trim()||'تعيش وتاكل غيرها 😂'; document.getElementById('pr-link').innerText=location.origin+location.pathname+'?p='+encObj({t:t,n:n,q:q,m:m}); document.getElementById('pr-res').style.display='block'; }
+function revealOv(title,msg,color){ document.body.style.transform='none'; document.getElementById('ov-stage').style.display='none'; document.getElementById('ov-title').innerText=title; document.getElementById('ov-msg').innerText=msg; document.getElementById('ov-reveal').style.borderColor=color||'#ef4444'; document.getElementById('ov-reveal').style.display='block'; }
+function moveRunBtn(){ let b=document.getElementById('run-btn'); if(b){b.style.position='fixed';b.style.left=Math.floor(Math.random()*65+10)+'%';b.style.top=Math.floor(Math.random()*65+15)+'%';} }
+const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت؟","لو معك مليون دولار هلا شو بتعمل؟","شو أكتر سر مخبيه عن أهلك؟"];
+const dares=["اتصل على آخر رقم وقول له: جهز الشاي وسكّر!","خلي اللي جنبك يكتب حالة واتساب من حسابك!","اعمل 20 ضغط قدام الكل هلا!","افتح آخر صورة بموبايلك وورجيها للكل!","تحدى أقوى واحد بالجلسة بمكاسرة أيدي!"];
+let uT=new Array(),uD=new Array();
+function getChallenge(tp){ let l=tp==='truth'?truths:dares,u=tp==='truth'?uT:uD; if(u.length>=l.length)u.length=0; let av=l.map((_,i)=>i).filter(i=>!u.includes(i)); let pk=av[Math.floor(Math.random()*av.length)]; u.push(pk); document.getElementById('td-type').innerText=(tp==='truth'?'🗣️ صراحة':'⚡ تحدي')+` (${u.length}/${l.length}):`; document.getElementById('td-text').innerText=l[pk]; document.getElementById('td-res').style.display='block'; }
+function spinWheel(){ let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x); if(r.length<2)return alert('اكتب اسمين!'); document.getElementById('wheel-res').style.display='block'; let w=document.getElementById('winner-name'),c=0; let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80); }
+let board=new Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
+function renderXO(){ const b=document.getElementById('xo-board'); b.innerHTML=''; board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);}); }
+function playXO(i){ if(!activeGame||board[i])return; board[i]=turn; renderXO(); const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; if(wins.some(w=>w.every(idx=>board[idx]===turn))){document.getElementById('xo-status').innerText=`🏆 فاز ${turn}`;activeGame=false;if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;} if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;} turn=turn==='X'?'O':'X'; document.getElementById('xo-turn').innerText=turn; }
+function resetXO(){ board=new Array(9).fill(''); activeGame=true; turn='X'; document.getElementById('xo-status').innerText=''; renderXO(); } renderXO();
 
-function makeCrushLink(){
-  let me=document.getElementById('cr-me').value.replace('@','').trim().toLowerCase(),tg=document.getElementById('cr-target').value.replace('@','').trim().toLowerCase(),hint=document.getElementById('cr-hint').value.trim()||'شخص قريب منك ويتابعك بصمت 😉';
-  if(!me||!tg)return alert('أدخل يوزرك ويوزر الشخص الذي تحبه!');
-  let url=location.origin+location.pathname+'?c='+encObj({m:me,t:tg,h:hint});
-  document.getElementById('cr-link').innerText=url;document.getElementById('cr-res').style.display='block';
-}
-function verifyCrush(meEnc,hint){
-  let guess=document.getElementById('cr-guess').value.replace('@','').trim().toLowerCase();
-  if(!guess)return alert('اكتب يوزر الإنستا أولاً!');
-  if(guess===meEnc){revealOv('🎉 تطابق! (Match)','مبروك! الشخص المعجب بك سراً هو فعلاً (@'+meEnc+')! أنتما الاثنان معجبان ببعضكما ❤️','#10b981');}
-  else{alert('❌ ليس هذا الشخص! حاول تخمين يوزر آخر (تلميح: '+hint+')');}
-}
-function calcLove(){
-  let n1=document.getElementById('lv-1').value.trim(),n2=document.getElementById('lv-2').value.trim();
-  if(!n1||!n2)return alert('اكتب الاسمين أولاً!');
-  let comb=(n1+n2).toLowerCase(),sum=0;
-  for(let i=0;i<comb.length;i++)sum+=comb.charCodeAt(i)*(i+1);
-  let pct=(sum%51)+50;
-  let msg=pct>=90?'توافق أسطوري! قلوبكم خلقوا لبعض 💍❤️':pct>=75?'انسجام رائع ومشاعر قوية جداً 😍🔥':pct>=60?'توافق جميل وفي كيمياء حلوة بينكم 😉✨':'بداية لطيفة وتحتاج شوية اهتمام أكثر 💌';
-  document.getElementById('lv-pct').innerText=pct+'%';document.getElementById('lv-msg').innerText=msg;document.getElementById('lv-res').style.display='block';
-}
+let rtState="idle",rtStart=0,rtTimeout=null;
+function handleRtClick(){ const box=document.getElementById("rt-box"); if(rtState==="idle"){rtState="waiting";box.style.background="#f59e0b";box.innerText="انتظر الأخضر...";rtTimeout=setTimeout(()=>{rtState="ready";rtStart=Date.now();box.style.background="#10b981";box.innerText="اضغط الآن!! ⚡";},Math.floor(Math.random()*2500)+1200);} else if(rtState==="waiting"){clearTimeout(rtTimeout);rtState="idle";box.style.background="#ef4444";box.innerText="مبكراً! حاول مجدداً";} else if(rtState==="ready"){let diff=Date.now()-rtStart;rtState="idle";box.style.background="#3b82f6";box.innerText=`سرعتك: ${diff} ms!`;if(window.saveRtScore)window.saveRtScore(diff);} }
+
+function makeCrushLink(){ let me=document.getElementById('cr-me').value.replace('@','').trim().toLowerCase(),tg=document.getElementById('cr-target').value.replace('@','').trim().toLowerCase(),hint=document.getElementById('cr-hint').value.trim()||'شخص قريب منك 😉'; if(!me||!tg)return alert('أدخل اليوزرات!'); document.getElementById('cr-link').innerText=location.origin+location.pathname+'?c='+encObj({m:me,t:tg,h:hint}); document.getElementById('cr-res').style.display='block'; }
+function verifyCrush(meEnc,hint){ let g=document.getElementById('cr-guess').value.replace('@','').trim().toLowerCase(); if(g===meEnc)revealOv('🎉 تطابق!','الشخص المعجب بك هو (@'+meEnc+')! ❤️','#10b981'); else alert('❌ ليس هو! تلميح: '+hint); }
+function calcLove(){ let n1=document.getElementById('lv-1').value.trim(),n2=document.getElementById('lv-2').value.trim(); if(!n1||!n2)return; let c=(n1+n2).toLowerCase(),s=0; for(let i=0;i<c.length;i++)s+=c.charCodeAt(i)*(i+1); let p=(s%51)+50; document.getElementById('lv-pct').innerText=p+'%'; document.getElementById('lv-msg').innerText=p>=85?'توافق أسطوري 💍❤️':'انسجام جميل جداً 😍✨'; document.getElementById('lv-res').style.display='block'; }
 
 (function handleLinks(){
   let params=new URLSearchParams(location.search),scr=document.getElementById('overlay-screen'),stg=document.getElementById('ov-stage');
   if(params.get('p')){
     try{
-      let o=decObj(params.get('p'));
-      scr.style.display='flex';
-      if(o.t==='hack'){
-        scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.textAlign='left';stg.style.direction='ltr';
-        let lines=['> Connecting to ['+o.n+']...','> Bypassing security... [OK]','> Reading Gallery & Chats... [100%]','<span style="color:#ef4444;font-weight:bold;">⚠️ SYSTEM COMPROMISED! ⚠️</span>'];
-        let i=0,iv=setInterval(()=>{if(i<lines.length){stg.innerHTML+=lines[i]+'<br><br>';i++;}else{clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),1500);}},800);
-      }else if(o.t==='run'){
-        window.prMsg='كنت متأكد إنك رح توافق! 😂\n'+o.m;
-        stg.innerHTML=`<h2 style="margin-bottom:20px;">يا ${o.n}.. جاوب بصراحة 👇</h2><p style="font-size:1.3rem;color:#60a5fa;margin-bottom:25px;">${o.q}</p><div style="display:flex;gap:15px;justify-content:center;min-height:100px;"><button class="btn btn-green" onclick="revealOv('😂 مقلب!',window.prMsg)">نعم أكيد 😍</button><button id="run-btn" class="btn btn-red" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا مستحيل ❌</button></div>`;
-      }else if(o.t==='flip'){
-        document.body.style.transition='transform 0.8s';document.body.style.transform='rotate(180deg)';
-        stg.innerHTML=`<h1 style="font-size:3rem;">🙃</h1><h2 style="color:#f59e0b;margin:15px 0;">تم قلب شاشة هاتفك يا ${o.n}!</h2>`;
-        setTimeout(()=>revealOv('😂 مقلب!',o.m),3500);
-      }else if(o.t==='bat'){
-        scr.style.background='#1a0505';let sec=5;
-        stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2 style="color:#f87171;margin:12px 0;">تحذير حرج يا ${o.n}!</h2><p>سيتم إغلاق الهاتف خلال <strong id="b-sec" style="font-size:1.6rem;">5</strong> ثوانٍ...</p>`;
-        let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900);
-      }else if(o.t==='crack'){
-        scr.style.background='radial-gradient(circle at center, #1e293b 0%, #000 100%)';
-        stg.innerHTML=`<svg viewBox="0 0 200 200" style="width:240px;height:240px;stroke:#fff;stroke-width:1.5;fill:none;opacity:0.85;"><path d="M100 100 L20 10 M100 100 L180 30 M100 100 L190 150 M100 100 L40 190 M100 100 L10 110 M60 55 L90 40 L130 65 L145 115 L110 145 L65 130 Z"/></svg><h2 style="color:#ef4444;margin-top:10px;">💥 انكسرت شاشة هاتفك يا ${o.n}!</h2><p style="color:#9ca3af;margin-top:6px;">تم رصد ضغط عالي على زجاج الشاشة...</p>`;
-        setTimeout(()=>revealOv('😂 مقلب!',o.m),3500);
-      }else if(o.t==='virus'){
-        scr.style.background='#220404';let pct=0;
-        stg.innerHTML=`<h1 style="font-size:3.5rem;">🚨</h1><h2 style="color:#ef4444;margin:10px 0;">فيروس خطير في جهاز ${o.n}!</h2><p style="margin-bottom:15px;">جاري تشفير الصور وإرسالها لجهات الاتصال...</p><div style="background:#000;border-radius:10px;height:22px;width:100%;overflow:hidden;border:1px solid #ef4444;"><div id="v-bar" style="background:#ef4444;height:100%;width:0%;"></div></div><p id="v-txt" style="margin-top:8px;font-weight:bold;">0%</p>`;
-        let iv=setInterval(()=>{pct+=20;let b=document.getElementById('v-bar'),tx=document.getElementById('v-txt');if(b)b.style.width=pct+'%';if(tx)tx.innerText=pct+'%';if(pct>=100){clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),700);}},700);
-      }
-    }catch(e){alert("خطأ: "+e.message);}
-  }else if(params.get('c')){
-    try{
-      let o=decObj(params.get('c'));scr.style.display='flex';
-      stg.innerHTML=`<div style="background:#111827;border:2px solid #ec4899;padding:25px;border-radius:20px;"><h1 style="font-size:2.5rem;margin-bottom:10px;">💘</h1><h2 style="color:#f472b6;margin-bottom:10px;">في شخص معجب فيك سراً على إنستغرام!</h2><p style="color:#9ca3af;margin-bottom:15px;">تلميح عنه: <strong style="color:#fff;">"${o.h}"</strong></p><p style="font-size:0.9rem;margin-bottom:15px;">النظام لن يكشف اسمه إلا إذا كتبت يوزر الشخص الذي تحبه أنت أيضاً وتطابقتما:</p><input type="text" id="cr-guess" placeholder="اكتب يوزر الشخص الذي تحبه..."><button class="btn btn-pink" style="width:100%;" onclick="verifyCrush('${o.m}','${o.h}')">كشف التطابق 🔍</button></div>`;
+      let o=decObj(params.get('p')); scr.style.display='flex';
+      if(o.t==='hack'){ scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.whiteSpace='pre-line';let lines=['> Connecting to ['+o.n+']...','> Reading Chats... [100%]','⚠️ SYSTEM COMPROMISED!'];let i=0,iv=setInterval(()=>{if(i<lines.length){stg.innerText+=lines[i]+'\n\n';i++;}else{clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),1400);}},800); }
+      else if(o.t==='run'){ window.prMsg='كنت متأكد! 😂\n'+o.m; stg.innerHTML=`<h2>يا ${o.n}.. جاوب بصراحة 👇</h2><p style="font-size:1.3rem;color:#60a5fa;margin:20px 0;">${o.q}</p><button class="btn btn-green" onclick="revealOv('😂 مقلب!',window.prMsg)">نعم أكيد 😍</button> <button id="run-btn" class="btn btn-red" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا ❌</button>`; }
+      else if(o.t==='flip'){ document.body.style.transform='rotate(180deg)'; stg.innerHTML=`<h1>🙃</h1><h2>تم قلب شاشتك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
+      else if(o.t==='bat'){ scr.style.background='#1a0505';let sec=5; stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2>تحذير حرج يا ${o.n}! إغلاق خلال <span id="b-sec">5</span> ثوانٍ...</h2>`; let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900); }
+      else if(o.t==='crack'){ scr.style.background='#000'; stg.innerHTML=`<h1 style="font-size:4rem;">💥</h1><h2 style="color:#ef4444;">انكسرت شاشة هاتفك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
+      else if(o.t==='virus'){ scr.style.background='#220404';let pct=0; stg.innerHTML=`<h1 style="font-size:3.5rem;">🚨</h1><h2>تشفير ملفات ${o.n}... <span id="v-txt">0%</span></h2>`; let iv=setInterval(()=>{pct+=25;let tx=document.getElementById('v-txt');if(tx)tx.innerText=pct+'%';if(pct>=100){clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),700);}},700); }
     }catch(e){}
-  }else if(params.get('to')){
-    let toUid=params.get('to'),uName=params.get('uname')||'صديقك';
-    scr.style.display='flex';
-    stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1 style="font-size:2.5rem;margin-bottom:10px;">📩</h1><h2 style="color:#a78bfa;margin-bottom:10px;">أرسل رسالة مجهولة إلى (${uName})</h2><p style="color:#9ca3af;font-size:0.9rem;margin-bottom:15px;">لن يعرف (${uName}) هويتك أو اسمك أبداً! اكتب سؤالك أو صراحتك:</p><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية هنا..."></textarea><button id="send-anon-btn" class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال الرسالة 🕵️</button></div>`;
+  } else if(params.get('c')){
+    try{ let o=decObj(params.get('c')); scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #ec4899;padding:25px;border-radius:20px;"><h1>💘</h1><h2>في شخص معجب فيك سراً!</h2><p style="margin:12px 0;">تلميح: <strong>"${o.h}"</strong></p><input type="text" id="cr-guess" placeholder="اكتب يوزر الشخص الذي تحبه..."><button class="btn btn-pink" style="width:100%;" onclick="verifyCrush('${o.m}','${o.h}')">كشف التطابق 🔍</button></div>`; }catch(e){}
+  } else if(params.get('to')){
+    let toUid=params.get('to'),uName=params.get('uname')||'صديقك'; scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1>📩</h1><h2>أرسل رسالة مجهولة إلى (${uName})</h2><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية..."></textarea><button class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال 🕵️</button></div>`;
   }
 })();
-
-function copyRaw(txt,btn){navigator.clipboard.writeText(txt);let o=btn.innerText;btn.innerText='تم النسخ ✓';setTimeout(()=>btn.innerText=o,1500);}
+function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
 </script>
 </body>
 </html>
