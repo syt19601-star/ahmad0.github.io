@@ -3,191 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>صندوق الأدوات الذكية | Smart Tools</title>
+<title>منصة أحمد | أدوات وألعاب الشباب</title>
 <style>
-:root {
-  --bg: #090d16;
-  --card: #111827;
-  --border: #1f2937;
-  --primary: #3b82f6;
-  --accent: #10b981;
-  --text: #f9fafb;
-  --muted: #9ca3af;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-header {
-  background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border); padding: 16px 5%;
-  display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50;
-}
-.logo { font-size: 1.25rem; font-weight: 800; color: #60a5fa; display: flex; align-items: center; gap: 8px; }
-.tabs {
-  display: flex; gap: 8px; overflow-x: auto; padding: 15px 5%;
-  max-width: 900px; width: 100%; margin: 0 auto; scrollbar-width: none;
-}
-.tab {
-  background: var(--card); border: 1px solid var(--border); color: var(--muted);
-  padding: 10px 18px; border-radius: 12px; cursor: pointer; white-space: nowrap;
-  font-weight: 600; font-size: 0.9rem; transition: 0.2s;
-}
-.tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-main { flex: 1; max-width: 900px; width: 100%; margin: 10px auto 40px; padding: 0 5%; }
-.tool-box {
-  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-  padding: 25px; display: none; animation: fade 0.25s ease;
-}
-.tool-box.active { display: block; }
-h2 { font-size: 1.35rem; margin-bottom: 8px; }
-p.desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-input, textarea, select {
-  width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff;
-  padding: 12px 15px; border-radius: 12px; font-size: 1rem; margin-bottom: 14px; outline: none;
-}
-input:focus, textarea:focus { border-color: var(--primary); }
-.btn {
-  background: var(--primary); color: #fff; border: none; padding: 12px 22px;
-  border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
-}
-.btn:hover { opacity: 0.9; }
-.btn-green { background: var(--accent); }
-.result-area {
-  margin-top: 20px; padding: 15px; background: var(--bg); border: 1px dashed var(--border);
-  border-radius: 12px; text-align: center;
-}
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
-.stat-card { background: var(--bg); padding: 15px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
-.stat-card h3 { color: #60a5fa; font-size: 1.5rem; }
-.stat-card span { color: var(--muted); font-size: 0.8rem; }
-footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
-@keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+:root { --bg:#090d16; --card:#111827; --border:#1f2937; --primary:#3b82f6; --accent:#10b981; --purple:#8b5cf6; --orange:#f59e0b; --pink:#ec4899; --text:#f9fafb; --muted:#9ca3af; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; }
+body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+header { background:rgba(17,24,39,0.92); border-bottom:1px solid var(--border); padding:16px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
+.logo { font-size:1.25rem; font-weight:800; color:#60a5fa; }
+.tabs { display:flex; gap:8px; overflow-x:auto; padding:15px 5%; max-width:950px; width:100%; margin:0 auto; scrollbar-width:none; }
+.tab { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:10px 16px; border-radius:12px; cursor:pointer; white-space:nowrap; font-weight:600; font-size:0.9rem; }
+.tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+main { flex:1; max-width:950px; width:100%; margin:10px auto 40px; padding:0 5%; }
+.tool-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:25px; display:none; }
+.tool-box.active { display:block; }
+h2 { font-size:1.35rem; margin-bottom:8px; }
+p.desc { color:var(--muted); font-size:0.9rem; margin-bottom:20px; }
+input, textarea { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:12px 15px; border-radius:12px; font-size:1rem; margin-bottom:14px; outline:none; }
+.btn { background:var(--primary); color:#fff; border:none; padding:12px 22px; border-radius:12px; font-weight:600; cursor:pointer; font-size:0.95rem; }
+.btn-green { background:var(--accent); } .btn-purple { background:var(--purple); } .btn-orange { background:var(--orange); color:#000; } .btn-pink { background:var(--pink); }
+.result-area { margin-top:20px; padding:20px; background:var(--bg); border:1px dashed var(--border); border-radius:12px; text-align:center; }
+.fancy-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:12px 15px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; }
+.row-inputs { display:flex; gap:8px; margin-bottom:10px; }
+.row-inputs input { margin-bottom:0; }
+.xo-board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:300px; margin:20px auto; }
+.xo-cell { aspect-ratio:1; background:var(--bg); border:2px solid var(--border); border-radius:14px; font-size:2.5rem; font-weight:800; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.xo-cell.x { color:#60a5fa; } .xo-cell.o { color:#f472b6; }
+.score-bar { display:flex; justify-content:space-around; background:var(--bg); padding:12px; border-radius:12px; border:1px solid var(--border); max-width:300px; margin:0 auto; }
+footer { text-align:center; padding:20px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">🛠️ صندوق الأدوات الذكية</div>
-  <span style="font-size: 0.8rem; color: var(--muted);">مجاني وسريع</span>
-</header>
-
+<header><div class="logo">⚡ منصة أحمد للشباب</div><span style="font-size:0.8rem;color:var(--muted);">أدوات وألعاب</span></header>
 <div class="tabs">
-  <button class="tab active" onclick="openTab('qr', this)">📱 صانع QR</button>
-  <button class="tab" onclick="openTab('wa', this)">💬 رابط واتساب</button>
-  <button class="tab" onclick="openTab('pass', this)">🔐 كلمة مرور</button>
-  <button class="tab" onclick="openTab('text', this)">📝 عداد النصوص</button>
+  <button class="tab active" onclick="openTab('fancy',this)">✨ زخرفة الأسماء</button>
+  <button class="tab" onclick="openTab('wheel',this)">🎲 قرعة الأصحاب</button>
+  <button class="tab" onclick="openTab('xo',this)">🎮 لعبة X-O</button>
+  <button class="tab" onclick="openTab('truth',this)">🔥 صراحة وتحدي</button>
+  <button class="tab" onclick="openTab('gpa',this)">🎓 حاسبة المعدل</button>
+  <button class="tab" onclick="openTab('split',this)">💸 تقسيم الحساب</button>
 </div>
-
 <main>
-  <!-- أداة 1: QR -->
-  <div id="qr" class="tool-box active">
-    <h2>توليد رمز QR فوري</h2>
-    <p class="desc">اكتب أي رابط أو نص لتحويله إلى رمز QR جاهز للمسح والحفظ</p>
-    <input type="text" id="qr-input" placeholder="اكتب النص أو الرابط هنا...">
-    <button class="btn" onclick="makeQR()">توليد الرمز</button>
-    <div id="qr-res" class="result-area" style="display:none;">
-      <img id="qr-img" src="" alt="QR Code" style="border-radius:10px; max-width:220px; background:#fff; padding:12px;">
-      <br><br>
-      <a id="qr-dl" href="#" target="_blank" class="btn btn-green" style="text-decoration:none; display:inline-block;">فتح / حفظ الصورة</a>
-    </div>
+  <div id="fancy" class="tool-box active">
+    <h2>زخرفة الأسماء والبايو</h2><p class="desc">اكتب اسمك بالعربي أو الإنجليزي واحصل على أشكال مزخرفة للنسخ</p>
+    <input type="text" id="fancy-in" placeholder="اكتب اسمك هنا..." oninput="makeFancy()"><div id="fancy-list"></div>
   </div>
-
-  <!-- أداة 2: واتساب -->
-  <div id="wa" class="tool-box">
-    <h2>صانع روابط واتساب المباشرة</h2>
-    <p class="desc">ابدأ محادثة واتساب مع أي رقم فوراً دون الحاجة لحفظه في جهات الاتصال</p>
-    <input type="tel" id="wa-num" placeholder="رقم الهاتف مع رمز الدولة (مثال: 9639xxxxxxxx)">
-    <input type="text" id="wa-msg" placeholder="الرسالة الترحيبية (اختياري)">
-    <button class="btn btn-green" onclick="makeWA()">إنشاء الرابط</button>
-    <div id="wa-res" class="result-area" style="display:none;">
-      <p id="wa-link" style="word-break:break-all; color:#60a5fa; margin-bottom:12px; direction:ltr;"></p>
-      <button class="btn" onclick="copyText('wa-link', this)">نسخ الرابط</button>
-      <a id="wa-open" href="#" target="_blank" class="btn btn-green" style="text-decoration:none; margin-right:8px;">فتح واتساب</a>
-    </div>
+  <div id="wheel" class="tool-box">
+    <h2>قرعة الأصحاب واختيار الفائز</h2><p class="desc">اكتب الأسماء أو الخيارات واسحب القرعة!</p>
+    <textarea id="wheel-names" rows="4" placeholder="اكتب كل اسم في سطر جديد..."></textarea>
+    <button class="btn btn-purple" onclick="spinWheel()">🎲 اسحب القرعة الآن</button>
+    <div id="wheel-res" class="result-area" style="display:none;"><p style="color:var(--muted);">الاختيار الفائز:</p><h2 id="winner-name" style="font-size:2rem;color:#34d399;margin-top:8px;"></h2></div>
   </div>
-
-  <!-- أداة 3: كلمة مرور -->
-  <div id="pass" class="tool-box">
-    <h2>مولد كلمات المرور القوية</h2>
-    <p class="desc">أنشئ كلمة مرور عشوائية غير قابلة للتخمين لحماية حساباتك</p>
-    <select id="pass-len">
-      <option value="12">طول 12 حرف (قوية)</option>
-      <option value="16" selected>طول 16 حرف (قوية جداً)</option>
-      <option value="24">طول 24 حرف (فائقة الأمان)</option>
-    </select>
-    <button class="btn" onclick="makePass()">توليد كلمة مرور</button>
-    <div id="pass-res" class="result-area" style="display:none;">
-      <h3 id="pass-val" style="font-family:monospace; letter-spacing:1px; margin-bottom:12px; direction:ltr;"></h3>
-      <button class="btn btn-green" onclick="copyText('pass-val', this)">نسخ كلمة المرور</button>
-    </div>
+  <div id="xo" class="tool-box">
+    <h2>تحدي X-O بين الأصحاب</h2><p class="desc">الدور الآن للاعب: <strong id="xo-turn" style="color:#60a5fa;">X</strong></p>
+    <div class="score-bar"><span>لاعب X: <strong id="sc-x" style="color:#60a5fa;">0</strong></span><span>لاعب O: <strong id="sc-o" style="color:#f472b6;">0</strong></span></div>
+    <div class="xo-board" id="xo-board"></div>
+    <div style="text-align:center;"><p id="xo-status" style="margin-bottom:12px;font-weight:bold;color:var(--accent);"></p><button class="btn" onclick="resetXO()">جولة جديدة</button></div>
   </div>
-
-  <!-- أداة 4: عداد النصوص -->
-  <div id="text" class="tool-box">
-    <h2>محلل وعداد النصوص</h2>
-    <p class="desc">الصق أي مقال أو نص لحساب عدد الكلمات والحروف ووقت القراءة</p>
-    <textarea id="txt-area" rows="6" placeholder="اكتب أو الصق النص هنا..." oninput="countText()"></textarea>
-    <div class="stats-grid">
-      <div class="stat-card"><h3 id="c-words">0</h3><span>كلمة</span></div>
-      <div class="stat-card"><h3 id="c-chars">0</h3><span>حرف</span></div>
-      <div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div>
+  <div id="truth" class="tool-box">
+    <h2>لعبة صراحة وتحدي</h2><p class="desc">اختر سؤال صراحة أو تحدي جريء للجلسة!</p>
+    <div style="display:flex;gap:10px;justify-content:center;"><button class="btn btn-pink" onclick="getChallenge('truth')">🗣️ سؤال صراحة</button><button class="btn btn-orange" onclick="getChallenge('dare')">⚡ تحدي جريء</button></div>
+    <div id="td-res" class="result-area" style="display:none;"><span id="td-type" style="font-size:0.85rem;color:var(--muted);"></span><h3 id="td-text" style="font-size:1.3rem;margin-top:10px;"></h3></div>
+  </div>
+  <div id="gpa" class="tool-box">
+    <h2>حاسبة المعدل الجامعي والمدرسي</h2><p class="desc">أدخل علاماتك (من 100) وعدد الساعات لحساب معدلك</p>
+    <div id="gpa-rows">
+      <div class="row-inputs"><input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3"></div>
+      <div class="row-inputs"><input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3"></div>
     </div>
+    <div style="display:flex;gap:10px;margin-top:10px;"><button class="btn" onclick="addGpaRow()">+ مادة</button><button class="btn btn-green" onclick="calcGPA()">احسب المعدل</button></div>
+    <div id="gpa-res" class="result-area" style="display:none;"><h3 id="gpa-val" style="font-size:1.8rem;color:#60a5fa;"></h3><p id="gpa-grade" style="color:var(--accent);margin-top:5px;font-weight:bold;"></p></div>
+  </div>
+  <div id="split" class="tool-box">
+    <h2>تقسيم الفاتورة بين الأصحاب</h2><p class="desc">احسب حصة كل شخص من الفاتورة بسرعة</p>
+    <input type="number" id="sp-total" placeholder="المبلغ الإجمالي"><input type="number" id="sp-people" placeholder="عدد الأشخاص">
+    <button class="btn btn-orange" onclick="calcSplit()">قسّم المبلغ</button>
+    <div id="sp-res" class="result-area" style="display:none;"><p style="color:var(--muted);">حصة كل شخص:</p><h2 id="sp-each" style="font-size:2rem;color:#fbbf24;margin-top:6px;"></h2></div>
   </div>
 </main>
-
-<footer>تم التطوير والنشر بواسطة أحمد © 2026</footer>
-
+<footer>صُنع بحب بواسطة أحمد © 2026</footer>
 <script>
-function openTab(id, el) {
-  document.querySelectorAll('.tool-box').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  el.classList.add('active');
+function openTab(id,el){document.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active');}
+function makeFancy(){
+  let t=document.getElementById('fancy-in').value.trim(),list=document.getElementById('fancy-list');
+  if(!t){list.innerHTML='';return;}
+  let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`,`°•. ✿ .•° ${t} °•. ✿ .•°`,`【★】${t}【★】`,`么 ${t} 么`];
+  list.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:6px 14px;font-size:0.85rem;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join('');
 }
-
-function makeQR() {
-  let val = document.getElementById('qr-input').value.trim();
-  if (!val) return alert('الرجاء إدخال نص أو رابط');
-  let base = ['https:', '', 'https://qrserver.com', 'v1', 'create-qr-code', ''].join('/');
-  let url = base + '?size=250x250&data=' + encodeURIComponent(val);
-  document.getElementById('qr-img').src = url;
-  document.getElementById('qr-dl').href = url;
-  document.getElementById('qr-res').style.display = 'block';
+function spinWheel(){
+  let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x);
+  if(r.length<2)return alert('اكتب اسمين على الأقل!');
+  document.getElementById('wheel-res').style.display='block';
+  let w=document.getElementById('winner-name'),c=0;
+  let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80);
 }
-
-function makeWA() {
-  let num = document.getElementById('wa-num').value.replace(/[^0-9]/g, '');
-  let msg = document.getElementById('wa-msg').value.trim();
-  if (!num) return alert('الرجاء إدخال رقم الهاتف');
-  let base = ['https:', '', 'wa.me', ''].join('/');
-  let url = base + num + (msg ? '?text=' + encodeURIComponent(msg) : '');
-  document.getElementById('wa-link').innerText = url;
-  document.getElementById('wa-open').href = url;
-  document.getElementById('wa-res').style.display = 'block';
+let board=Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
+function renderXO(){
+  const b=document.getElementById('xo-board');b.innerHTML='';
+  board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);});
 }
-
-function makePass() {
-  let len = parseInt(document.getElementById('pass-len').value);
-  let chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_+';
-  let pass = '';
-  for (let i = 0; i < len; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
-  document.getElementById('pass-val').innerText = pass;
-  document.getElementById('pass-res').style.display = 'block';
+function playXO(i){
+  if(!activeGame||board[i])return;board[i]=turn;renderXO();
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  if(wins.some(w=>w.every(idx=>board[idx]===turn))){
+    document.getElementById('xo-status').innerText=`🏆 فاز اللاعب ${turn}`;activeGame=false;
+    if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;
+  }
+  if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;}
+  turn=turn==='X'?'O':'X';let t=document.getElementById('xo-turn');t.innerText=turn;t.style.color=turn==='X'?'#60a5fa':'#f472b6';
 }
-
-function countText() {
-  let txt = document.getElementById('txt-area').value;
-  let words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-  document.getElementById('c-words').innerText = words;
-  document.getElementById('c-chars').innerText = txt.length;
-  document.getElementById('c-time').innerText = Math.ceil(words / 200);
+function resetXO(){board=Array(9).fill('');activeGame=true;turn='X';document.getElementById('xo-status').innerText='';document.getElementById('xo-turn').innerText='X';document.getElementById('xo-turn').style.color='#60a5fa';renderXO();}
+renderXO();
+const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت؟","لو معك مليون دولار شو أول شي بتعمله؟","شو أكتر صفة بتكرهها بحالك؟"];
+const dares=["اتصل على آخر رقم وقول له: أنا جاي عالطريق جهز الشاي وسكّر!","خلي اللي على يمينك يكتب حالة واتساب من حسابك!","احكي جملة بدون ما تحرك شفايفك!","اعمل 15 ضغط قدام الكل هلا!","افتح آخر صورة بموبايلك وورجيها للكل!"];
+function getChallenge(tp){
+  let l=tp==='truth'?truths:dares;
+  document.getElementById('td-type').innerText=tp==='truth'?'🗣️ سؤال صراحة:':'⚡ تحدي جريء:';
+  document.getElementById('td-text').innerText=l[Math.floor(Math.random()*l.length)];
+  document.getElementById('td-res').style.display='block';
 }
-
-function copyText(id, btn) {
-  navigator.clipboard.writeText(document.getElementById(id).innerText);
-  let old = btn.innerText;
-  btn.innerText = 'تم النسخ ✓';
-  setTimeout(() => btn.innerText = old, 1500);
+function addGpaRow(){let d=document.createElement('div');d.className='row-inputs';d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">';document.getElementById('gpa-rows').appendChild(d);}
+function calcGPA(){
+  let m=document.querySelectorAll('.g-mark'),h=document.querySelectorAll('.g-hour'),tp=0,th=0;
+  for(let i=0;i<m.length;i++){let mv=parseFloat(m[i].value),hv=parseFloat(h[i].value);if(!isNaN(mv)&&!isNaN(hv)&&hv>0){tp+=mv*hv;th+=hv;}}
+  if(th===0)return alert('أدخل علامة واحدة على الأقل');
+  let avg=(tp/th).toFixed(2);
+  document.getElementById('gpa-val').innerText=avg+' %';
+  document.getElementById('gpa-grade').innerText='التقدير: '+(avg>=90?'امتياز 🌟':avg>=80?'جيد جداً 👏':avg>=70?'جيد 👍':avg>=60?'مقبول 👌':'يحتاج اجتهاد 💪');
+  document.getElementById('gpa-res').style.display='block';
 }
+function calcSplit(){
+  let t=parseFloat(document.getElementById('sp-total').value),p=parseInt(document.getElementById('sp-people').value);
+  if(!t||!p||p<=0)return alert('أدخل المبلغ وعدد الأشخاص');
+  document.getElementById('sp-each').innerText=(t/p).toLocaleString('en-US',{maximumFractionDigits:2});
+  document.getElementById('sp-res').style.display='block';
+}
+function copyRaw(txt,btn){navigator.clipboard.writeText(txt);let o=btn.innerText;btn.innerText='تم النسخ ✓';setTimeout(()=>btn.innerText=o,1500);}
 </script>
 </body>
 </html>
