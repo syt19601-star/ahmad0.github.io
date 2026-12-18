@@ -54,10 +54,12 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
 <header>
   <div class="logo" onclick="goHome()">⚡ موقع أحمد المجاني</div>
   <div style="display:flex;gap:8px;align-items:center;">
+    <button id="auth-hdr-btn" class="home-btn" style="display:inline-block;border-color:#10b981;color:#10b981;" onclick="toggleAuthHdr()">🔵 دخول</button>
     <button id="edit-nick-btn" class="home-btn" style="border-color:#60a5fa;color:#60a5fa;" onclick="openNickModal()">✏️ اسمي</button>
     <div style="display:flex;gap:6px;align-items:center;">
     <button class="home-btn" style="display:inline-block;padding:6px 10px;" onclick="toggleTheme()" id="theme-btn">☀️</button>
     <button class="home-btn" style="display:inline-block;padding:6px 10px;position:relative;" onclick="showNotifs()">🔔<span id="notif-dot" style="display:none;position:absolute;top:2px;right:2px;width:8px;height:8px;background:#ef4444;border-radius:50%;"></span></button>
+    <button id="auth-hdr-btn" class="home-btn" style="display:inline-block;border-color:#10b981;color:#10b981;" onclick="toggleAuthHdr()">🔵 دخول</button>
     <button id="edit-nick-btn" class="home-btn" style="border-color:#60a5fa;color:#60a5fa;" onclick="openNickModal()">✏️ اسمي</button>
     <button id="home-btn" class="home-btn" onclick="goHome()">🏠 الرئيسية</button>
   </div>
@@ -79,6 +81,9 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <div class="menu-card" onclick="openSection('sec-mafia')" style="border-color:#ef4444;"><span class="ico">🕵️</span><h3>10. لعبة المافيا أونلاين</h3><p>أنشئ غرفة مع أصحابك! توزيع أدوار سري وشات ذكي للنهار والليل وتصويت حي!</p></div>
     <div class="menu-card" onclick="openSection('sec-spy')" style="border-color:#f59e0b;"><span class="ico">🕵️‍♂️</span><h3>11. لعبة برا السالفة أونلاين</h3><p>اختر الفئة واكتشف مين الشخص اللي برا السالفة من خلال الأسئلة والتصويت!</p></div>
     <div class="menu-card" onclick="openSection('sec-draw')" style="border-color:#ec4899;"><span class="ico">🎨</span><h3>12. لعبة ارسم وخمّن</h3><p>ارسم الكلمة السرية بإصبعك وخلي أصحابك يخمنوها لحظة بلحظة ويكسبوا النقاط!</p></div>
+    <div class="menu-card" onclick="openSection('sec-bomb')" style="border-color:#ef4444;"><span class="ico">💣</span><h3>13. القنبلة الموقوتة أونلاين</h3><p>اكتب كلمة صحيحة قبل ما تنفجر القنبلة بيدك وتنتقل لصاحبك!</p></div>
+    <div class="menu-card" onclick="openSection('sec-court')" style="border-color:#8b5cf6;"><span class="ico">⚖️</span><h3>14. محكمة الأصحاب</h3><p>اعرض موقفك أو خلافك ودع أعضاء الموقع يحكمون: معك حق أم مخطئ!</p></div>
+    <div class="menu-card" onclick="openSection('sec-ship')" style="border-color:#3b82f6;"><span class="ico">🚢</span><h3>15. معركة السفن (1v1)</h3><p>اخفِ سفنك على الشبكة وأطلق القذائف لتدمير أسطول صديقك أونلاين!</p></div>
   </div>
 </div>
 <div id="sec-tools" class="sec-view">
@@ -311,6 +316,44 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <div id="dr-room-view" style="display:none;"></div>
   </div>
 </div>
+<div id="sec-bomb" class="sec-view">
+  <div class="tool-box active">
+    <h2>💣 لعبة القنبلة الموقوتة أونلاين</h2>
+    <p class="desc">اكتب كلمة تناسب المطلوب قبل ما تنفجر القنبلة وتخسر قلباً!</p>
+    <div id="bm-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للعب القنبلة</button></div>
+    <div id="bm-lobby" style="display:none;">
+      <button class="btn btn-red" style="width:100%;margin-bottom:15px;" onclick="createBombRoom()">➕ إنشاء غرفة قنبلة</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="bm-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinBombRoom()">دخول</button></div></div>
+    </div>
+    <div id="bm-room-view" style="display:none;"></div>
+  </div>
+</div>
+
+<div id="sec-court" class="sec-view">
+  <div class="tool-box active">
+    <h2>⚖️ محكمة الأصحاب (من المخطئ؟)</h2>
+    <p class="desc">اعرض قضيتك أو موقفك، ودع زوار الموقع يحكمون بالعدل!</p>
+    <div id="ct-creator" style="display:none;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);margin-bottom:18px;">
+      <textarea id="ct-story" rows="3" placeholder="اشرح الموقف أو الخلاف باختصار..."></textarea>
+      <button class="btn btn-purple" onclick="postCase()">رفع القضية للمحكمة ⚖️</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📜 القضايا المعروضة:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadCases()">تحديث 🔄</button></div>
+    <div id="ct-feed"></div>
+  </div>
+</div>
+
+<div id="sec-ship" class="sec-view">
+  <div class="tool-box active">
+    <h2>🚢 معركة السفن أونلاين (Battleship 1v1)</h2>
+    <p class="desc">اخفِ 4 سفن في شبكتك، ثم تبادل إطلاق الصواريخ لتدمير سفن خصمك!</p>
+    <div id="sh-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك لمعركة السفن</button></div>
+    <div id="sh-lobby" style="display:none;">
+      <button class="btn" style="width:100%;margin-bottom:15px;" onclick="createShipRoom()">➕ إنشاء غرفة معركة (1v1)</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="sh-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinShipRoom()">دخول</button></div></div>
+    </div>
+    <div id="sh-room-view" style="display:none;"></div>
+  </div>
+</div>
 <div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
   <div id="ov-stage" style="width:100%;max-width:480px;"></div>
   <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
@@ -352,483 +395,44 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
 let currentUser = null, chatUnsub = null, replyToObj = null, curMafiaCode = null, mafiaUnsub = null;
 
+window.toggleAuthHdr = () => { if(currentUser) { if(confirm("هل تريد تسجيل الخروج من حسابك؟")) logoutGoogle(); } else { loginGoogle(); } };
 window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("خطأ: " + e.message); } };
 window.logoutGoogle = () => signOut(auth);
 
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
   const show = (id, v) => { let el = document.getElementById(id); if(el) el.style.display = v; };
+  const hBtn = document.getElementById("auth-hdr-btn");
   if (user) {
-    show("ngl-logged-out","none"); show("ngl-logged-in","block"); show("chat-logged-out","none"); show("chat-logged-in","block");
-    show("nick-box","flex"); show("poll-logged-out","none"); show("poll-creator","block"); show("mf-logged-out","none"); show("mf-lobby","block");
+    if(hBtn){ hBtn.innerText = "🚪 خروج"; hBtn.style.borderColor = "#ef4444"; hBtn.style.color = "#ef4444"; }
+    show("ngl-logged-out","none"); show("ngl-logged-in","block");
+    show("chat-logged-out","none"); show("chat-logged-in","block"); show("nick-box","flex");
+    show("poll-logged-out","none"); show("poll-creator","block");
+    show("mf-logged-out","none"); show("mf-lobby","block");
+    show("spy-logged-out","none"); show("spy-lobby","block");
+    show("dr-logged-out","none"); show("dr-lobby","block");
+    show("bm-logged-out","none"); show("bm-lobby","block");
+    show("ct-creator","block");
+    show("sh-logged-out","none"); show("sh-lobby","block");
     show("edit-nick-btn","inline-block");
     let savedNick = localStorage.getItem("ahmad_nick_" + user.uid);
-    if (!savedNick) {
-      document.getElementById("nick-modal").style.display = "flex";
-      savedNick = "عضو جديد";
-    }
+    if (!savedNick) { document.getElementById("nick-modal").style.display = "flex"; savedNick = "عضو جديد"; }
     window.applyNickEverywhere(savedNick);
-    window.loadMessages(); window.startChatListener(); window.loadPolls();
+    window.loadMessages(); window.startChatListener(); window.loadPolls(); window.checkNewNotifs();
   } else {
-    show("ngl-logged-out","block"); show("ngl-logged-in","none"); show("chat-logged-out","block"); show("chat-logged-in","none");
-    show("nick-box","none"); show("edit-nick-btn","none"); show("spy-logged-out","block"); show("spy-lobby","none"); show("dr-logged-out","block"); show("dr-lobby","none"); show("edit-nick-btn","none"); show("poll-logged-out","block"); show("poll-creator","none"); show("mf-logged-out","block"); show("mf-lobby","none"); show("mf-room-view","none");
+    if(hBtn){ hBtn.innerText = "🔵 دخول"; hBtn.style.borderColor = "#10b981"; hBtn.style.color = "#10b981"; }
+    show("ngl-logged-out","block"); show("ngl-logged-in","none");
+    show("chat-logged-out","block"); show("chat-logged-in","none"); show("nick-box","none");
+    show("poll-logged-out","block"); show("poll-creator","none");
+    show("mf-logged-out","block"); show("mf-lobby","none"); show("mf-room-view","none");
+    show("spy-logged-out","block"); show("spy-lobby","none"); show("spy-room-view","none");
+    show("dr-logged-out","block"); show("dr-lobby","none"); show("dr-room-view","none");
+    show("bm-logged-out","block"); show("bm-lobby","none"); show("bm-room-view","none");
+    show("ct-creator","none");
+    show("sh-logged-out","block"); show("sh-lobby","none"); show("sh-room-view","none");
+    show("edit-nick-btn","none");
     window.loadPolls();
   }
 });
 
-window.loadMessages = async () => {
-  if (!currentUser) return;
-  const listEl = document.getElementById("messages-list"), snap = await getDocs(query(collection(db, "messages"), where("toUid", "==", currentUser.uid)));
-  if (snap.empty) { listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل بعد..</p>"; return; }
-  let items = new Array(); snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-  items.sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0));
-  listEl.innerHTML = items.map(m => `<div class="msg-item"><div style="flex:1;"><p style="color:#fff;">« ${m.text} »</p><span style="font-size:0.75rem;color:#9ca3af;">رسالة مجهولة 🕵️</span></div><button class="btn btn-red" style="padding:5px 10px;font-size:0.8rem;" onclick="delMsg('${m.id}')">حذف</button></div>`).join("");
-};
-window.delMsg = async (id) => { await deleteDoc(doc(db, "messages", id)); window.loadMessages(); };
-window.sendAnonMsg = async (toUid) => {
-  const txt = document.getElementById("anon-txt").value.trim(); if (!txt) return alert("اكتب رسالتك!");
-  await addDoc(collection(db, "messages"), { toUid: toUid, text: txt, time: serverTimestamp() });
-  document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h2>✅ تم إرسال رسالتك المجهولة!</h2><br><button class="btn" onclick="location.href=location.pathname">العودة للموقع</button></div>`;
-};
 
-
-window.openNickModal = () => {
-  if (!currentUser) return;
-  document.getElementById("modal-nick-in").value = localStorage.getItem("ahmad_nick_" + currentUser.uid) || "";
-  document.getElementById("nick-modal").style.display = "flex";
-};
-window.confirmModalNick = () => {
-  if (!currentUser) return;
-  let val = document.getElementById("modal-nick-in").value.trim();
-  if (!val) return alert("يرجى كتابة اسم مستعار أولاً!");
-  localStorage.setItem("ahmad_nick_" + currentUser.uid, val);
-  document.getElementById("nick-modal").style.display = "none";
-  window.applyNickEverywhere(val);
-};
-window.applyNickEverywhere = (nick) => {
-  if (!currentUser) return;
-  document.getElementById("user-name").innerText = nick;
-  document.getElementById("chat-nick").value = nick;
-  document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + currentUser.uid + "&uname=" + encodeURIComponent(nick);
-};
-window.getNick = () => currentUser ? (localStorage.getItem("ahmad_nick_" + currentUser.uid) || "عضو") : "زائر";
-
-
-window.openNickModal = () => { if (!currentUser) return; document.getElementById("modal-nick-in").value = localStorage.getItem("ahmad_nick_" + currentUser.uid) || ""; document.getElementById("nick-modal").style.display = "flex"; };
-window.confirmModalNick = () => { if (!currentUser) return; let val = document.getElementById("modal-nick-in").value.trim(); if (!val) return alert("يرجى كتابة لقب أولاً!"); localStorage.setItem("ahmad_nick_" + currentUser.uid, val); document.getElementById("nick-modal").style.display = "none"; window.applyNickEverywhere(val); };
-window.applyNickEverywhere = (nick) => { if (!currentUser) return; document.getElementById("user-name").innerText = nick; document.getElementById("chat-nick").value = nick; document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + currentUser.uid + "&uname=" + encodeURIComponent(nick); };
-window.getNick = () => currentUser ? (localStorage.getItem("ahmad_nick_" + currentUser.uid) || "عضو") : "زائر";
-
-window.checkNewNotifs = async () => {
-  if (!currentUser) return;
-  const snap = await getDocs(query(collection(db, "messages"), where("toUid", "==", currentUser.uid)));
-  let lastSeen = parseInt(localStorage.getItem("notif_cnt_" + currentUser.uid) || "0");
-  if (snap.size > lastSeen) { document.getElementById("notif-dot").style.display = "inline-block"; }
-  window.curMsgCount = snap.size;
-};
-window.showNotifs = () => {
-  if (!currentUser) return alert("سجّل دخولك بحساب Google لتلقي الإشعارات!");
-  document.getElementById("notif-dot").style.display = "none";
-  localStorage.setItem("notif_cnt_" + currentUser.uid, window.curMsgCount || 0);
-  alert("🔔 لديك (" + (window.curMsgCount || 0) + ") رسالة مجهولة في قسم صارحني!");
-  openSection("sec-ngl");
-};
-
-window.saveNick = () => { let v = document.getElementById("chat-nick").value.trim(); if(v && currentUser){ localStorage.setItem("ahmad_nick_" + currentUser.uid, v); window.applyNickEverywhere(v); alert("تم حفظ اسمك: " + v); } };
-window.addEmoji = (em) => { document.getElementById("chat-input").value += em; document.getElementById("chat-input").focus(); };
-window.setReply = (name, text) => { replyToObj = { name: name, text: text.substring(0, 40) }; document.getElementById("reply-txt").innerText = `رد على ${name}: "${replyToObj.text}"`; document.getElementById("reply-preview").style.display = "flex"; };
-window.cancelReply = () => { replyToObj = null; document.getElementById("reply-preview").style.display = "none"; };
-window.startChatListener = () => {
-  if (chatUnsub) return;
-  chatUnsub = onSnapshot(query(collection(db, "live_chat"), orderBy("time", "asc"), limit(50)), (snap) => {
-    const box = document.getElementById("chat-box"); box.innerHTML = "";
-    snap.forEach(d => {
-      let m = d.data(), isMe = currentUser && m.uid === currentUser.uid, reacts = m.reacts || {};
-      let rHtml = ["❤️","😂","🔥","👍"].map(em => `<span onclick="toggleReact('${d.id}','${em}')" style="cursor:pointer;background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:8px;font-size:0.75rem;">${em}${(reacts[em]||new Array()).length>0?" "+(reacts[em]||new Array()).length:""}</span>`).join(" ");
-      let repHtml = m.replyTo ? `<div style="background:rgba(0,0,0,0.3);border-right:2px solid #60a5fa;padding:4px 8px;border-radius:6px;font-size:0.78rem;color:#cbd5e1;margin-bottom:5px;"><strong>${m.replyTo.name}:</strong> ${m.replyTo.text}</div>` : "";
-      let div = document.createElement("div");
-      div.style.cssText = `background:${isMe ? "#1e3a8a" : "#1f2937"};padding:10px 14px;border-radius:16px;max-width:85%;align-self:${isMe ? "flex-start" : "flex-end"};text-align:right;`;
-      div.innerHTML = `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><strong style="font-size:0.8rem;color:#93c5fd;">${m.name}</strong><span style="cursor:pointer;color:#34d399;font-size:0.75rem;margin-right:auto;" onclick="setReply('${m.name.replace(/'/g,"")}','${m.text.replace(/'/g,"")}')">رد</span>${isMe ? `<span style="cursor:pointer;color:#f87171;font-size:0.75rem;margin-right:6px;" onclick="delChatMsg('${d.id}')">حذف</span>` : ""}</div>${repHtml}<p style="font-size:0.95rem;color:#fff;margin-bottom:6px;">${m.text}</p><div>${rHtml}</div>`;
-      box.appendChild(div);
-    });
-    box.scrollTop = box.scrollHeight;
-  });
-};
-window.sendChatMsg = async () => {
-  if (!currentUser) return;
-  const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if (!txt) return; inp.value = "";
-  let payload = { uid: currentUser.uid, name: localStorage.getItem("ahmad_nick") || currentUser.displayName || "مستخدم", text: txt, reacts: {}, time: serverTimestamp() };
-  if (replyToObj) { payload.replyTo = replyToObj; window.cancelReply(); }
-  await addDoc(collection(db, "live_chat"), payload);
-};
-window.toggleReact = async (id, em) => {
-  if (!currentUser) return;
-  const ref = doc(db, "live_chat", id), snap = await getDoc(ref); if (!snap.exists()) return;
-  let r = snap.data().reacts || {}, a = r[em] || new Array();
-  r[em] = a.includes(currentUser.uid) ? a.filter(u => u !== currentUser.uid) : [...a, currentUser.uid];
-  await updateDoc(ref, { reacts: r });
-};
-window.delChatMsg = async (id) => { await deleteDoc(doc(db, "live_chat", id)); };
-window.addPollOpt = () => { const l = document.getElementById("poll-opts-list"); if(l.children.length<8){ let i=document.createElement("input"); i.className="p-opt"; i.placeholder="خيار إضافي"; l.appendChild(i); } };
-window.createPoll = async () => {
-  if (!currentUser) return;
-  const q = document.getElementById("poll-q").value.trim(), opts = Array.from(document.querySelectorAll(".p-opt")).map(i => i.value.trim()).filter(x => x);
-  if (!q || opts.length < 2) return alert("اكتب السؤال وخيارين على الأقل!");
-  await addDoc(collection(db, "polls"), { ownerUid: currentUser.uid, ownerName: currentUser.displayName || "مستخدم", question: q, options: opts.map(o => ({ text: o, votes: 0 })), voters: new Array(), time: serverTimestamp() });
-  document.getElementById("poll-q").value = ""; window.loadPolls();
-};
-window.loadPolls = async () => {
-  const feed = document.getElementById("polls-feed"), snap = await getDocs(collection(db, "polls"));
-  if (snap.empty) { feed.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد استطلاعات بعد..</p>"; return; }
-  let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
-  feed.innerHTML = arr.map(p => {
-    let tot = p.options.reduce((s, o) => s + o.votes, 0), isOwn = currentUser && p.ownerUid === currentUser.uid;
-    let optsHtml = p.options.map((o, idx) => { let pct = tot > 0 ? Math.round((o.votes / tot) * 100) : 0; return `<div onclick="votePoll('${p.id}',${idx})" style="position:relative;background:#1f2937;border-radius:10px;padding:10px;margin-bottom:6px;cursor:pointer;overflow:hidden;"><div style="position:absolute;top:0;bottom:0;right:0;width:${pct}%;background:rgba(59,130,246,0.3);"></div><div style="position:relative;display:flex;justify-content:space-between;"><span>${o.text}</span><strong>${pct}% (${o.votes})</strong></div></div>`; }).join("");
-    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:0.8rem;color:#a78bfa;">${p.ownerName}</span>${isOwn?`<button class="btn btn-red" style="padding:4px 8px;font-size:0.75rem;" onclick="delPoll('${p.id}')">حذف</button>`:""}</div><h3 style="margin-bottom:10px;">${p.question}</h3>${optsHtml}</div>`;
-  }).join("");
-};
-window.votePoll = async (id, idx) => {
-  if (!currentUser) return alert("سجل دخول للتصويت!");
-  const ref = doc(db, "polls", id), snap = await getDoc(ref); if (!snap.exists()) return;
-  let d = snap.data(); if (d.voters?.includes(currentUser.uid)) return alert("صوّت مسبقاً!");
-  d.options[idx].votes++; await updateDoc(ref, { options: d.options, voters: [...(d.voters||new Array()), currentUser.uid] }); window.loadPolls();
-};
-window.delPoll = async (id) => { await deleteDoc(doc(db, "polls", id)); window.loadPolls(); };
-
-window.postConfess = async () => { let t = document.getElementById("cf-txt").value.trim(); if(!t)return; document.getElementById("cf-txt").value=""; await addDoc(collection(db,"confessions"),{text:t,likes:0,time:serverTimestamp()}); window.loadConfess(); };
-window.loadConfess = async () => { const f = document.getElementById("cf-feed"), s = await getDocs(collection(db,"confessions")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML = a.map(c=>`<div class="msg-item"><p>« ${c.text} »</p><button class="btn btn-pink" style="padding:5px 10px;" onclick="likeConfess('${c.id}',${c.likes||0})">❤️ ${c.likes||0}</button></div>`).join(""); };
-window.likeConfess = async (id, c) => { await updateDoc(doc(db,"confessions",id),{likes:c+1}); window.loadConfess(); };
-
-window.postIdea = async () => { if(!currentUser)return alert("سجل دخول!"); let t=document.getElementById("id-title").value.trim(),d=document.getElementById("id-desc").value.trim(); if(!t)return; document.getElementById("id-title").value=""; document.getElementById("id-desc").value=""; await addDoc(collection(db,"ideas"),{title:t,desc:d,author:currentUser.displayName||"عضو",votes:1,voters:[currentUser.uid]}); window.loadIdeas(); };
-window.loadIdeas = async () => { const f = document.getElementById("id-feed"), s = await getDocs(collection(db,"ideas")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); a.sort((x,y)=>(y.votes||0)-(x.votes||0)); f.innerHTML = a.map(i=>`<div class="msg-item"><div><strong style="color:#fbbf24;">${i.title}</strong><p style="font-size:0.85rem;color:#cbd5e1;">${i.desc}</p></div><button class="btn btn-green" style="padding:5px 10px;" onclick="voteIdea('${i.id}')">⬆️ ${i.votes||0}</button></div>`).join(""); };
-window.voteIdea = async (id) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"ideas",id),s=await getDoc(r); let d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("صوّت مسبقاً!"); await updateDoc(r,{votes:(d.votes||0)+1,voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadIdeas(); };
-
-window.saveRtScore = async (ms) => { if(!currentUser)return; await addDoc(collection(db,"reaction_scores"),{name:currentUser.displayName||"لاعب",ms:ms}); window.loadRtBoard(); };
-window.loadRtBoard = async () => { const b=document.getElementById("rt-board"),s=await getDocs(collection(db,"reaction_scores")); let a=new Array(); s.forEach(d=>a.push(d.data())); a.sort((x,y)=>x.ms-y.ms); b.innerHTML = a.slice(0,5).map((x,i)=>`<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#34d399;">${x.ms} ms</strong></div>`).join(""); };
-function roleAr(r){ return r==="mafia"?"🔫 مافيا":r==="doctor"?"💉 طبيب":r==="detective"?"🔍 محقق":"🧑‍🌾 مواطن بريء"; }
-window.createMafiaRoom = async () => {
-  if(!currentUser)return; let code=Math.floor(1000+Math.random()*9000).toString();
-  let me={uid:currentUser.uid,name:localStorage.getItem("ahmad_nick")||currentUser.displayName||"لاعب",role:"",alive:true};
-  await setDoc(doc(db,"mafia_rooms",code),{code:code,host:currentUser.uid,phase:"lobby",players:[me],messages:new Array(),nightActions:{},dayVotes:{},lastLog:"بانتظار اللاعبين..."});
-  listenMafia(code);
-};
-window.joinMafiaRoom = async () => {
-  if(!currentUser)return; let code=document.getElementById("mf-code-in").value.trim(),ref=doc(db,"mafia_rooms",code),snap=await getDoc(ref);
-  if(!snap.exists())return alert("الغرفة غير موجودة!"); let d=snap.data();
-  if(!d.players.some(p=>p.uid===currentUser.uid)){ let me={uid:currentUser.uid,name:localStorage.getItem("ahmad_nick")||currentUser.displayName||"لاعب",role:"",alive:true}; await updateDoc(ref,{players:[...d.players,me]}); }
-  listenMafia(code);
-};
-function listenMafia(code){ curMafiaCode=code; document.getElementById("mf-lobby").style.display="none"; document.getElementById("mf-room-view").style.display="block"; if(mafiaUnsub)mafiaUnsub(); mafiaUnsub=onSnapshot(doc(db,"mafia_rooms",code),(s)=>{ if(s.exists()) renderMafia(s.data()); }); }
-function renderMafia(room){
-  const rv=document.getElementById("mf-room-view"), isHost=currentUser&&room.host===currentUser.uid, me=room.players.find(p=>p.uid===currentUser.uid);
-  updateMafiaChat(room,me);
-  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز الغرفة:</p><h1 style="font-size:2.6rem;color:#ef4444;margin:8px 0;">${room.code}</h1><p style="margin-bottom:12px;">اللاعبون (${room.players.length}): ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-green" onclick="startMafia()">ابدأ اللعبة 🚀</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`; return; }
-  if(room.phase==="ended"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">${room.lastLog}</h2><div style="margin:15px 0;">${room.players.map(p=>`<p>${p.name}: ${roleAr(p.role)}</p>`).join("")}</div><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
-  let alive=room.players.filter(p=>p.alive), head=`<div style="background:#1e293b;padding:12px;border-radius:12px;margin-bottom:12px;"><p>دورك: <strong>${roleAr(me.role)}</strong> • ${me.alive?"حي ❤️":"مُقصى 💀"}</p><p style="color:#fbbf24;margin-top:5px;">📢 ${room.lastLog}</p></div>`;
-  if(room.phase==="night"){
-    let act=`<p>الليل حلّ.. انتظر انتهاء المهام 🌙</p>`;
-    if(me.alive && ["mafia","doctor","detective"].includes(me.role)){ act = room.nightActions?.[me.uid] ? `<p style="color:#34d399;">✓ تم تسجيل اختيارك!</p>` : alive.filter(p=>me.role==="doctor"||p.uid!==me.uid).map(p=>`<button class="btn" style="width:100%;margin-bottom:6px;background:#1f2937;" onclick="nightAct('${p.uid}')">${p.name}</button>`).join(""); }
-    rv.innerHTML=head+`<div style="background:#050811;padding:15px;border-radius:14px;"><h3 style="color:#60a5fa;margin-bottom:10px;">🌙 مرحلة الليل</h3>${act}${isHost?`<button class="btn btn-orange" style="width:100%;margin-top:10px;" onclick="endNight()">إنهاء الليل ☀️</button>`:""}</div>`;
-  } else {
-    let voted=room.dayVotes?.[me.uid], vHtml = !me.alive ? `<p>أنت خارج اللعبة</p>` : voted ? `<p style="color:#34d399;">✓ تم التصويت</p>` : alive.filter(p=>p.uid!==me.uid).map(p=>`<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="dayVote('${p.uid}')">طرد: ${p.name}</button>`).join("");
-    rv.innerHTML=head+`<div style="background:#17150b;padding:15px;border-radius:14px;"><h3 style="color:#fbbf24;margin-bottom:10px;">☀️ مرحلة النهار والتصويت</h3>${vHtml}${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:10px;" onclick="endDay()">فرز الأصوات 🌙</button>`:""}</div>`;
-  }
-}
-function updateMafiaChat(room,me){
-  const w=document.getElementById("mf-chat-wrap"),t=document.getElementById("mf-chat-title"),b=document.getElementById("mf-chat-box"),c=document.getElementById("mf-chat-controls");
-  if(!w||!me)return; w.style.display="block";
-  let msgs=(room.messages||new Array()).filter(m=>m.ch==="day"||(m.ch==="mafia"&&me.role==="mafia"));
-  b.innerHTML=msgs.map(m=>`<div style="background:${m.ch==="mafia"?"#3f1515":"#1f2937"};padding:6px 10px;border-radius:8px;font-size:0.85rem;"><strong>${m.s}${m.ch==="mafia"?" (سري)":""}:</strong> ${m.t}</div>`).join("");
-  b.scrollTop=b.scrollHeight;
-  if(room.phase==="ended"||!me.alive){ c.style.display="none"; t.innerText="💬 الشات مغلق"; return; }
-  if(room.phase==="night"){ if(me.role==="mafia"){ c.style.display="flex"; t.innerText="🔫 شات المافيا السري"; } else { c.style.display="none"; t.innerText="🌙 المدينة نائمة"; } }
-  else { c.style.display="flex"; t.innerText="☀️ نقاش النهار العام"; }
-}
-window.sendMafiaChat = async () => { const inp=document.getElementById("mf-chat-in"),txt=inp.value.trim(); if(!txt)return; inp.value=""; const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),me=d.players.find(p=>p.uid===currentUser.uid); await updateDoc(ref,{messages:[...(d.messages||new Array()),{s:me.name,t:txt,ch:d.phase==="night"?"mafia":"day"}]}); };
-window.startMafia = async () => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),pls=[...s.data().players]; if(pls.length<3)return alert("تحتاج 3 لاعبين على الأقل!"); let roles=["mafia","doctor","detective"]; while(roles.length<pls.length)roles.push("citizen"); roles.sort(()=>Math.random()-0.5); pls.forEach((p,i)=>p.role=roles[i]); await updateDoc(ref,{players:pls,phase:"night",nightActions:{},dayVotes:{},lastLog:"حل الليل الأول!"}); };
-window.nightAct = async (tid) => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),me=d.players.find(p=>p.uid===currentUser.uid); if(me.role==="detective"){ let tg=d.players.find(p=>p.uid===tid); alert(`${tg.name} هو ${tg.role==="mafia"?"مافيا 🔫":"بريء 🧑‍🌾"}`); } let a=d.nightActions||{}; a[currentUser.uid]={role:me.role,target:tid}; await updateDoc(ref,{nightActions:a}); };
-window.endNight = async () => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),acts=Object.values(d.nightActions||{}); let k=acts.find(a=>a.role==="mafia"),sv=acts.find(a=>a.role==="doctor"),log="لم يُقتل أحد الليلة ☀️"; if(k){ if(sv&&sv.target===k.target)log="💉 أنقذ الطبيب الضحية!"; else { let v=d.players.find(p=>p.uid===k.target); if(v){v.alive=false;log=`💀 اغتيل ${v.name}!`;} } } let w=winCheck(d.players); await updateDoc(ref,{players:d.players,phase:w?"ended":"day",dayVotes:{},lastLog:w||log}); };
-window.dayVote = async (tid) => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),v=s.data().dayVotes||{}; v[currentUser.uid]=tid; await updateDoc(ref,{dayVotes:v}); };
-window.endDay = async () => { const ref=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(ref),d=s.data(),c={}; Object.values(d.dayVotes||{}).forEach(u=>c[u]=(c[u]||0)+1); let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],log="لم يُطرد أحد."; if(top){ let ex=d.players.find(p=>p.uid===top); if(ex){ex.alive=false;log=`⚖️ طُرد ${ex.name} (${roleAr(ex.role)})!`;} } let w=winCheck(d.players); await updateDoc(ref,{players:d.players,phase:w?"ended":"night",nightActions:{},lastLog:w||log}); };
-function winCheck(pls){ let m=pls.filter(p=>p.alive&&p.role==="mafia").length,g=pls.filter(p=>p.alive&&p.role!=="mafia").length; return m===0?"🎉 فاز المواطنون!":m>=g?"🔫 فازت المافيا!":null; }
-
-
-// 11. لعبة برا السالفة أونلاين
-const spyWords = {
-  food: ["شاورما", "بيتزا", "منسف", "برغر", "كبة", "فلافل", "سوشي", "شاي", "قهوة", "بقلاوة"],
-  animals: ["أسد", "فيل", "زرافة", "قرش", "بطريق", "نمر", "صقر", "دولفين", "كنغر", "ثعلب"],
-  countries: ["سوريا", "مصر", "اليابان", "البرازيل", "إيطاليا", "تركيا", "السعودية", "فرنسا", "الأردن", "الإمارات"],
-  games: ["ببجي", "فري فاير", "ماينكرافت", "فيفا", "فورتنايت", "جاتا", "كلاش رويال", "أمونغ أس", "روبلوكس", "فالورانت"],
-  jobs: ["طبيب", "مهندس", "مبرمج", "طيار", "معلم", "محامي", "طباخ", "شرطي", "رائد فضاء", "مصور"]
-};
-let curSpyCode = null, spyUnsub = null;
-
-window.createSpyRoom = async () => {
-  if (!currentUser) return;
-  let code = Math.floor(1000 + Math.random() * 9000).toString();
-  let cat = document.getElementById("spy-cat").value;
-  let me = { uid: currentUser.uid, name: window.getNick() };
-  await setDoc(doc(db, "spy_rooms", code), { code: code, host: currentUser.uid, cat: cat, phase: "lobby", players: [me], spyUid: "", word: "", options: new Array(), votes: {}, messages: new Array() });
-  listenSpy(code);
-};
-
-window.joinSpyRoom = async () => {
-  if (!currentUser) return;
-  let code = document.getElementById("spy-code-in").value.trim();
-  const ref = doc(db, "spy_rooms", code), snap = await getDoc(ref);
-  if (!snap.exists()) return alert("الغرفة غير موجودة!");
-  let d = snap.data();
-  if (!d.players.some(p => p.uid === currentUser.uid)) {
-    await updateDoc(ref, { players: [...d.players, { uid: currentUser.uid, name: window.getNick() }] });
-  }
-  listenSpy(code);
-};
-
-function listenSpy(code) {
-  curSpyCode = code;
-  document.getElementById("spy-lobby").style.display = "none";
-  document.getElementById("spy-room-view").style.display = "block";
-  if (spyUnsub) spyUnsub();
-  spyUnsub = onSnapshot(doc(db, "spy_rooms", code), (s) => { if (s.exists()) renderSpy(s.data()); });
-}
-
-function renderSpy(room) {
-  const rv = document.getElementById("spy-room-view"), isHost = currentUser && room.host === currentUser.uid;
-  let isSpy = currentUser && room.spyUid === currentUser.uid;
-  let chatHtml = `<div style="margin-top:15px;background:var(--bg);padding:12px;border-radius:14px;border:1px solid var(--border);text-align:right;">
-    <h4 style="color:#f59e0b;margin-bottom:8px;">💬 نقاش وأسئلة الغرفة:</h4>
-    <div style="height:140px;overflow-y:auto;margin-bottom:8px;display:flex;flex-direction:column;gap:5px;">
-      ${(room.messages||new Array()).map(m => `<div style="background:#1f2937;padding:5px 10px;border-radius:8px;font-size:0.85rem;"><strong>${m.s}:</strong> ${m.t}</div>`).join("")}
-    </div>
-    <div style="display:flex;gap:6px;"><input type="text" id="spy-chat-in" placeholder="اكتب سؤالك أو جوابك..." style="margin:0;" onkeypress="if(event.key==='Enter') sendSpyChat()"><button class="btn btn-green" onclick="sendSpyChat()">إرسال</button></div>
-  </div>`;
-
-  if (room.phase === "lobby") {
-    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;">
-      <p>رمز غرفة برا السالفة:</p><h1 style="font-size:2.6rem;color:#f59e0b;margin:8px 0;">${room.code}</h1>
-      <p style="margin-bottom:15px;">اللاعبون (${room.players.length}): ${room.players.map(p => p.name).join(" • ")}</p>
-      ${isHost ? `<button class="btn btn-green" onclick="startSpyGame()">ابدأ وتوزيع الكلمة 🚀</button>` : `<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}
-    </div>` + chatHtml;
-    return;
-  }
-
-  if (room.phase === "playing") {
-    let secretBox = isSpy
-      ? `<div style="background:#450a0a;border:2px solid #ef4444;padding:15px;border-radius:14px;margin-bottom:15px;"><h2 style="color:#f87171;">🕵️‍♂️ أنت برا السالفة!</h2><p style="font-size:0.9rem;">حاول تفهم الموضوع من أسئلة أصحابك بدون ما يكشفوك!</p></div>`
-      : `<div style="background:#064e3b;border:2px solid #10b981;padding:15px;border-radius:14px;margin-bottom:15px;"><p style="color:#a7f3d0;">أنت داخل السالفة! الكلمة السرية هي:</p><h1 style="color:#fff;font-size:2rem;margin-top:5px;">${room.word}</h1></div>`;
-    let voted = room.votes && room.votes[currentUser.uid];
-    let voteBtns = voted ? `<p style="color:#34d399;">✓ تم تسجيل تصويتك!</p>` : `<h4 style="margin-bottom:8px;">🗳️ صوّت على الشخص اللي برا السالفة:</h4>` + room.players.filter(p => p.uid !== currentUser.uid).map(p => `<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="voteSpy('${p.uid}')">تصويت ضد: ${p.name}</button>`).join("");
-    rv.innerHTML = secretBox + `<div style="background:var(--bg);padding:15px;border-radius:14px;">${voteBtns}${isHost ? `<button class="btn btn-purple" style="width:100%;margin-top:10px;" onclick="revealSpyStage()">كشف النتيجة وفرصة الجاسوس 🔍</button>` : ""}</div>` + chatHtml;
-    return;
-  }
-
-  if (room.phase === "guess") {
-    let spyObj = room.players.find(p => p.uid === room.spyUid);
-    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;">
-      <h2 style="color:#f59e0b;">🕵️‍♂️ الشخص اللي كان برا السالفة هو: (${spyObj ? spyObj.name : ""})!</h2>
-      <p style="margin:12px 0;">الآن فرصته الأخيرة لتخمين الكلمة السرية:</p>
-      ${isSpy ? room.options.map(opt => `<button class="btn" style="width:100%;margin-bottom:8px;background:#1f2937;" onclick="spyFinalGuess('${opt}')">${opt}</button>`).join("") : `<p style="color:#60a5fa;">بانتظار (${spyObj ? spyObj.name : ""}) ليختار الكلمة...</p>`}
-    </div>`;
-    return;
-  }
-
-  if (room.phase === "ended") {
-    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;">
-      <h2 style="color:#34d399;margin-bottom:10px;">${room.endMsg}</h2>
-      <p style="margin-bottom:15px;">الكلمة السرية كانت: <strong>${room.word}</strong></p>
-      <button class="btn" onclick="location.reload()">لعب جولة جديدة</button>
-    </div>`;
-  }
-}
-
-window.sendSpyChat = async () => { const inp = document.getElementById("spy-chat-in"), txt = inp.value.trim(); if(!txt)return; inp.value=""; const ref = doc(db, "spy_rooms", curSpyCode), s = await getDoc(ref), d = s.data(); await updateDoc(ref, { messages: [...(d.messages||new Array()), { s: window.getNick(), t: txt }] }); };
-window.startSpyGame = async () => { const ref = doc(db, "spy_rooms", curSpyCode), s = await getDoc(ref), d = s.data(); if(d.players.length < 3) return alert("تحتاج 3 لاعبين على الأقل!"); let list = [...spyWords[d.cat]].sort(() => Math.random() - 0.5); let word = list[0], opts = list.slice(0, 4).sort(() => Math.random() - 0.5); let spy = d.players[Math.floor(Math.random() * d.players.length)].uid; await updateDoc(ref, { phase: "playing", spyUid: spy, word: word, options: opts, votes: {} }); };
-window.voteSpy = async (uid) => { const ref = doc(db, "spy_rooms", curSpyCode), s = await getDoc(ref), v = s.data().votes || {}; v[currentUser.uid] = uid; await updateDoc(ref, { votes: v }); };
-window.revealSpyStage = async () => { await updateDoc(doc(db, "spy_rooms", curSpyCode), { phase: "guess" }); };
-window.spyFinalGuess = async (chosen) => { const ref = doc(db, "spy_rooms", curSpyCode), s = await getDoc(ref), d = s.data(); let win = chosen === d.word; await updateDoc(ref, { phase: "ended", endMsg: win ? "🎉 الجاسوس خمن الكلمة صح وفاز بالجولة!" : "❌ أخطأ الجاسوس! فاز باقي اللاعبين!" }); };
-
-
-// 12. لعبة ارسم وخمّن أونلاين
-const drawPool = ["شمس", "سيارة", "شجرة", "بيت", "قطة", "طائرة", "ساعة", "مفتاح", "قمر", "سمكة", "نظارة", "هاتف", "كرة قدم", "قلب", "تاج"];
-let curDrawCode = null, drawUnsub = null;
-
-window.createDrawRoom = async () => {
-  if (!currentUser) return;
-  let code = Math.floor(1000 + Math.random() * 9000).toString();
-  let me = { uid: currentUser.uid, name: window.getNick(), score: 0 };
-  await setDoc(doc(db, "draw_rooms", code), { code: code, host: currentUser.uid, phase: "lobby", players: [me], drawerUid: "", word: "", imgData: "", guesses: new Array() });
-  listenDraw(code);
-};
-
-window.joinDrawRoom = async () => {
-  if (!currentUser) return;
-  let code = document.getElementById("dr-code-in").value.trim();
-  const ref = doc(db, "draw_rooms", code), snap = await getDoc(ref);
-  if (!snap.exists()) return alert("الغرفة غير موجودة!");
-  let d = snap.data();
-  if (!d.players.some(p => p.uid === currentUser.uid)) {
-    await updateDoc(ref, { players: [...d.players, { uid: currentUser.uid, name: window.getNick(), score: 0 }] });
-  }
-  listenDraw(code);
-};
-
-function listenDraw(code) {
-  curDrawCode = code;
-  document.getElementById("dr-lobby").style.display = "none";
-  document.getElementById("dr-room-view").style.display = "block";
-  if (drawUnsub) drawUnsub();
-  drawUnsub = onSnapshot(doc(db, "draw_rooms", code), (s) => { if (s.exists()) renderDraw(s.data()); });
-}
-
-function renderDraw(room) {
-  const rv = document.getElementById("dr-room-view"), isHost = currentUser && room.host === currentUser.uid;
-  let isDrawer = currentUser && room.drawerUid === currentUser.uid;
-
-  if (room.phase === "lobby") {
-    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;">
-      <p>رمز غرفة الرسم:</p><h1 style="font-size:2.6rem;color:#ec4899;margin:8px 0;">${room.code}</h1>
-      <p style="margin-bottom:15px;">اللاعبون: ${room.players.map(p => `${p.name} (${p.score}⭐)`).join(" • ")}</p>
-      ${isHost ? `<button class="btn btn-pink" onclick="nextDrawRound()">ابدأ الجولة الأولى 🎨</button>` : `<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}
-    </div>`;
-    return;
-  }
-
-  let scoresBar = `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">${room.players.map(p => `<span style="background:#1f2937;padding:4px 10px;border-radius:12px;font-size:0.82rem;">${p.name}: <strong style="color:#34d399;">${p.score}</strong></span>`).join("")}</div>`;
-
-  if (isDrawer) {
-    if (!document.getElementById("dr-canvas")) {
-      rv.innerHTML = scoresBar + `<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;">
-        <p style="color:#fbbf24;margin-bottom:8px;">دورك بالرسم! ارسم كلمة: <strong style="font-size:1.4rem;color:#fff;">${room.word}</strong></p>
-        <canvas id="dr-canvas" width="280" height="240" style="background:#fff;border-radius:12px;touch-action:none;cursor:crosshair;"></canvas>
-        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
-          <button class="btn" style="background:#000;" onclick="setPenColor('#000000')">أسود</button>
-          <button class="btn btn-red" onclick="setPenColor('#ef4444')">أحمر</button>
-          <button class="btn" onclick="setPenColor('#3b82f6')">أزرق</button>
-          <button class="btn btn-orange" onclick="clearDrawCanvas()">مسح 🗑️</button>
-        </div>
-        ${isHost ? `<button class="btn btn-purple" style="width:100%;margin-top:12px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>` : ""}
-      </div>`;
-      initCanvasDraw();
-    }
-  } else {
-    let drawerObj = room.players.find(p => p.uid === room.drawerUid);
-    rv.innerHTML = scoresBar + `<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;">
-      <p style="color:#9ca3af;margin-bottom:8px;">الرسّام الآن: <strong style="color:#f472b6;">${drawerObj ? drawerObj.name : ""}</strong> — خمّن الكلمة!</p>
-      <img src="${room.imgData || ""}" style="width:280px;height:240px;background:#fff;border-radius:12px;object-fit:contain;border:1px solid #374151;">
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <input type="text" id="dr-guess-in" placeholder="اكتب تخمينك هنا..." style="margin:0;" onkeypress="if(event.key==='Enter') submitDrawGuess()">
-        <button class="btn btn-green" onclick="submitDrawGuess()">تخمين</button>
-      </div>
-      <div style="margin-top:10px;max-height:100px;overflow-y:auto;text-align:right;">
-        ${(room.guesses||new Array()).slice(-5).map(g => `<p style="font-size:0.85rem;color:${g.ok?"#34d399":"#cbd5e1"};"><strong>${g.s}:</strong> ${g.t}</p>`).join("")}
-      </div>
-      ${isHost ? `<button class="btn btn-purple" style="width:100%;margin-top:10px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>` : ""}
-    </div>`;
-  }
-}
-
-let penCol = "#000000", drawing = false, syncTimer = null;
-window.setPenColor = (c) => { penCol = c; };
-window.clearDrawCanvas = () => { const c = document.getElementById("dr-canvas"); if(c){ c.getContext("2d").clearRect(0,0,c.width,c.height); syncCanvasToDb(); } };
-function initCanvasDraw() {
-  const c = document.getElementById("dr-canvas"), ctx = c.getContext("2d");
-  ctx.lineWidth = 4; ctx.lineCap = "round";
-  const getPos = (e) => { let r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
-  const start = (e) => { drawing = true; let p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-  const move = (e) => { if(!drawing)return; e.preventDefault(); let p = getPos(e); ctx.strokeStyle = penCol; ctx.lineTo(p.x, p.y); ctx.stroke(); clearTimeout(syncTimer); syncTimer = setTimeout(syncCanvasToDb, 350); };
-  const end = () => { drawing = false; syncCanvasToDb(); };
-  c.addEventListener("mousedown", start); c.addEventListener("mousemove", move); c.addEventListener("mouseup", end);
-  c.addEventListener("touchstart", start); c.addEventListener("touchmove", move); c.addEventListener("touchend", end);
-}
-async function syncCanvasToDb() { const c = document.getElementById("dr-canvas"); if(!c || !curDrawCode) return; await updateDoc(doc(db, "draw_rooms", curDrawCode), { imgData: c.toDataURL("image/png", 0.5) }); }
-
-window.nextDrawRound = async () => {
-  const ref = doc(db, "draw_rooms", curDrawCode), s = await getDoc(ref), d = s.data();
-  let nextDrawer = d.players[Math.floor(Math.random() * d.players.length)].uid;
-  let word = drawPool[Math.floor(Math.random() * drawPool.length)];
-  await updateDoc(ref, { phase: "playing", drawerUid: nextDrawer, word: word, imgData: "", guesses: new Array() });
-};
-
-window.submitDrawGuess = async () => {
-  const inp = document.getElementById("dr-guess-in"), txt = inp.value.trim(); if(!txt) return; inp.value = "";
-  const ref = doc(db, "draw_rooms", curDrawCode), s = await getDoc(ref), d = s.data();
-  let isRight = txt === d.word;
-  let pls = d.players;
-  if (isRight) {
-    pls = pls.map(p => p.uid === currentUser.uid ? { ...p, score: p.score + 10 } : p);
-    alert("🎉 إجابة صحيحة! كسبت 10 نقاط!");
-  }
-  await updateDoc(ref, { players: pls, guesses: [...(d.guesses||new Array()), { s: window.getNick(), t: isRight ? "🎉 عرف الكلمة الصحيحة!" : txt, ok: isRight }] });
-};
-
-window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); },1200); });
-</script>
-<script>
-let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
-function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
-function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
-function goHome(){ document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById('home-view').style.display='block'; document.getElementById('home-btn').style.display='none'; }
-function openSection(id){ document.getElementById('home-view').style.display='none'; document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById(id).style.display='block'; document.getElementById('home-btn').style.display='inline-block'; }
-function openTab(secId,tabId,el){ let sec=document.getElementById(secId); sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active')); sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.getElementById(tabId).classList.add('active'); el.classList.add('active'); }
-
-function makeFancy(){ let t=document.getElementById('fancy-in').value.trim(),l=document.getElementById('fancy-list'); if(!t){l.innerHTML='';return;} let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`]; l.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:5px 12px;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join(''); }
-function addGpaRow(){ let d=document.createElement('div'); d.className='row-inputs'; d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">'; document.getElementById('gpa-rows').appendChild(d); }
-function calcGPA(){ let m=document.querySelectorAll('.g-mark'),h=document.querySelectorAll('.g-hour'),tp=0,th=0; for(let i=0;i<m.length;i++){let mv=parseFloat(m[i].value),hv=parseFloat(h[i].value);if(!isNaN(mv)&&!isNaN(hv)&&hv>0){tp+=mv*hv;th+=hv;}} if(th===0)return alert('أدخل علامة!'); let avg=(tp/th).toFixed(2); document.getElementById('gpa-val').innerText=avg+' %'; document.getElementById('gpa-grade').innerText='التقدير: '+(avg>=90?'امتياز 🌟':avg>=80?'جيد جداً 👏':avg>=70?'جيد 👍':'مقبول 👌'); document.getElementById('gpa-res').style.display='block'; }
-function calcSplit(){ let t=parseFloat(document.getElementById('sp-total').value),p=parseInt(document.getElementById('sp-people').value); if(!t||!p)return alert('أدخل البيانات!'); document.getElementById('sp-each').innerText=(t/p).toLocaleString('en-US',{maximumFractionDigits:2}); document.getElementById('sp-res').style.display='block'; }
-function makeWA(){ let n=document.getElementById('wa-num').value.replace(/[^0-9]/g,''),m=document.getElementById('wa-msg').value.trim(); if(!n)return alert('أدخل الرقم!'); let u='https://wa.'+'me/'+n+(m?'?text='+encodeURIComponent(m):''); document.getElementById('wa-link').innerText=u; document.getElementById('wa-open').href=u; document.getElementById('wa-res').style.display='block'; }
-function makeQR(){ let v=document.getElementById('qr-input').value.trim(); if(!v)return alert('أدخل نص!'); new QRious({element:document.getElementById('qr-canvas'),value:v,size:220,level:'H'}); document.getElementById('qr-res').style.display='block'; }
-function downloadQR(){ let a=document.createElement('a'); a.download='qr.png'; a.href=document.getElementById('qr-canvas').toDataURL('image/png'); a.click(); }
-function makePass(){ let l=parseInt(document.getElementById('pass-len').value),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*_+'; let p=''; for(let i=0;i<l;i++)p+=c.charAt(Math.floor(Math.random()*c.length)); document.getElementById('pass-val').innerText=p; document.getElementById('pass-res').style.display='block'; }
-function countText(){ let t=document.getElementById('txt-area').value,w=t.trim()?t.trim().split(/\s+/).length:0; document.getElementById('c-words').innerText=w; document.getElementById('c-chars').innerText=t.length; document.getElementById('c-time').innerText=Math.ceil(w/200); }
-
-function makePrank(){ let t=document.getElementById('pr-type').value,n=document.getElementById('pr-name').value.trim()||'صديقي',q=document.getElementById('pr-q').value.trim()||'هل تعترف إني أذكى منك؟ 😎',m=document.getElementById('pr-msg').value.trim()||'تعيش وتاكل غيرها 😂'; document.getElementById('pr-link').innerText=location.origin+location.pathname+'?p='+encObj({t:t,n:n,q:q,m:m}); document.getElementById('pr-res').style.display='block'; }
-function revealOv(title,msg,color){ document.body.style.transform='none'; document.getElementById('ov-stage').style.display='none'; document.getElementById('ov-title').innerText=title; document.getElementById('ov-msg').innerText=msg; document.getElementById('ov-reveal').style.borderColor=color||'#ef4444'; document.getElementById('ov-reveal').style.display='block'; }
-function moveRunBtn(){ let b=document.getElementById('run-btn'); if(b){b.style.position='fixed';b.style.left=Math.floor(Math.random()*65+10)+'%';b.style.top=Math.floor(Math.random()*65+15)+'%';} }
-const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت؟","لو معك مليون دولار هلا شو بتعمل؟","شو أكتر سر مخبيه عن أهلك؟"];
-const dares=["اتصل على آخر رقم وقول له: جهز الشاي وسكّر!","خلي اللي جنبك يكتب حالة واتساب من حسابك!","اعمل 20 ضغط قدام الكل هلا!","افتح آخر صورة بموبايلك وورجيها للكل!","تحدى أقوى واحد بالجلسة بمكاسرة أيدي!"];
-let uT=new Array(),uD=new Array();
-function getChallenge(tp){ let l=tp==='truth'?truths:dares,u=tp==='truth'?uT:uD; if(u.length>=l.length)u.length=0; let av=l.map((_,i)=>i).filter(i=>!u.includes(i)); let pk=av[Math.floor(Math.random()*av.length)]; u.push(pk); document.getElementById('td-type').innerText=(tp==='truth'?'🗣️ صراحة':'⚡ تحدي')+` (${u.length}/${l.length}):`; document.getElementById('td-text').innerText=l[pk]; document.getElementById('td-res').style.display='block'; }
-function spinWheel(){ let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x); if(r.length<2)return alert('اكتب اسمين!'); document.getElementById('wheel-res').style.display='block'; let w=document.getElementById('winner-name'),c=0; let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80); }
-let board=new Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
-function renderXO(){ const b=document.getElementById('xo-board'); b.innerHTML=''; board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);}); }
-function playXO(i){ if(!activeGame||board[i])return; board[i]=turn; renderXO(); const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; if(wins.some(w=>w.every(idx=>board[idx]===turn))){document.getElementById('xo-status').innerText=`🏆 فاز ${turn}`;activeGame=false;if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;} if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;} turn=turn==='X'?'O':'X'; document.getElementById('xo-turn').innerText=turn; }
-function resetXO(){ board=new Array(9).fill(''); activeGame=true; turn='X'; document.getElementById('xo-status').innerText=''; renderXO(); } renderXO();
-
-let rtState="idle",rtStart=0,rtTimeout=null;
-function handleRtClick(){ const box=document.getElementById("rt-box"); if(rtState==="idle"){rtState="waiting";box.style.background="#f59e0b";box.innerText="انتظر الأخضر...";rtTimeout=setTimeout(()=>{rtState="ready";rtStart=Date.now();box.style.background="#10b981";box.innerText="اضغط الآن!! ⚡";},Math.floor(Math.random()*2500)+1200);} else if(rtState==="waiting"){clearTimeout(rtTimeout);rtState="idle";box.style.background="#ef4444";box.innerText="مبكراً! حاول مجدداً";} else if(rtState==="ready"){let diff=Date.now()-rtStart;rtState="idle";box.style.background="#3b82f6";box.innerText=`سرعتك: ${diff} ms!`;if(window.saveRtScore)window.saveRtScore(diff);} }
-
-function makeCrushLink(){ let me=document.getElementById('cr-me').value.replace('@','').trim().toLowerCase(),tg=document.getElementById('cr-target').value.replace('@','').trim().toLowerCase(),hint=document.getElementById('cr-hint').value.trim()||'شخص قريب منك 😉'; if(!me||!tg)return alert('أدخل اليوزرات!'); document.getElementById('cr-link').innerText=location.origin+location.pathname+'?c='+encObj({m:me,t:tg,h:hint}); document.getElementById('cr-res').style.display='block'; }
-function verifyCrush(meEnc,hint){ let g=document.getElementById('cr-guess').value.replace('@','').trim().toLowerCase(); if(g===meEnc)revealOv('🎉 تطابق!','الشخص المعجب بك هو (@'+meEnc+')! ❤️','#10b981'); else alert('❌ ليس هو! تلميح: '+hint); }
-function calcLove(){ let n1=document.getElementById('lv-1').value.trim(),n2=document.getElementById('lv-2').value.trim(); if(!n1||!n2)return; let c=(n1+n2).toLowerCase(),s=0; for(let i=0;i<c.length;i++)s+=c.charCodeAt(i)*(i+1); let p=(s%51)+50; document.getElementById('lv-pct').innerText=p+'%'; document.getElementById('lv-msg').innerText=p>=85?'توافق أسطوري 💍❤️':'انسجام جميل جداً 😍✨'; document.getElementById('lv-res').style.display='block'; }
-
-(function handleLinks(){
-  let params=new URLSearchParams(location.search),scr=document.getElementById('overlay-screen'),stg=document.getElementById('ov-stage');
-  if(params.get('p')){
-    try{
-      let o=decObj(params.get('p')); scr.style.display='flex';
-      if(o.t==='hack'){ scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.whiteSpace='pre-line';let lines=['> Connecting to ['+o.n+']...','> Reading Chats... [100%]','⚠️ SYSTEM COMPROMISED!'];let i=0,iv=setInterval(()=>{if(i<lines.length){stg.innerText+=lines[i]+'\n\n';i++;}else{clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),1400);}},800); }
-      else if(o.t==='run'){ window.prMsg='كنت متأكد! 😂\n'+o.m; stg.innerHTML=`<h2>يا ${o.n}.. جاوب بصراحة 👇</h2><p style="font-size:1.3rem;color:#60a5fa;margin:20px 0;">${o.q}</p><button class="btn btn-green" onclick="revealOv('😂 مقلب!',window.prMsg)">نعم أكيد 😍</button> <button id="run-btn" class="btn btn-red" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا ❌</button>`; }
-      else if(o.t==='flip'){ document.body.style.transform='rotate(180deg)'; stg.innerHTML=`<h1>🙃</h1><h2>تم قلب شاشتك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
-      else if(o.t==='bat'){ scr.style.background='#1a0505';let sec=5; stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2>تحذير حرج يا ${o.n}! إغلاق خلال <span id="b-sec">5</span> ثوانٍ...</h2>`; let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900); }
-      else if(o.t==='crack'){ scr.style.background='#000'; stg.innerHTML=`<h1 style="font-size:4rem;">💥</h1><h2 style="color:#ef4444;">انكسرت شاشة هاتفك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
-      else if(o.t==='virus'){ scr.style.background='#220404';let pct=0; stg.innerHTML=`<h1 style="font-size:3.5rem;">🚨</h1><h2>تشفير ملفات ${o.n}... <span id="v-txt">0%</span></h2>`; let iv=setInterval(()=>{pct+=25;let tx=document.getElementById('v-txt');if(tx)tx.innerText=pct+'%';if(pct>=100){clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),700);}},700); }
-    }catch(e){}
-  } else if(params.get('c')){
-    try{ let o=decObj(params.get('c')); scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #ec4899;padding:25px;border-radius:20px;"><h1>💘</h1><h2>في شخص معجب فيك سراً!</h2><p style="margin:12px 0;">تلميح: <strong>"${o.h}"</strong></p><input type="text" id="cr-guess" placeholder="اكتب يوزر الشخص الذي تحبه..."><button class="btn btn-pink" style="width:100%;" onclick="verifyCrush('${o.m}','${o.h}')">كشف التطابق 🔍</button></div>`; }catch(e){}
-  } else if(params.get('to')){
-    let toUid=params.get('to'),uName=params.get('uname')||'صديقك'; scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1>📩</h1><h2>أرسل رسالة مجهولة إلى (${uName})</h2><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية..."></textarea><button class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال 🕵️</button></div>`;
-  }
-})();
-
-function toggleTheme() {
-  document.body.classList.toggle("light-mode");
-  let isLight = document.body.classList.contains("light-mode");
-  document.getElementById("theme-btn").innerText = isLight ? "🌙" : "☀️";
-  localStorage.setItem("ahmad_theme", isLight ? "light" : "dark");
-}
-if (localStorage.getItem("ahmad_theme") === "light") { document.body.classList.add("light-mode"); setTimeout(()=>{ let b=document.getElementById("theme-btn"); if(b)b.innerText="🌙"; }, 200); }
-
-function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
-</script>
-</body>
-</html>
