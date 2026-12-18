@@ -403,7 +403,8 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     </div>
     <h4 style="font-size:0.9rem;margin-bottom:8px;color:#93c5fd;">📩 أرسل تفاصيل إعلانك بعد التحويل:</h4>
     <input type="text" id="sh-ad-name" placeholder="اسمك أو اسم متجرك">
-    <input type="text" id="sh-ad-text" placeholder="نص الإعلان + رابط صفحتك">
+    <input type="text" id="sh-ad-text" placeholder="وصف إعلانك باختصار">
+    <input type="text" id="sh-ad-contact" placeholder="رقم واتساب (مع رمز الدولة) أو رابط/يوزر إنستغرام">
     <input type="text" id="sh-ad-tx" placeholder="رقم عملية التحويل في شام كاش">
     <label style="display:block;font-size:0.82rem;color:#fbbf24;margin-bottom:5px;">📸 أرفق صورة وصل التحويل (Screenshot):</label>
     <input type="file" id="sh-ad-img" accept="image/*" style="padding:8px;font-size:0.82rem;">
@@ -466,15 +467,16 @@ window.compressReceipt = (file) => new Promise((res) => {
 window.submitShamAd = async () => {
   let n = document.getElementById("sh-ad-name").value.trim();
   let t = document.getElementById("sh-ad-text").value.trim();
+  let c = document.getElementById("sh-ad-contact").value.trim();
   let tx = document.getElementById("sh-ad-tx").value.trim();
   let f = document.getElementById("sh-ad-img").files[0];
-  if (!n || !t || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
+  if (!n || !t || !c || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
   const btn = document.getElementById("sh-sub-btn");
   btn.innerText = "جاري رفع الوصل..."; btn.disabled = true;
   try {
     let imgData = await window.compressReceipt(f);
-    await addDoc(collection(db, "sham_ads"), { name: n, adText: t, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
-    document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
+    await addDoc(collection(db, "sham_ads"), { name: n, adText: t, contact: c, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
+    document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
     document.getElementById("sham-modal").style.display = "none";
     alert("✅ تم إرسال إعلانك وصورة الوصل للمراجعة! سيتم تفعيله فور التحقق من التحويل.");
   } catch (e) { alert("حدث خطأ: " + e.message); }
@@ -489,7 +491,7 @@ window.openAdminModal = async () => {
   let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
   box.innerHTML = arr.map(a => `<div style="background:var(--bg);border:1px solid ${a.active?"#10b981":"#374151"};border-radius:12px;padding:12px;margin-bottom:12px;">
     <div style="display:flex;justify-content:space-between;"><strong style="color:#60a5fa;">${a.name}</strong><span style="font-size:0.75rem;color:#fbbf24;">رقم العملية: ${a.txId}</span></div>
-    <p style="margin:6px 0;font-size:0.9rem;">${a.adText}</p>
+    <p style="margin:6px 0;font-size:0.9rem;">${a.adText}</p><p style="font-size:0.82rem;color:#34d399;margin-bottom:6px;">📲 للتواصل: ${a.contact || "غير محدد"}</p>
     ${a.receipt ? `<img src="${a.receipt}" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin:8px 0;background:#000;">` : ""}
     <div style="display:flex;gap:8px;">
       <button class="btn btn-green" style="flex:1;padding:6px;" onclick="activateShamAd('${a.id}')">${a.active?"✅ مفعّل حالياً":"تفعيل الإعلان 🚀"}</button>
@@ -517,7 +519,8 @@ window.loadActiveAd = async () => {
   const snap = await getDocs(query(collection(db, "sham_ads"), where("active", "==", true)));
   if (!snap.empty) {
     let ad = snap.docs[0].data();
-    el.innerHTML = `⭐ إعلان ممول (${ad.name}): <span style="color:#fff;">${ad.adText}</span>`;
+    let link = ad.contact ? (ad.contact.startsWith("http") ? ad.contact : (/^[0-9+]+$/.test(ad.contact.replace(/\s/g,"")) ? "https://wa.me" + ad.contact.replace(/[^0-9]/g,"") : "https://instagram.com" + ad.contact.replace("@",""))) : "#";
+    el.innerHTML = `⭐ إعلان (${ad.name}): <span style="color:#fff;">${ad.adText}</span> ${ad.contact ? `<a href="${link}" target="_blank" style="background:#3b82f6;color:#fff;padding:3px 9px;border-radius:8px;text-decoration:none;font-size:0.78rem;margin-right:6px;">تواصل 📲</a>` : ""}`;
   }
 };
 
