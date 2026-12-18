@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>موقع أحمد المجاني 100%</title>
+<title>موقع أحمد المجاني 100% | ألعاب أونلاين، مافيا، برا السالفة، صارحني وأدوات ذكية</title>
+<meta name="description" content="استمتع بأقوى 15 لعبة وأداة مجانية في مكان واحد: لعبة المافيا أونلاين، برا السالفة، ارسم وخمّن، القنبلة الموقوتة، معركة السفن، صارحني، مقالب الأصحاب، زخرفة الأسماء وحاسبة المعدل.">
+<meta name="keywords" content="موقع أحمد, لعبة مافيا اونلاين, لعبة برا السالفة, ارسم وخمن, صارحني, مقالب روابط, زخرفة اسماء, حاسبة المعدل, العاب جماعية اونلاين">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="⚡ موقع أحمد المجاني 100% | ألعاب جماعية وأدوات ذكية">
+<meta property="og:description" content="15 لعبة وأداة مجانية للجلسات والستوري: مافيا، برا السالفة، ارسم وخمّن، صارحني، ومقالب الأصحاب!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.io">
 <style>
 :root { --bg:#070a12; --card:#111827; --border:#1f2937; --primary:#3b82f6; --accent:#10b981; --purple:#8b5cf6; --orange:#f59e0b; --pink:#ec4899; --red:#ef4444; --text:#f9fafb; --muted:#9ca3af; }
 * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; }
@@ -64,6 +71,7 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
 <div id="home-view">
   <h1 class="hero-title">مرحباً بك في موقع أحمد المجاني 100%</h1>
   <p class="hero-sub">اختر القسم الذي يناسبك واستمتع بأقوى الأدوات والألعاب والرسائل السرية مجاناً</p>
+  <button class="btn btn-green" style="margin-bottom:25px;padding:10px 22px;" onclick="shareSite()">📤 شارك الموقع مع أصحابك</button>
   <div class="menu-grid">
     <div class="menu-card" onclick="openSection('sec-tools')"><span class="ico">🛠️</span><h3>1. صندوق الأدوات الذكية</h3><p>زخرفة الأسماء، حاسبة المعدل، تقسيم الفاتورة، واتساب، QR، كلمات مرور، وعداد النصوص.</p></div>
     <div class="menu-card" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>6 مقالب مصلّحة، صراحة وتحدي، قرعة الأصحاب، X-O، واختبار سرعة ردة الفعل.</p></div>
@@ -658,6 +666,11 @@ function calcLove(){ let n1=document.getElementById('lv-1').value.trim(),n2=docu
     let toUid=params.get('to'),uName=params.get('uname')||'صديقك'; scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1>📩</h1><h2>أرسل رسالة مجهولة إلى (${uName})</h2><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية..."></textarea><button class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال 🕵️</button></div>`;
   }
 })();
+window.shareSite = () => {
+  let u = location.origin + location.pathname;
+  if (navigator.share) { navigator.share({ title: "موقع أحمد المجاني 100%", text: "جرب هذا الموقع فيه 15 لعبة وأداة مجانية (مافيا، برا السالفة، صارحني، ومقالب)! 🔥", url: u }); }
+  else { navigator.clipboard.writeText(u); alert("تم نسخ رابط الموقع! شاركه الآن مع أصحابك 🚀"); }
+};
 function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
 </script>
 </body>
