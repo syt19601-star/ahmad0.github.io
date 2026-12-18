@@ -1,0 +1,11 @@
+{
+  "name": "موقع أحمد المجاني 100%",
+  "short_name": "موقع أحمد",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#3b82f6",
+  "icons": [
+    { "src": "https://flaticon.com", "sizes": "512x512", "type": "image/png" }
+  ]
+}
