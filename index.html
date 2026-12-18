@@ -426,6 +426,27 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
 let currentUser = null, chatUnsub = null, replyToObj = null, curMafiaCode = null, mafiaUnsub = null, curSpyCode = null, spyUnsub = null, curDrawCode = null, drawUnsub = null, curBombCode = null, bombUnsub = null, bombTick = null, curShipCode = null, shipUnsub = null, mySetupShips = new Array();
 
+
+window.openShamModal = () => {
+  const m = document.getElementById("sham-modal");
+  if (m) m.style.display = "flex";
+  if (window.QRious && document.getElementById("sham-qr")) {
+    new QRious({ element: document.getElementById("sham-qr"), value: "dc1f451054550cbf491d474969888b52", size: 140, level: "H" });
+  }
+};
+window.submitShamAd = async () => {
+  let n = document.getElementById("sh-ad-name").value.trim();
+  let t = document.getElementById("sh-ad-text").value.trim();
+  let tx = document.getElementById("sh-ad-tx").value.trim();
+  if (!n || !t || !tx) return alert("يرجى تعبئة جميع الخانات (الاسم، نص الإعلان، ورقم العملية)!");
+  await addDoc(collection(db, "sham_ads"), { name: n, adText: t, txId: tx, amount: "1$", time: serverTimestamp() });
+  document.getElementById("sh-ad-name").value = "";
+  document.getElementById("sh-ad-text").value = "";
+  document.getElementById("sh-ad-tx").value = "";
+  document.getElementById("sham-modal").style.display = "none";
+  alert("✅ تم استلام طلب إعلانك (1$) ورقم التحويل بنجاح! سيتم مراجعته وتفعيله فوراً.");
+};
+
 window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
 window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("خطأ: " + e.message); } };
 window.logoutGoogle = () => signOut(auth);
