@@ -63,6 +63,7 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
   <div style="display:flex;gap:5px;align-items:center;margin-right:auto;">
     <button class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.8rem;" onclick="toggleTheme()" id="theme-btn">☀️</button>
     <button class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.8rem;position:relative;" onclick="showNotifs()">🔔<span id="notif-dot" style="display:none;position:absolute;top:2px;right:2px;width:7px;height:7px;background:#ef4444;border-radius:50%;"></span></button>
+    <button id="admin-hdr-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;border-color:#f59e0b;color:#fbbf24;" onclick="openAdminModal()">👑 الإدارة</button>
     <button id="edit-nick-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;border-color:#60a5fa;color:#60a5fa;" onclick="openNickModal()">✏️ اسمي</button>
     <button id="auth-hdr-btn" class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.78rem;border-color:#10b981;color:#10b981;" onclick="toggleAuthHdr()">🔵 دخول</button>
     <button id="home-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;" onclick="goHome()">🏠</button>
@@ -383,7 +384,7 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
 <div id="ad-container" style="max-width:750px;margin:25px auto 15px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:center;">
   <span style="display:block;font-size:0.72rem;color:var(--muted);margin-bottom:6px;">مساحة إعلانية محترمة أسفل الموقع</span>
   <div style="background:var(--bg);border:1px dashed #10b981;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-    <span style="color:#60a5fa;font-size:0.92rem;font-weight:700;">📢 بدك إعلان لمتجرك أو صفحتك؟ احجز الآن بـ 1$ فقط!</span>
+    <span id="live-ad-display" style="color:#60a5fa;font-size:0.92rem;font-weight:700;">📢 بدك إعلان لمتجرك أو صفحتك؟ احجز الآن بـ 1$ فقط!</span>
     <button class="btn btn-green" style="padding:8px 16px;font-size:0.85rem;" onclick="openShamModal()">💳 احجز إعلانك (1$ شام كاش)</button>
   </div>
 </div>
@@ -404,7 +405,19 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <input type="text" id="sh-ad-name" placeholder="اسمك أو اسم متجرك">
     <input type="text" id="sh-ad-text" placeholder="نص الإعلان + رابط صفحتك">
     <input type="text" id="sh-ad-tx" placeholder="رقم عملية التحويل في شام كاش">
-    <button class="btn btn-green" style="width:100%;" onclick="submitShamAd()">إرسال طلب الإعلان ✓</button>
+    <label style="display:block;font-size:0.82rem;color:#fbbf24;margin-bottom:5px;">📸 أرفق صورة وصل التحويل (Screenshot):</label>
+    <input type="file" id="sh-ad-img" accept="image/*" style="padding:8px;font-size:0.82rem;">
+    <button id="sh-sub-btn" class="btn btn-green" style="width:100%;" onclick="submitShamAd()">إرسال الطلب وصورة الوصل ✓</button>
+  </div>
+</div>
+
+<div id="admin-modal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.95);z-index:9999;padding:20px;justify-content:center;align-items:center;text-align:right;overflow-y:auto;">
+  <div style="background:var(--card);border:2px solid #f59e0b;padding:20px;border-radius:20px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="color:#fbbf24;">👑 لوحة إدارة الإعلانات (شام كاش)</h3>
+      <span style="cursor:pointer;color:#ef4444;font-size:1.3rem;" onclick="document.getElementById('admin-modal').style.display='none'">✖</span>
+    </div>
+    <div id="admin-ads-list"><p style="color:#9ca3af;text-align:center;">جاري تحميل الطلبات...</p></div>
   </div>
 </div>
 <footer>جميع الحقوق محفوظة © 2026 | موقع أحمد المجاني 100%</footer>
@@ -434,17 +447,78 @@ window.openShamModal = () => {
     new QRious({ element: document.getElementById("sham-qr"), value: "dc1f451054550cbf491d474969888b52", size: 140, level: "H" });
   }
 };
+window.compressReceipt = (file) => new Promise((res) => {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      const scale = Math.min(1, 500 / img.width);
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL("image/jpeg", 0.6));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
 window.submitShamAd = async () => {
   let n = document.getElementById("sh-ad-name").value.trim();
   let t = document.getElementById("sh-ad-text").value.trim();
   let tx = document.getElementById("sh-ad-tx").value.trim();
-  if (!n || !t || !tx) return alert("يرجى تعبئة جميع الخانات (الاسم، نص الإعلان، ورقم العملية)!");
-  await addDoc(collection(db, "sham_ads"), { name: n, adText: t, txId: tx, amount: "1$", time: serverTimestamp() });
-  document.getElementById("sh-ad-name").value = "";
-  document.getElementById("sh-ad-text").value = "";
-  document.getElementById("sh-ad-tx").value = "";
-  document.getElementById("sham-modal").style.display = "none";
-  alert("✅ تم استلام طلب إعلانك (1$) ورقم التحويل بنجاح! سيتم مراجعته وتفعيله فوراً.");
+  let f = document.getElementById("sh-ad-img").files[0];
+  if (!n || !t || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
+  const btn = document.getElementById("sh-sub-btn");
+  btn.innerText = "جاري رفع الوصل..."; btn.disabled = true;
+  try {
+    let imgData = await window.compressReceipt(f);
+    await addDoc(collection(db, "sham_ads"), { name: n, adText: t, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
+    document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
+    document.getElementById("sham-modal").style.display = "none";
+    alert("✅ تم إرسال إعلانك وصورة الوصل للمراجعة! سيتم تفعيله فور التحقق من التحويل.");
+  } catch (e) { alert("حدث خطأ: " + e.message); }
+  btn.innerText = "إرسال الطلب وصورة الوصل ✓"; btn.disabled = false;
+};
+
+window.openAdminModal = async () => {
+  document.getElementById("admin-modal").style.display = "flex";
+  const box = document.getElementById("admin-ads-list");
+  const snap = await getDocs(collection(db, "sham_ads"));
+  if (snap.empty) { box.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد طلبات إعلان بعد..</p>"; return; }
+  let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+  box.innerHTML = arr.map(a => `<div style="background:var(--bg);border:1px solid ${a.active?"#10b981":"#374151"};border-radius:12px;padding:12px;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;"><strong style="color:#60a5fa;">${a.name}</strong><span style="font-size:0.75rem;color:#fbbf24;">رقم العملية: ${a.txId}</span></div>
+    <p style="margin:6px 0;font-size:0.9rem;">${a.adText}</p>
+    ${a.receipt ? `<img src="${a.receipt}" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin:8px 0;background:#000;">` : ""}
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-green" style="flex:1;padding:6px;" onclick="activateShamAd('${a.id}')">${a.active?"✅ مفعّل حالياً":"تفعيل الإعلان 🚀"}</button>
+      <button class="btn btn-red" style="padding:6px 10px;" onclick="deleteShamAd('${a.id}')">حذف</button>
+    </div>
+  </div>`).join("");
+};
+
+window.activateShamAd = async (id) => {
+  const snap = await getDocs(collection(db, "sham_ads"));
+  for (const d of snap.docs) { await updateDoc(doc(db, "sham_ads", d.id), { active: d.id === id }); }
+  alert("تم تفعيل الإعلان بنجاح وسيظهر للجميع أسفل الموقع!");
+  window.openAdminModal(); window.loadActiveAd();
+};
+
+window.deleteShamAd = async (id) => {
+  if(!confirm("حذف هذا الطلب؟")) return;
+  await deleteDoc(doc(db, "sham_ads", id));
+  window.openAdminModal(); window.loadActiveAd();
+};
+
+window.loadActiveAd = async () => {
+  const el = document.getElementById("live-ad-display");
+  if (!el) return;
+  const snap = await getDocs(query(collection(db, "sham_ads"), where("active", "==", true)));
+  if (!snap.empty) {
+    let ad = snap.docs[0].data();
+    el.innerHTML = `⭐ إعلان ممول (${ad.name}): <span style="color:#fff;">${ad.adText}</span>`;
+  }
 };
 
 window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
@@ -485,7 +559,7 @@ onAuthStateChanged(auth, (user) => {
     show("bm-logged-out","none"); show("bm-lobby","block");
     show("ct-creator","block");
     show("sh-logged-out","none"); show("sh-lobby","block");
-    show("edit-nick-btn","inline-block");
+    show("edit-nick-btn","inline-block"); if(user.email && user.email.startsWith("syt19601")) show("admin-hdr-btn","inline-block");
     let savedNick = localStorage.getItem("ahmad_nick_" + user.uid);
     if (!savedNick) { document.getElementById("nick-modal").style.display = "flex"; savedNick = "عضو جديد"; }
     window.applyNickEverywhere(savedNick);
@@ -501,7 +575,7 @@ onAuthStateChanged(auth, (user) => {
     show("bm-logged-out","block"); show("bm-lobby","none"); show("bm-room-view","none");
     show("ct-creator","none");
     show("sh-logged-out","block"); show("sh-lobby","none"); show("sh-room-view","none");
-    show("edit-nick-btn","none");
+    show("edit-nick-btn","none"); show("admin-hdr-btn","none");
     window.loadPolls();
   }
 });
@@ -640,9 +714,9 @@ window.startBombGame = async () => { const r=doc(db,"bomb_rooms",curBombCode),s=
 window.passBomb = async () => { const i=document.getElementById("bm-word-in"),w=i?i.value.trim():""; if(w.length<2)return; const r=doc(db,"bomb_rooms",curBombCode),s=await getDoc(r),d=s.data(); let al=d.players.filter(p=>p.hearts>0),nx=al[(al.findIndex(p=>p.uid===currentUser.uid)+1)%al.length]; await updateDoc(r,{turnUid:nx.uid,prompt:bombPrompts[Math.floor(Math.random()*bombPrompts.length)],used:[...(d.used||new Array()),w],deadline:Date.now()+10000}); };
 async function explodeBomb(){ const r=doc(db,"bomb_rooms",curBombCode),s=await getDoc(r),d=s.data(); let pls=d.players.map(p=>p.uid===currentUser.uid?{...p,hearts:Math.max(0,p.hearts-1)}:p),al=pls.filter(p=>p.hearts>0); if(al.length<=1){await updateDoc(r,{players:pls,phase:"ended"});return;} await updateDoc(r,{players:pls,turnUid:al[0].uid,prompt:bombPrompts[Math.floor(Math.random()*bombPrompts.length)],deadline:Date.now()+10000}); }
 
-window.postCase = async () => { if(!currentUser)return; let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); };
+window.postCase = async () => { if(!currentUser)return; let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); };
 window.loadCases = async () => { const f=document.getElementById("ct-feed"); if(!f)return; const s=await getDocs(collection(db,"court_cases")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML=a.map(c=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;"><span>${c.author}</span><p style="margin:8px 0;">« ${c.story} »</p><button class="btn btn-green" onclick="judgeCase('${c.id}',true)">✅ معك حق (${c.r||0})</button> <button class="btn btn-red" onclick="judgeCase('${c.id}',false)">❌ مخطئ (${c.w||0})</button></div>`).join(""); };
-window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadCases(); };
+window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadCases(); loadActiveAd(); };
 window.createShipRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"ship_rooms",c),{code:c,p1:currentUser.uid,p1Name:window.getNick(),p2:"",p2Name:"",phase:"wait",turn:currentUser.uid,s1:new Array(),s2:new Array(),h1:new Array(),h2:new Array(),winner:""}); mySetupShips=new Array(); listenShip(c); };
 window.joinShipRoom = async () => { if(!currentUser)return; let c=document.getElementById("sh-code-in").value.trim(),r=doc(db,"ship_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.p2&&d.p1!==currentUser.uid) await updateDoc(r,{p2:currentUser.uid,p2Name:window.getNick(),phase:"setup"}); mySetupShips=new Array(); listenShip(c); };
 function listenShip(c){ curShipCode=c; document.getElementById("sh-lobby").style.display="none"; document.getElementById("sh-room-view").style.display="block"; if(shipUnsub)shipUnsub(); shipUnsub=onSnapshot(doc(db,"ship_rooms",c),(s)=>{ if(s.exists()) renderShip(s.data()); }); }
@@ -658,7 +732,7 @@ window.tgShip = (i) => { if(mySetupShips.includes(i))mySetupShips=mySetupShips.f
 window.cfShip = async () => { if(mySetupShips.length!==4)return alert("اختر 4 سفن!"); const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,u=amP1?{s1:mySetupShips}:{s2:mySetupShips}; if(amP1?(d.s2?.length===4):(d.s1?.length===4))u.phase="battle"; await updateDoc(r,u); };
 window.frShip = async (i) => { const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,h=amP1?[...d.h1,i]:[...d.h2,i],opp=amP1?d.s2:d.s1,u=amP1?{h1:h,turn:d.p2}:{h2:h,turn:d.p1}; if(opp.filter(p=>h.includes(p)).length===4){u.phase="ended";u.winner=amP1?d.p1Name:d.p2Name;} await updateDoc(r,u); };
 
-window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); },1200); });
+window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); loadActiveAd(); },1200); });
 </script>
 <script>
 let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
