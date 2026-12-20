@@ -669,18 +669,33 @@ window.processVocalRemover = async () => {
     const outData = monoBuf.getChannelData(0);
     const L = decoded.getChannelData(0);
     const R = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : L;
+
+    // 1. حساب متوسط الطاقة لعزل نبرات الصوت البشري القوية عن الموسيقى الخلفية
+    let sumSq = 0;
+    for (let i = 0; i < decoded.length; i += 10) sumSq += L[i] * L[i];
+    const rms = Math.sqrt(sumSq / (decoded.length / 10)) || 0.05;
+    const gateThresh = rms * 0.72;
+
     for (let i = 0; i < decoded.length; i++) {
       let mid = (L[i] + R[i]) * 0.5;
       let side = Math.abs(L[i] - R[i]);
-      outData[i] = mid * Math.max(0.05, 1 - (side * 2.5));
+      let stereoFactor = Math.max(0.02, 1 - (side * 3.5));
+      let val = mid * stereoFactor;
+      // 2. بوابة كتم الموسيقى الخلفية والإيقاعات الهادئة
+      let env = Math.abs(val);
+      let gate = env < gateThresh ? Math.pow(env / gateThresh, 2.5) * 0.15 : 1.0;
+      outData[i] = Math.max(-1, Math.min(1, val * gate * 1.4));
     }
     src.buffer = monoBuf;
 
-    const hp = offline.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 240;
-    const lp = offline.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
-    const peak = offline.createBiquadFilter(); peak.type = "peaking"; peak.frequency.value = 1500; peak.gain.value = 6;
+    // 3. قص ترددات الطبول والبيس والآلات الحادة والتركيز على تردد الصوت البشري فقط
+    const hp1 = offline.createBiquadFilter(); hp1.type = "highpass"; hp1.frequency.value = 300; hp1.Q.value = 1.2;
+    const hp2 = offline.createBiquadFilter(); hp2.type = "highpass"; hp2.frequency.value = 300;
+    const lp1 = offline.createBiquadFilter(); lp1.type = "lowpass"; lp1.frequency.value = 2800; lp1.Q.value = 1.2;
+    const lp2 = offline.createBiquadFilter(); lp2.type = "lowpass"; lp2.frequency.value = 2800;
+    const boost = offline.createBiquadFilter(); boost.type = "peaking"; boost.frequency.value = 1450; boost.Q.value = 1.5; boost.gain.value = 9;
 
-    src.connect(hp); hp.connect(lp); lp.connect(peak); peak.connect(offline.destination);
+    src.connect(hp1); hp1.connect(hp2); hp2.connect(lp1); lp1.connect(lp2); lp2.connect(boost); boost.connect(offline.destination);
     src.start(0);
     const rendered = await offline.startRendering();
     const wavBlob = audioBufferToWav(rendered);
