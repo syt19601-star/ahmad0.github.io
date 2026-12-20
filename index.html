@@ -630,14 +630,14 @@ window.processVocalRemover = async () => {
   btn.disabled = true; btn.innerText = "⏳ جاري المعالجة...";
   pBox.style.display = "block"; rBox.style.display = "none";
 
-  let pct = 5, remSec = 35;
+  let pct = 5, remSec = 40;
   bar.style.width = "5%";
   let timer = setInterval(() => {
     if (pct < 92) pct += 2;
     if (remSec > 1) remSec--;
     bar.style.width = pct + "%";
     eta.innerText = `التقدم: ${pct}%  |  الوقت المتبقي التقريبي: ${remSec} ثانية`;
-    if (pct > 25) status.innerText = "🤖 الذكاء الاصطناعي يفصل الصوت عن الموسيقى...";
+    if (pct > 25) status.innerText = "🤖 الذكاء الاصطناعي يعزل الصوت عن الموسيقى...";
   }, 800);
 
   try {
@@ -645,32 +645,39 @@ window.processVocalRemover = async () => {
     const fd = new FormData();
     fd.append("files", file);
     const upRes = await fetch(baseUrl + "/gradio_api/upload", { method: "POST", body: fd });
-    if (!upRes.ok) throw new Error("تعذر رفع الملف الصوتي إلى السيرفر");
+    if (!upRes.ok) throw new Error("فشل رفع الملف الصوتي (" + upRes.status + ")");
     const upData = await upRes.json();
     const serverPath = upData[0];
 
-    const callRes = await fetch(baseUrl + "/gradio_api/call/predict", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [{ path: serverPath, meta: { _type: "gradio.FileData" } }] })
-    });
-    const callData = await callRes.json();
-    const eventId = callData.event_id;
+    const payload = JSON.stringify({ data: [{ path: serverPath, orig_name: file.name, meta: { _type: "gradio.FileData" } }] });
+    let ep = "/gradio_api/call/remove_music";
+    let callRes = await fetch(baseUrl + ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
+    if (!callRes.ok) {
+      ep = "/gradio_api/call/predict";
+      callRes = await fetch(baseUrl + ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
+    }
+    if (!callRes.ok) {
+      const errTxt = await callRes.text();
+      throw new Error("خطأ من السيرفر (" + callRes.status + "): " + errTxt.slice(0, 80));
+    }
 
-    const streamRes = await fetch(baseUrl + "/gradio_api/call/predict/" + eventId);
+    const callData = await callRes.json();
+    const streamRes = await fetch(baseUrl + ep + "/" + callData.event_id);
     const streamTxt = await streamRes.text();
     let resultUrl = null;
     for (const line of streamTxt.split("\n")) {
       if (line.startsWith("data:")) {
-        let parsed = JSON.parse(line.slice(5).trim());
-        if (Array.isArray(parsed) && parsed[0]) {
-          resultUrl = parsed[0].url || (baseUrl + "/gradio_api/file=" + parsed[0].path);
-        }
+        try {
+          let parsed = JSON.parse(line.slice(5).trim());
+          if (Array.isArray(parsed) && parsed[0]) {
+            resultUrl = parsed[0].url || (baseUrl + "/gradio_api/file=" + parsed[0].path);
+          }
+        } catch (err) {}
       }
     }
 
     clearInterval(timer);
-    if (!resultUrl) throw new Error("انتهت مهلة المعالجة، حاول بمقطع أقصر أو أعد المحاولة.");
+    if (!resultUrl) throw new Error("لم تكتمل المعالجة (تأكد أن مساحة Hugging Face في حالة Running)");
 
     bar.style.width = "100%";
     status.innerText = "✅ تم إزالة الموسيقى!";
@@ -678,13 +685,19 @@ window.processVocalRemover = async () => {
 
     let dotIdx = file.name.lastIndexOf(".");
     let baseName = dotIdx !== -1 ? file.name.substring(0, dotIdx) : file.name;
-    let ext = dotIdx !== -1 ? file.name.substring(dotIdx) : ".wav";
-    let finalName = `${baseName} 🎵❌${ext}`;
+    let finalName = `${baseName} 🎵❌.wav`;
 
     const audioEl = document.getElementById("vc-audio");
     const dlBtn = document.getElementById("vc-dl");
     audioEl.src = resultUrl;
-    dlBtn.href = resultUrl;
+
+    try {
+      const blobRes = await fetch(resultUrl);
+      const blob = await blobRes.blob();
+      dlBtn.href = URL.createObjectURL(blob);
+    } catch (err) {
+      dlBtn.href = resultUrl;
+    }
     dlBtn.download = finalName;
     dlBtn.innerText = `⬇️ تحميل (${finalName})`;
 
