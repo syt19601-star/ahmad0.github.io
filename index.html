@@ -636,180 +636,627 @@ window.loadActiveAd = async () => {
 
 
 // 19. إزالة الموسيقى عبر Hugging Face Gradio Client
+function audioBufferToWav(buffer) {
+  let numOfChan = 1, length = buffer.length * 2 + 44, out = new ArrayBuffer(length), view = new DataView(out), sampleRate = buffer.sampleRate, offset = 0, pos = 0;
+  const setUint16 = d => { view.setUint16(pos, d, true); pos += 2; };
+  const setUint32 = d => { view.setUint32(pos, d, true); pos += 4; };
+  setUint32(0x46464952); setUint32(length - 8); setUint32(0x45564157); setUint32(0x20746d66); setUint32(16); setUint16(1); setUint16(numOfChan);
+  setUint32(sampleRate); setUint32(sampleRate * 2); setUint16(2); setUint16(16); setUint32(0x61746164); setUint32(length - pos - 4);
+  let ch = buffer.getChannelData(0);
+  while (pos < length) { let s = Math.max(-1, Math.min(1, ch[offset++])); view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7FFF, true); pos += 2; }
+  return new Blob([out], { type: "audio/wav" });
+}
+
 window.processVocalRemover = async () => {
-  const fileIn = document.getElementById("vc-file");
-  const file = fileIn.files[0];
+  const file = document.getElementById("vc-file").files[0];
   if (!file) return alert("يرجى اختيار ملف صوتي (أغنية) أولاً!");
-
-  const btn = document.getElementById("vc-btn");
-  const pBox = document.getElementById("vc-prog-box");
-  const rBox = document.getElementById("vc-res-box");
-  const bar = document.getElementById("vc-bar");
-  const status = document.getElementById("vc-status");
-  const eta = document.getElementById("vc-eta");
-
-  btn.disabled = true; btn.innerText = "⏳ جاري المعالجة...";
-  pBox.style.display = "block"; rBox.style.display = "none";
-
-  let pct = 10, remSec = 18;
-  bar.style.width = "5%";
-  let timer = setInterval(() => {
-    if (pct < 95) pct += 5;
-    if (remSec > 1) remSec--;
-    bar.style.width = pct + "%";
-    eta.innerText = `التقدم: ${pct}%  |  الوقت المتبقي التقريبي: ${remSec} ثانية`;
-    if (pct > 25) status.innerText = "🤖 الذكاء الاصطناعي يعزل الصوت عن الموسيقى...";
-  }, 800);
+  const btn = document.getElementById("vc-btn"), pBox = document.getElementById("vc-prog-box"), rBox = document.getElementById("vc-res-box"), bar = document.getElementById("vc-bar"), status = document.getElementById("vc-status"), eta = document.getElementById("vc-eta");
+  btn.disabled = true; pBox.style.display = "block"; rBox.style.display = "none";
+  bar.style.width = "40%"; status.innerText = "⚡ جاري عزل الصوت وإزالة الموسيقى محلياً..."; eta.innerText = "التقدم: 50%";
 
   try {
-    const baseUrl = "https://ahmad1058483-ahmad-vocal." + "hf.space";
-    const fd = new FormData();
-    fd.append("files", file);
-    const upRes = await fetch(baseUrl + "/gradio_api/upload", { method: "POST", body: fd });
-    if (!upRes.ok) throw new Error("فشل رفع الملف الصوتي (" + upRes.status + ")");
-    const upData = await upRes.json();
-    const serverPath = upData[0];
+    const arrayBuf = await file.arrayBuffer();
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const decoded = await audioCtx.decodeAudioData(arrayBuf);
+    const offline = new OfflineAudioContext(1, decoded.length, decoded.sampleRate);
+    const src = offline.createBufferSource();
 
-    const payload = JSON.stringify({ data: [{ path: serverPath, orig_name: file.name, meta: { _type: "gradio.FileData" } }] });
-    let ep = "/gradio_api/call/remove_music";
-    let callRes = await fetch(baseUrl + ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
-    if (!callRes.ok) {
-      ep = "/gradio_api/call/predict";
-      callRes = await fetch(baseUrl + ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
-    }
-    if (!callRes.ok) {
-      const errTxt = await callRes.text();
-      throw new Error("خطأ من السيرفر (" + callRes.status + "): " + errTxt.slice(0, 80));
-    }
+    const monoBuf = offline.createBuffer(1, decoded.length, decoded.sampleRate);
+    const outData = monoBuf.getChannelData(0);
+    const L = decoded.getChannelData(0);
+    const R = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : L;
+    for (let i = 0; i < decoded.length; i++) outData[i] = (L[i] + R[i]) * 0.5;
+    src.buffer = monoBuf;
 
-    const callData = await callRes.json();
-    const streamRes = await fetch(baseUrl + ep + "/" + callData.event_id);
-    const streamTxt = await streamRes.text();
-    let resultUrl = null;
-    for (const line of streamTxt.split("\n")) {
-      if (line.startsWith("data:")) {
-        try {
-          let parsed = JSON.parse(line.slice(5).trim());
-          if (Array.isArray(parsed) && parsed[0]) {
-            resultUrl = parsed[0].url || (baseUrl + "/gradio_api/file=" + parsed[0].path);
-          }
-        } catch (err) {}
-      }
-    }
+    const hp = offline.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 240;
+    const lp = offline.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
+    const peak = offline.createBiquadFilter(); peak.type = "peaking"; peak.frequency.value = 1500; peak.gain.value = 6;
 
-    clearInterval(timer);
-    if (!resultUrl) throw new Error("لم تكتمل المعالجة (تأكد أن مساحة Hugging Face في حالة Running)");
+    src.connect(hp); hp.connect(lp); lp.connect(peak); peak.connect(offline.destination);
+    src.start(0);
+    const rendered = await offline.startRendering();
+    const wavBlob = audioBufferToWav(rendered);
+    const url = URL.createObjectURL(wavBlob);
 
-    bar.style.width = "100%";
-    status.innerText = "✅ تم إزالة الموسيقى!";
-    eta.innerText = "100% مكتمل";
-
+    bar.style.width = "100%"; status.innerText = "✅ تم إزالة الموسيقى بنجاح!"; eta.innerText = "100% مكتمل";
     let dotIdx = file.name.lastIndexOf(".");
     let baseName = dotIdx !== -1 ? file.name.substring(0, dotIdx) : file.name;
-    let finalName = `${baseName} 🎵❌.mp3`;
+    let finalName = `${baseName} 🎵❌.wav`;
 
-    const audioEl = document.getElementById("vc-audio");
+    document.getElementById("vc-audio").src = url;
     const dlBtn = document.getElementById("vc-dl");
-    audioEl.src = resultUrl;
-
-    dlBtn.href = resultUrl;
-    dlBtn.target = "_blank";
-    dlBtn.download = finalName;
-    dlBtn.innerText = `⬇️ تحميل (${finalName})`;
-
-    pBox.style.display = "none";
-    rBox.style.display = "block";
+    dlBtn.href = url; dlBtn.download = finalName; dlBtn.innerText = `⬇️ تحميل (${finalName})`;
+    pBox.style.display = "none"; rBox.style.display = "block";
   } catch (e) {
-    clearInterval(timer);
-    pBox.style.display = "none";
-    alert("⚠️ تنبيه: " + e.message);
+    pBox.style.display = "none"; alert("⚠️ تعذر قراءة هذا الملف الصوتي: " + e.message);
   }
-  btn.disabled = false; btn.innerText = "🚀 ابدأ إزالة الموسيقى";
+  btn.disabled = false;
+};
+
+window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
+window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("تعذر فتح نافذة Google، تأكد من السماح بالنوافذ المنبثقة: " + e.message); } };
+window.logoutGoogle = () => signOut(auth);
+
+window.openNickModal = () => { if(!currentUser)return; document.getElementById("modal-nick-in").value = localStorage.getItem("ahmad_nick_" + currentUser.uid) || ""; document.getElementById("nick-modal").style.display = "flex"; };
+window.confirmModalNick = () => { if(!currentUser)return; let val = document.getElementById("modal-nick-in").value.trim(); if(!val)return alert("اكتب لقباً أولاً!"); localStorage.setItem("ahmad_nick_" + currentUser.uid, val); document.getElementById("nick-modal").style.display = "none"; window.applyNickEverywhere(val); };
+window.applyNickEverywhere = (nick) => { if(!currentUser)return; document.getElementById("user-name").innerText = nick; document.getElementById("chat-nick").value = nick; document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + currentUser.uid + "&uname=" + encodeURIComponent(nick); };
+window.getNick = () => currentUser ? (localStorage.getItem("ahmad_nick_" + currentUser.uid) || "عضو") : "زائر";
+window.checkNewNotifs = async () => {
+  if(!currentUser)return;
+  const snap = await getDocs(query(collection(db, "messages"), where("toUid", "==", currentUser.uid)));
+  let lastSeen = parseInt(localStorage.getItem("notif_cnt_" + currentUser.uid) || "0");
+  if(snap.size > lastSeen) document.getElementById("notif-dot").style.display = "inline-block";
+  window.curMsgCount = snap.size;
+};
+window.showNotifs = () => {
+  if(!currentUser)return alert("سجّل دخولك أولاً!");
+  document.getElementById("notif-dot").style.display = "none";
+  localStorage.setItem("notif_cnt_" + currentUser.uid, window.curMsgCount || 0);
+  alert("🔔 لديك (" + (window.curMsgCount || 0) + ") رسالة مجهولة في قسم صارحني!");
+  openSection("sec-ngl");
+};
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  const show = (id, v) => { let el = document.getElementById(id); if(el) el.style.display = v; };
+  const hBtn = document.getElementById("auth-hdr-btn");
+  if (user) {
+    if(hBtn){ hBtn.innerText = "🚪 خروج"; hBtn.style.borderColor = "#ef4444"; hBtn.style.color = "#ef4444"; }
+    show("ngl-logged-out","none"); show("ngl-logged-in","block");
+    show("chat-logged-out","none"); show("chat-logged-in","block"); show("nick-box","flex");
+    show("poll-logged-out","none"); show("poll-creator","block");
+    show("mf-logged-out","none"); show("mf-lobby","block");
+    show("spy-logged-out","none"); show("spy-lobby","block");
+    show("dr-logged-out","none"); show("dr-lobby","block");
+    show("bm-logged-out","none"); show("bm-lobby","block");
+    show("ct-creator","block");
+    show("sh-logged-out","none"); show("sh-lobby","block"); show("wyr-creator","block"); show("cap-logged-out","none"); show("cap-logged-in","block"); window.loadCapsules();
+    show("edit-nick-btn","inline-block"); if(user.email && user.email.startsWith("syt19601")) show("admin-hdr-btn","inline-block");
+    let savedNick = localStorage.getItem("ahmad_nick_" + user.uid);
+    if (!savedNick) { document.getElementById("nick-modal").style.display = "flex"; savedNick = "عضو جديد"; }
+    window.applyNickEverywhere(savedNick);
+    window.loadMessages(); window.startChatListener(); window.loadPolls(); window.checkNewNotifs();
+  } else {
+    if(hBtn){ hBtn.innerText = "🔵 دخول"; hBtn.style.borderColor = "#10b981"; hBtn.style.color = "#10b981"; }
+    show("ngl-logged-out","block"); show("ngl-logged-in","none");
+    show("chat-logged-out","block"); show("chat-logged-in","none"); show("nick-box","none");
+    show("poll-logged-out","block"); show("poll-creator","none");
+    show("mf-logged-out","block"); show("mf-lobby","none"); show("mf-room-view","none");
+    show("spy-logged-out","block"); show("spy-lobby","none"); show("spy-room-view","none");
+    show("dr-logged-out","block"); show("dr-lobby","none"); show("dr-room-view","none");
+    show("bm-logged-out","block"); show("bm-lobby","none"); show("bm-room-view","none");
+    show("ct-creator","none");
+    show("sh-logged-out","block"); show("sh-lobby","none"); show("sh-room-view","none"); show("wyr-creator","none"); show("cap-logged-out","block"); show("cap-logged-in","none");
+    show("edit-nick-btn","none"); show("admin-hdr-btn","none");
+    window.loadPolls();
+  }
+});
+let nglUnsub = null;
+window.loadMessages = async () => {
+  if(!currentUser) return;
+  const listEl = document.getElementById("messages-list");
+  listEl.innerHTML = "<p style='color:#60a5fa;text-align:center;'>جاري التحديث...</p>";
+  if (nglUnsub) nglUnsub();
+  nglUnsub = onSnapshot(query(collection(db, "messages"), where("toUid", "==", currentUser.uid)), (snap) => {
+    if(snap.empty){ listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل بعد..</p>"; return; }
+    let items = new Array(); snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0));
+    listEl.innerHTML = items.map(m => `<div class="msg-item"><div style="flex:1;"><p style="color:#fff;">« ${m.text} »</p><span style="font-size:0.75rem;color:#9ca3af;">رسالة مجهولة 🕵️</span></div><button class="btn btn-red" style="padding:5px 10px;font-size:0.8rem;" onclick="delMsg('${m.id}')">حذف</button></div>`).join("");
+  });
+};
+window.delMsg = async (id) => { await deleteDoc(doc(db, "messages", id)); window.loadMessages(); };
+window.sendAnonMsg = async (toUid) => {
+  const txt = document.getElementById("anon-txt").value.trim(); if(!txt)return alert("اكتب رسالتك!");
+  await addDoc(collection(db, "messages"), { toUid: toUid, text: txt, time: serverTimestamp() });
+  document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h2>✅ تم إرسال رسالتك المجهولة!</h2><button class="btn" style="margin-top:15px;" onclick="location.href=location.pathname">العودة للموقع</button></div>`;
+};
+
+window.saveNick = () => { let v = document.getElementById("chat-nick").value.trim(); if(v && currentUser){ localStorage.setItem("ahmad_nick_" + currentUser.uid, v); window.applyNickEverywhere(v); alert("تم حفظ اسمك: " + v); } };
+window.addEmoji = (em) => { document.getElementById("chat-input").value += em; document.getElementById("chat-input").focus(); };
+window.setReply = (name, text) => { replyToObj = { name: name, text: text.substring(0, 40) }; document.getElementById("reply-txt").innerText = `رد على ${name}: "${replyToObj.text}"`; document.getElementById("reply-preview").style.display = "flex"; };
+window.cancelReply = () => { replyToObj = null; document.getElementById("reply-preview").style.display = "none"; };
+window.startChatListener = () => {
+  if(chatUnsub)return;
+  chatUnsub = onSnapshot(query(collection(db, "live_chat"), orderBy("time", "asc"), limit(50)), (snap) => {
+    const box = document.getElementById("chat-box"); box.innerHTML = "";
+    snap.forEach(d => {
+      let m = d.data(), isMe = currentUser && m.uid === currentUser.uid, reacts = m.reacts || {};
+      let rHtml = ["❤️","😂","🔥","👍"].map(em => `<span onclick="toggleReact('${d.id}','${em}')" style="cursor:pointer;background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:8px;font-size:0.75rem;">${em}${(reacts[em]||new Array()).length>0?" "+(reacts[em]||new Array()).length:""}</span>`).join(" ");
+      let repHtml = m.replyTo ? `<div style="background:rgba(0,0,0,0.3);border-right:2px solid #60a5fa;padding:4px 8px;border-radius:6px;font-size:0.78rem;color:#cbd5e1;margin-bottom:5px;"><strong>${m.replyTo.name}:</strong> ${m.replyTo.text}</div>` : "";
+      let div = document.createElement("div"); div.style.cssText = `background:${isMe?"#1e3a8a":"#1f2937"};padding:10px 14px;border-radius:16px;max-width:85%;align-self:${isMe?"flex-start":"flex-end"};text-align:right;`;
+      div.innerHTML = `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><strong style="font-size:0.8rem;color:#93c5fd;">${m.name}</strong><span style="cursor:pointer;color:#34d399;font-size:0.75rem;margin-right:auto;" onclick="setReply('${m.name.replace(/'/g,"")}','${m.text.replace(/'/g,"")}')">رد</span>${isMe?`<span style="cursor:pointer;color:#f87171;font-size:0.75rem;margin-right:6px;" onclick="delChatMsg('${d.id}')">حذف</span>`:""}</div>${repHtml}<p style="font-size:0.95rem;color:#fff;margin-bottom:6px;">${m.text}</p><div>${rHtml}</div>`;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  });
+};
+window.sendChatMsg = async () => { if(!currentUser)return; const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if(!txt)return; inp.value = ""; let p = { uid: currentUser.uid, name: window.getNick(), text: txt, reacts: {}, time: serverTimestamp() }; if(replyToObj){ p.replyTo = replyToObj; window.cancelReply(); } await addDoc(collection(db, "live_chat"), p); };
+window.toggleReact = async (id, em) => { if(!currentUser)return; const r = doc(db, "live_chat", id), s = await getDoc(r); if(!s.exists())return; let rc = s.data().reacts || {}, a = rc[em] || new Array(); rc[em] = a.includes(currentUser.uid) ? a.filter(u => u !== currentUser.uid) : [...a, currentUser.uid]; await updateDoc(r, { reacts: rc }); };
+window.delChatMsg = async (id) => { await deleteDoc(doc(db, "live_chat", id)); };
+window.addPollOpt = () => { const l = document.getElementById("poll-opts-list"); if(l.children.length<8){ let i=document.createElement("input"); i.className="p-opt"; i.placeholder="خيار إضافي"; l.appendChild(i); } };
+window.createPoll = async () => { if(!currentUser)return; const q = document.getElementById("poll-q").value.trim(), opts = Array.from(document.querySelectorAll(".p-opt")).map(i => i.value.trim()).filter(x => x); if(!q || opts.length < 2)return alert("اكتب السؤال وخيارين!"); await addDoc(collection(db, "polls"), { ownerUid: currentUser.uid, ownerName: window.getNick(), question: q, options: opts.map(o => ({ text: o, votes: 0 })), voters: new Array(), time: serverTimestamp() }); document.getElementById("poll-q").value = ""; window.loadPolls(); };
+window.loadPolls = async () => {
+  const feed = document.getElementById("polls-feed"), snap = await getDocs(collection(db, "polls"));
+  if(snap.empty){ feed.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد استطلاعات بعد..</p>"; return; }
+  let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+  feed.innerHTML = arr.map(p => {
+    let tot = p.options.reduce((s, o) => s + o.votes, 0), isOwn = currentUser && p.ownerUid === currentUser.uid;
+    let optsHtml = p.options.map((o, idx) => { let pct = tot > 0 ? Math.round((o.votes / tot) * 100) : 0; return `<div onclick="votePoll('${p.id}',${idx})" style="position:relative;background:#1f2937;border-radius:10px;padding:10px;margin-bottom:6px;cursor:pointer;overflow:hidden;"><div style="position:absolute;top:0;bottom:0;right:0;width:${pct}%;background:rgba(59,130,246,0.3);"></div><div style="position:relative;display:flex;justify-content:space-between;"><span>${o.text}</span><strong>${pct}% (${o.votes})</strong></div></div>`; }).join("");
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:0.8rem;color:#a78bfa;">${p.ownerName}</span>${isOwn?`<button class="btn btn-red" style="padding:4px 8px;font-size:0.75rem;" onclick="delPoll('${p.id}')">حذف</button>`:""}</div><h3 style="margin-bottom:10px;">${p.question}</h3>${optsHtml}</div>`;
+  }).join("");
+};
+window.votePoll = async (id, idx) => { if(!currentUser)return alert("سجل دخول!"); const r = doc(db, "polls", id), s = await getDoc(r); if(!s.exists())return; let d = s.data(); if(d.voters?.includes(currentUser.uid))return alert("صوّت مسبقاً!"); d.options[idx].votes++; await updateDoc(r, { options: d.options, voters: [...(d.voters||new Array()), currentUser.uid] }); window.loadPolls(); };
+window.delPoll = async (id) => { await deleteDoc(doc(db, "polls", id)); window.loadPolls(); };
+window.postConfess = async () => { let t = document.getElementById("cf-txt").value.trim(); if(!t)return; document.getElementById("cf-txt").value=""; await addDoc(collection(db,"confessions"),{text:t,likes:0,time:serverTimestamp()}); window.loadConfess(); };
+window.loadConfess = async () => { const f = document.getElementById("cf-feed"), s = await getDocs(collection(db,"confessions")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML = a.map(c=>`<div class="msg-item"><p>« ${c.text} »</p><button class="btn btn-pink" style="padding:5px 10px;" onclick="likeConfess('${c.id}',${c.likes||0})">❤️ ${c.likes||0}</button></div>`).join(""); };
+window.likeConfess = async (id, c) => { await updateDoc(doc(db,"confessions",id),{likes:c+1}); window.loadConfess(); };
+
+window.postIdea = async () => { if(!currentUser)return alert("سجل دخول!"); let t=document.getElementById("id-title").value.trim(),d=document.getElementById("id-desc").value.trim(); if(!t)return; document.getElementById("id-title").value=""; document.getElementById("id-desc").value=""; await addDoc(collection(db,"ideas"),{title:t,desc:d,author:window.getNick(),votes:1,voters:[currentUser.uid]}); window.loadIdeas(); };
+window.loadIdeas = async () => { const f = document.getElementById("id-feed"), s = await getDocs(collection(db,"ideas")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); a.sort((x,y)=>(y.votes||0)-(x.votes||0)); f.innerHTML = a.map(i=>`<div class="msg-item"><div><strong style="color:#fbbf24;">${i.title}</strong><p style="font-size:0.85rem;color:#cbd5e1;">${i.desc}</p></div><button class="btn btn-green" style="padding:5px 10px;" onclick="voteIdea('${i.id}')">⬆️ ${i.votes||0}</button></div>`).join(""); };
+window.voteIdea = async (id) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"ideas",id),s=await getDoc(r); let d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("صوّت مسبقاً!"); await updateDoc(r,{votes:(d.votes||0)+1,voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadIdeas(); };
+
+window.saveRtScore = async (ms) => { if(!currentUser)return; await addDoc(collection(db,"reaction_scores"),{name:window.getNick(),ms:ms}); window.loadRtBoard(); };
+window.loadRtBoard = async () => { const b=document.getElementById("rt-board"),s=await getDocs(collection(db,"reaction_scores")); let a=new Array(); s.forEach(d=>a.push(d.data())); a.sort((x,y)=>x.ms-y.ms); b.innerHTML = a.slice(0,5).map((x,i)=>`<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#34d399;">${x.ms} ms</strong></div>`).join(""); };
+function roleAr(r){ return r==="mafia"?"🔫 مافيا":r==="doctor"?"💉 طبيب":r==="detective"?"🔍 محقق":"🧑‍🌾 مواطن بريء"; }
+window.createMafiaRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"mafia_rooms",c),{code:c,host:currentUser.uid,phase:"lobby",players:[{uid:currentUser.uid,name:window.getNick(),role:"",alive:true}],messages:new Array(),nightActions:{},dayVotes:{},lastLog:"بانتظار اللاعبين..."}); listenMafia(c); };
+window.joinMafiaRoom = async () => { if(!currentUser)return; let c=document.getElementById("mf-code-in").value.trim(),r=doc(db,"mafia_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===currentUser.uid)) await updateDoc(r,{players:[...d.players,{uid:currentUser.uid,name:window.getNick(),role:"",alive:true}]}); listenMafia(c); };
+function listenMafia(c){ curMafiaCode=c; document.getElementById("mf-lobby").style.display="none"; document.getElementById("mf-room-view").style.display="block"; if(mafiaUnsub)mafiaUnsub(); mafiaUnsub=onSnapshot(doc(db,"mafia_rooms",c),(s)=>{ if(s.exists()) renderMafia(s.data()); }); }
+function renderMafia(room){
+  const rv=document.getElementById("mf-room-view"), isHost=currentUser&&room.host===currentUser.uid, me=room.players.find(p=>p.uid===currentUser.uid);
+  const w=document.getElementById("mf-chat-wrap"),t=document.getElementById("mf-chat-title"),b=document.getElementById("mf-chat-box"),ctrl=document.getElementById("mf-chat-controls");
+  if(w&&me){ w.style.display="block"; let ms=(room.messages||new Array()).filter(m=>m.ch==="day"||(m.ch==="mafia"&&me.role==="mafia")); b.innerHTML=ms.map(m=>`<div style="background:${m.ch==="mafia"?"#3f1515":"#1f2937"};padding:6px 10px;border-radius:8px;font-size:0.85rem;"><strong>${m.s}:</strong> ${m.t}</div>`).join(""); b.scrollTop=b.scrollHeight; if(room.phase==="ended"||!me.alive){ctrl.style.display="none";t.innerText="💬 الشات مغلق";}else if(room.phase==="night"){ctrl.style.display=me.role==="mafia"?"flex":"none";t.innerText=me.role==="mafia"?"🔫 شات المافيا السري":"🌙 المدينة نائمة";}else{ctrl.style.display="flex";t.innerText="☀️ نقاش النهار";} }
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز الغرفة:</p><h1 style="font-size:2.6rem;color:#ef4444;margin:8px 0;">${room.code}</h1><p style="margin-bottom:12px;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-green" onclick="startMafia()">ابدأ اللعبة 🚀</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  if(room.phase==="ended"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">${room.lastLog}</h2><div style="margin:15px 0;">${room.players.map(p=>`<p>${p.name}: ${roleAr(p.role)}</p>`).join("")}</div><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
+  let alive=room.players.filter(p=>p.alive), head=`<div style="background:#1e293b;padding:12px;border-radius:12px;margin-bottom:12px;"><p>دورك: <strong>${roleAr(me.role)}</strong> • ${me.alive?"حي ❤️":"مُقصى 💀"}</p><p style="color:#fbbf24;margin-top:5px;">📢 ${room.lastLog}</p></div>`;
+  if(room.phase==="night"){
+    let act=`<p>الليل حلّ.. انتظر انتهاء المهام 🌙</p>`;
+    if(me.alive&&["mafia","doctor","detective"].includes(me.role)) act=room.nightActions?.[me.uid]?`<p style="color:#34d399;">✓ تم تسجيل اختيارك!</p>`:alive.filter(p=>me.role==="doctor"||p.uid!==me.uid).map(p=>`<button class="btn" style="width:100%;margin-bottom:6px;background:#1f2937;" onclick="nightAct('${p.uid}')">${p.name}</button>`).join("");
+    rv.innerHTML=head+`<div style="background:#050811;padding:15px;border-radius:14px;"><h3 style="color:#60a5fa;margin-bottom:10px;">🌙 مرحلة الليل</h3>${act}${isHost?`<button class="btn btn-orange" style="width:100%;margin-top:10px;" onclick="endNight()">إنهاء الليل ☀️</button>`:""}</div>`;
+  } else {
+    let voted=room.dayVotes?.[me.uid], vHtml=!me.alive?`<p>أنت خارج اللعبة</p>`:voted?`<p style="color:#34d399;">✓ تم التصويت</p>`:alive.filter(p=>p.uid!==me.uid).map(p=>`<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="dayVote('${p.uid}')">طرد: ${p.name}</button>`).join("");
+    rv.innerHTML=head+`<div style="background:#17150b;padding:15px;border-radius:14px;"><h3 style="color:#fbbf24;margin-bottom:10px;">☀️ مرحلة النهار</h3>${vHtml}${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:10px;" onclick="endDay()">فرز الأصوات 🌙</button>`:""}</div>`;
+  }
+}
+window.sendMafiaChat = async () => { const i=document.getElementById("mf-chat-in"),t=i.value.trim(); if(!t)return; i.value=""; const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),me=d.players.find(p=>p.uid===currentUser.uid); await updateDoc(r,{messages:[...(d.messages||new Array()),{s:me.name,t:t,ch:d.phase==="night"?"mafia":"day"}]}); };
+window.startMafia = async () => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),pls=[...s.data().players]; if(pls.length<3)return alert("تحتاج 3 لاعبين!"); let rl=["mafia","doctor","detective"]; while(rl.length<pls.length)rl.push("citizen"); rl.sort(()=>Math.random()-0.5); pls.forEach((p,i)=>p.role=rl[i]); await updateDoc(r,{players:pls,phase:"night",nightActions:{},dayVotes:{},lastLog:"حل الليل الأول!"}); };
+window.nightAct = async (tid) => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),me=d.players.find(p=>p.uid===currentUser.uid); if(me.role==="detective"){let tg=d.players.find(p=>p.uid===tid);alert(`${tg.name} هو ${tg.role==="mafia"?"مافيا 🔫":"بريء 🧑‍🌾"}`);} let a=d.nightActions||{}; a[currentUser.uid]={role:me.role,target:tid}; await updateDoc(r,{nightActions:a}); };
+window.endNight = async () => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),acts=Object.values(d.nightActions||{}); let k=acts.find(a=>a.role==="mafia"),sv=acts.find(a=>a.role==="doctor"),log="لم يُقتل أحد ☀️"; if(k){if(sv&&sv.target===k.target)log="💉 أنقذ الطبيب الضحية!";else{let v=d.players.find(p=>p.uid===k.target);if(v){v.alive=false;log=`💀 اغتيل ${v.name}!`;}}} let m=d.players.filter(p=>p.alive&&p.role==="mafia").length,g=d.players.filter(p=>p.alive&&p.role!=="mafia").length,w=m===0?"🎉 فاز المواطنون!":m>=g?"🔫 فازت المافيا!":null; await updateDoc(r,{players:d.players,phase:w?"ended":"day",dayVotes:{},lastLog:w||log}); };
+window.dayVote = async (tid) => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),v=s.data().dayVotes||{}; v[currentUser.uid]=tid; await updateDoc(r,{dayVotes:v}); };
+window.endDay = async () => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),c={}; Object.values(d.dayVotes||{}).forEach(u=>c[u]=(c[u]||0)+1); let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],log="لم يُطرد أحد."; if(top){let ex=d.players.find(p=>p.uid===top);if(ex){ex.alive=false;log=`⚖️ طُرد ${ex.name} (${roleAr(ex.role)})!`;}} let m=d.players.filter(p=>p.alive&&p.role==="mafia").length,g=d.players.filter(p=>p.alive&&p.role!=="mafia").length,w=m===0?"🎉 فاز المواطنون!":m>=g?"🔫 فازت المافيا!":null; await updateDoc(r,{players:d.players,phase:w?"ended":"night",nightActions:{},lastLog:w||log}); };
+const spyWords = { food:["شاورما","بيتزا","منسف","برغر","كبة","فلافل"], animals:["أسد","فيل","زرافة","قرش","بطريق","نمر"], countries:["سوريا","مصر","اليابان","البرازيل","إيطاليا","تركيا"], games:["ببجي","فري فاير","ماينكرافت","فيفا","فورتنايت","جاتا"], jobs:["طبيب","مهندس","مبرمج","طيار","معلم","محامي"] };
+window.createSpyRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"spy_rooms",c),{code:c,host:currentUser.uid,cat:document.getElementById("spy-cat").value,phase:"lobby",players:[{uid:currentUser.uid,name:window.getNick()}],spyUid:"",word:"",options:new Array(),votes:{},messages:new Array()}); listenSpy(c); };
+window.joinSpyRoom = async () => { if(!currentUser)return; let c=document.getElementById("spy-code-in").value.trim(),r=doc(db,"spy_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===currentUser.uid)) await updateDoc(r,{players:[...d.players,{uid:currentUser.uid,name:window.getNick()}]}); listenSpy(c); };
+function listenSpy(c){ curSpyCode=c; document.getElementById("spy-lobby").style.display="none"; document.getElementById("spy-room-view").style.display="block"; if(spyUnsub)spyUnsub(); spyUnsub=onSnapshot(doc(db,"spy_rooms",c),(s)=>{ if(s.exists()) renderSpy(s.data()); }); }
+function renderSpy(room){
+  const rv=document.getElementById("spy-room-view"), isHost=currentUser&&room.host===currentUser.uid, isSpy=currentUser&&room.spyUid===currentUser.uid;
+  let chat=`<div style="margin-top:12px;background:var(--bg);padding:12px;border-radius:14px;"><h4>💬 نقاش الغرفة:</h4><div style="height:120px;overflow-y:auto;margin:8px 0;">${(room.messages||new Array()).map(m=>`<p style="font-size:0.85rem;"><strong>${m.s}:</strong> ${m.t}</p>`).join("")}</div><div style="display:flex;gap:6px;"><input type="text" id="spy-chat-in" placeholder="اكتب..." style="margin:0;"><button class="btn btn-green" onclick="sendSpyChat()">إرسال</button></div></div>`;
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز برا السالفة:</p><h1 style="font-size:2.6rem;color:#f59e0b;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-green" onclick="startSpyGame()">ابدأ 🚀</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`+chat; return; }
+  if(room.phase==="playing"){ let sec=isSpy?`<div style="background:#450a0a;padding:15px;border-radius:14px;margin-bottom:10px;"><h2 style="color:#f87171;">🕵️‍♂️ أنت برا السالفة!</h2></div>`:`<div style="background:#064e3b;padding:15px;border-radius:14px;margin-bottom:10px;"><p>الكلمة السرية:</p><h1 style="color:#fff;">${room.word}</h1></div>`; rv.innerHTML=sec+`<div style="background:var(--bg);padding:15px;border-radius:14px;">${room.players.filter(p=>p.uid!==currentUser.uid).map(p=>`<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="voteSpy('${p.uid}')">تصويت ضد: ${p.name}</button>`).join("")}${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="revealSpyStage()">فرصة الجاسوس 🔍</button>`:""}</div>`+chat; return; }
+  if(room.phase==="guess"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h3>فرصة الجاسوس لتخمين الكلمة:</h3><div style="margin-top:12px;">${isSpy?room.options.map(o=>`<button class="btn" style="width:100%;margin-bottom:6px;" onclick="spyFinalGuess('${o}')">${o}</button>`).join(""):`<p>بانتظار تخمين الجاسوس...</p>`}</div></div>`; return; }
+  rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">${room.endMsg}</h2><p style="margin:10px 0;">الكلمة: <strong>${room.word}</strong></p><button class="btn" onclick="location.reload()">خروج</button></div>`;
+}
+window.sendSpyChat = async () => { const i=document.getElementById("spy-chat-in"),t=i.value.trim(); if(!t)return; i.value=""; const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r); await updateDoc(r,{messages:[...(s.data().messages||new Array()),{s:window.getNick(),t:t}]}); };
+window.startSpyGame = async () => { const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r),d=s.data(); if(d.players.length<3)return alert("تحتاج 3 لاعبين!"); let l=[...spyWords[d.cat]].sort(()=>Math.random()-0.5); await updateDoc(r,{phase:"playing",spyUid:d.players[Math.floor(Math.random()*d.players.length)].uid,word:l[0],options:l.slice(0,4).sort(()=>Math.random()-0.5),votes:{}}); };
+window.voteSpy = async (u) => { const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r),v=s.data().votes||{}; v[currentUser.uid]=u; await updateDoc(r,{votes:v}); alert("تم التصويت!"); };
+window.revealSpyStage = async () => { await updateDoc(doc(db,"spy_rooms",curSpyCode),{phase:"guess"}); };
+window.spyFinalGuess = async (c) => { const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r),d=s.data(); await updateDoc(r,{phase:"ended",endMsg:c===d.word?"🎉 الجاسوس خمن الكلمة وفاز!":"❌ أخطأ الجاسوس! فاز البقية!"}); };
+const drawPool = [
+  "شمس","قمر","نجمة","سحابة","مطر","برق","قوس قزح","جبل","بحر","شجرة","وردة","نخلة","صبار","نار","ثلج",
+  "قطة","كلب","أسد","فيل","زرافة","سمكة","قرش","أخطبوط","فراشة","نحلة","عنكبوت","سلحفاة","ثعبان","طائر","بطريق",
+  "سيارة","طائرة","سفينة","صاروخ","دراجة","قطار","إشارة مرور","مفتاح","قفل","ساعة","نظارة","هاتف","كمبيوتر","كاميرا","تلفاز",
+  "بيت","قلعة","خيمة","جسر","هرم","مسجد","كتاب","قلم","مقص","مظلة","حقيبة","حذاء","قبعة","تاج","خاتم",
+  "تفاحة","موزة","بطيخ","فراولة","عنب","جزرة","بيتزا","برغر","آيس كريم","كيك","فنجان قهوة","ملعقة","سكين","كرة قدم","سيف"
+];
+window.createDrawRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"draw_rooms",c),{code:c,host:currentUser.uid,phase:"lobby",players:[{uid:currentUser.uid,name:window.getNick(),score:0}],drawerUid:"",word:"",imgData:"",guesses:new Array()}); listenDraw(c); };
+window.joinDrawRoom = async () => { if(!currentUser)return; let c=document.getElementById("dr-code-in").value.trim(),r=doc(db,"draw_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===currentUser.uid)) await updateDoc(r,{players:[...d.players,{uid:currentUser.uid,name:window.getNick(),score:0}]}); listenDraw(c); };
+function listenDraw(c){ curDrawCode=c; document.getElementById("dr-lobby").style.display="none"; document.getElementById("dr-room-view").style.display="block"; if(drawUnsub)drawUnsub(); drawUnsub=onSnapshot(doc(db,"draw_rooms",c),(s)=>{ if(s.exists()) renderDraw(s.data()); }); }
+let drPenColor = "#000000";
+window.setDrCol = (c) => { drPenColor = c; };
+
+function renderDraw(room){
+  const rv=document.getElementById("dr-room-view"), isHost=currentUser&&room.host===currentUser.uid, isDr=currentUser&&room.drawerUid===currentUser.uid;
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة الرسم:</p><h1 style="font-size:2.6rem;color:#ec4899;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>`${p.name} (${p.score||0}⭐)`).join(" • ")}</p>${isHost?`<button class="btn btn-pink" onclick="nextDrawRound()">ابدأ الجولة 🎨</button>`:`<p>بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  let scBar = `<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">${room.players.map(p=>`<span style="background:#1f2937;padding:4px 9px;border-radius:10px;font-size:0.8rem;">${p.name}: <strong style="color:#34d399;">${p.score||0}⭐</strong></span>`).join("")}</div>`;
+  if(isDr){
+    if(!document.getElementById("dr-canvas")){
+      rv.innerHTML=scBar+`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="color:#fbbf24;margin-bottom:8px;">ارسم كلمة: <strong style="font-size:1.3rem;">${room.word}</strong></p><canvas id="dr-canvas" width="270" height="220" style="background:#fff;border-radius:12px;touch-action:none;"></canvas><div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap;"><button class="btn" style="background:#000;padding:6px 10px;" onclick="setDrCol('#000000')">⚫</button><button class="btn" style="background:#ef4444;padding:6px 10px;" onclick="setDrCol('#ef4444')">🔴</button><button class="btn" style="background:#3b82f6;padding:6px 10px;" onclick="setDrCol('#3b82f6')">🔵</button><button class="btn" style="background:#10b981;padding:6px 10px;" onclick="setDrCol('#10b981')">🟢</button><button class="btn btn-orange" style="padding:6px 10px;" onclick="clearDr()">مسح 🗑️</button></div>${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>`:""}</div>`;
+      initDr();
+    }
+  } else {
+    rv.innerHTML=scBar+`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="margin-bottom:8px;">خمّن الرسمة:</p><img src="${room.imgData||""}" style="width:270px;height:220px;background:#fff;border-radius:12px;"><div style="display:flex;gap:8px;margin-top:10px;"><input type="text" id="dr-guess-in" placeholder="تخمينك..." style="margin:0;" onkeypress="if(event.key==='Enter') submitDrGuess()"><button class="btn btn-green" onclick="submitDrGuess()">تخمين</button></div><div style="margin-top:8px;">${(room.guesses||new Array()).slice(-4).map(g=>`<p style="font-size:0.85rem;color:${g.ok?"#34d399":"#cbd5e1"};"><strong>${g.s}:</strong> ${g.t}</p>`).join("")}</div>${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>`:""}</div>`;
+  }
+}
+window.clearDr = () => { const c=document.getElementById("dr-canvas"); if(c){c.getContext("2d").clearRect(0,0,c.width,c.height); updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:""});} };
+function initDr(){ const c=document.getElementById("dr-canvas"),ctx=c.getContext("2d"); ctx.lineWidth=4; ctx.lineCap="round"; let dr=false,tm=null; const pos=e=>{let r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}; const st=e=>{dr=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}; const mv=e=>{if(!dr)return;e.preventDefault();let p=pos(e);ctx.strokeStyle=drPenColor;ctx.lineTo(p.x,p.y);ctx.stroke();clearTimeout(tm);tm=setTimeout(()=>updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)}),400);}; const en=()=>{dr=false;updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)});}; c.addEventListener("mousedown",st);c.addEventListener("mousemove",mv);c.addEventListener("mouseup",en);c.addEventListener("touchstart",st);c.addEventListener("touchmove",mv);c.addEventListener("touchend",en); }
+window.nextDrawRound = async () => { const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r),d=s.data(); await updateDoc(r,{phase:"playing",drawerUid:d.players[Math.floor(Math.random()*d.players.length)].uid,word:drawPool[Math.floor(Math.random()*drawPool.length)],imgData:"",guesses:new Array()}); };
+window.submitDrGuess = async () => {
+  const i=document.getElementById("dr-guess-in"),t=i.value.trim(); if(!t)return; i.value="";
+  const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r),d=s.data(),ok=t===d.word;
+  let pls=d.players;
+  if(ok){ pls=pls.map(p=>p.uid===currentUser.uid?{...p,score:(p.score||0)+10}:p); alert("🎉 إجابة صحيحة! أُضيفت 10 نقاط لرصيدك!"); }
+  await updateDoc(r,{players:pls,guesses:[...(d.guesses||new Array()),{s:window.getNick(),t:ok?"🎉 عرف الكلمة (+10 نقاط)!":t,ok:ok}]});
+};
+const bombLetters = ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ر", "ز", "س", "ش", "ص", "ط", "ع", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
+let lastBoomId = 0;
+
+window.playBoomSound = () => {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 0.7, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) { data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.15)); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 320;
+    src.connect(filter); filter.connect(ctx.destination); src.start();
+  } catch (e) {}
+};
+
+function normAr(str) { return str.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim(); }
+
+window.createBombRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"bomb_rooms",c),{code:c,host:currentUser.uid,phase:"lobby",players:[{uid:currentUser.uid,name:window.getNick(),hearts:3}],turnUid:"",letter:"",used:new Array(),deadline:0,boomId:0,boomMsg:""}); listenBomb(c); };
+window.joinBombRoom = async () => { if(!currentUser)return; let c=document.getElementById("bm-code-in").value.trim(),r=doc(db,"bomb_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===currentUser.uid)) await updateDoc(r,{players:[...d.players,{uid:currentUser.uid,name:window.getNick(),hearts:3}]}); listenBomb(c); };
+function listenBomb(c){ curBombCode=c; document.getElementById("bm-lobby").style.display="none"; document.getElementById("bm-room-view").style.display="block"; if(bombUnsub)bombUnsub(); bombUnsub=onSnapshot(doc(db,"bomb_rooms",c),(s)=>{ if(s.exists()) renderBomb(s.data()); }); }
+
+function renderBomb(room){
+  const rv=document.getElementById("bm-room-view"), isHost=currentUser&&room.host===currentUser.uid; clearInterval(bombTick);
+  if(room.boomId && room.boomId !== lastBoomId){ lastBoomId = room.boomId; window.playBoomSound(); if(navigator.vibrate) navigator.vibrate(400); }
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز القنبلة:</p><h1 style="font-size:2.6rem;color:#ef4444;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-red" onclick="startBombGame()">ابدأ 💣</button>`:`<p>بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  if(room.phase==="ended"){ let w=room.players.find(p=>p.hearts>0); rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h1 style="font-size:3rem;">💥🏆</h1><h2 style="color:#34d399;margin:10px 0;">الفائز الصامد: ${w?w.name:""}</h2><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
+  let myT=currentUser&&room.turnUid===currentUser.uid, hld=room.players.find(p=>p.uid===room.turnUid);
+  let boomBanner = room.boomMsg ? `<div style="background:#450a0a;border:1px solid #ef4444;color:#fca5a5;padding:8px;border-radius:10px;margin-bottom:10px;font-size:0.85rem;">💥 ${room.boomMsg}</div>` : "";
+  rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;">${boomBanner}<div style="margin-bottom:10px;">${room.players.map(p=>`${p.name}: ${"❤️".repeat(p.hearts)||"💀"}`).join(" | ")}</div><h1>💣 <span id="bm-sec">10</span>s</h1><p>القنبلة بيد: <strong>${hld?hld.name:""}</strong></p><h2 style="margin:10px 0;color:#60a5fa;">اكتب كلمة تبدأ بحرف: <span style="font-size:1.8rem;color:#fbbf24;">[ ${room.letter} ]</span></h2>${myT?`<div style="display:flex;gap:8px;"><input type="text" id="bm-word-in" placeholder="اكتب كلمة بحرف ${room.letter}..." style="margin:0;" onkeypress="if(event.key==='Enter') passBomb()"><button class="btn btn-green" onclick="passBomb()">مرر ⚡</button></div>`:`<p>انتظر دورك...</p>`}</div>`;
+  bombTick=setInterval(()=>{ let rem=Math.max(0,Math.ceil((room.deadline-Date.now())/1000)),el=document.getElementById("bm-sec"); if(el)el.innerText=rem; if(rem<=0&&myT){clearInterval(bombTick);explodeBomb("انتهى الوقت وانفجرت القنبلة بيد " + window.getNick() + "!");} },300);
+}
+
+window.startBombGame = async () => { const r=doc(db,"bomb_rooms",curBombCode),s=await getDoc(r),d=s.data(); if(d.players.length<2)return alert("تحتاج لاعبين!"); let l=bombLetters[Math.floor(Math.random()*bombLetters.length)]; await updateDoc(r,{phase:"playing",turnUid:d.players[0].uid,letter:l,used:new Array(),deadline:Date.now()+10000,boomMsg:""}); };
+
+window.passBomb = async () => {
+  const i=document.getElementById("bm-word-in"), w=i?i.value.trim():"";
+  if(w.length < 2) return explodeBomb("كتب " + window.getNick() + " كلمة قصيرة جداً فانفجرت القنبلة!");
+  const r=doc(db,"bomb_rooms",curBombCode), s=await getDoc(r), d=s.data();
+  let reqL = normAr(d.letter.replace("ـ","")), userFirst = normAr(w)[0];
+  if(userFirst !== reqL) return explodeBomb("أخطأ " + window.getNick() + " وكتب (" + w + ") بدل حرف (" + d.letter + ") فانفجرت القنبلة!");
+  if((d.used||new Array()).includes(w)) return explodeBomb("كرر " + window.getNick() + " كلمة مستخدمة (" + w + ") فانفجرت القنبلة!");
+  let al=d.players.filter(p=>p.hearts>0), nx=al[(al.findIndex(p=>p.uid===currentUser.uid)+1)%al.length];
+  let nextL=bombLetters[Math.floor(Math.random()*bombLetters.length)];
+  await updateDoc(r,{turnUid:nx.uid,letter:nextL,used:[...(d.used||new Array()),w],deadline:Date.now()+10000,boomMsg:""});
+};
+
+async function explodeBomb(reason){
+  const r=doc(db,"bomb_rooms",curBombCode), s=await getDoc(r), d=s.data();
+  let pls=d.players.map(p=>p.uid===currentUser.uid?{...p,hearts:Math.max(0,p.hearts-1)}:p);
+  let al=pls.filter(p=>p.hearts>0);
+  if(al.length<=1){ await updateDoc(r,{players:pls,phase:"ended",boomId:Date.now(),boomMsg:reason}); return; }
+  let nextP=al[Math.floor(Math.random()*al.length)];
+  let nextL=bombLetters[Math.floor(Math.random()*bombLetters.length)];
+  await updateDoc(r,{players:pls,turnUid:nextP.uid,letter:nextL,deadline:Date.now()+10000,boomId:Date.now(),boomMsg:reason});
+}
+window.postCase = async () => { if(!currentUser)return; let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); };
+window.loadCases = async () => { const f=document.getElementById("ct-feed"); if(!f)return; const s=await getDocs(collection(db,"court_cases")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML=a.map(c=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;"><span>${c.author}</span><p style="margin:8px 0;">« ${c.story} »</p><button class="btn btn-green" onclick="judgeCase('${c.id}',true)">✅ معك حق (${c.r||0})</button> <button class="btn btn-red" onclick="judgeCase('${c.id}',false)">❌ مخطئ (${c.w||0})</button></div>`).join(""); };
+window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); };
+window.createShipRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"ship_rooms",c),{code:c,p1:currentUser.uid,p1Name:window.getNick(),p2:"",p2Name:"",phase:"wait",turn:currentUser.uid,s1:new Array(),s2:new Array(),h1:new Array(),h2:new Array(),winner:""}); mySetupShips=new Array(); listenShip(c); };
+window.joinShipRoom = async () => { if(!currentUser)return; let c=document.getElementById("sh-code-in").value.trim(),r=doc(db,"ship_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.p2&&d.p1!==currentUser.uid) await updateDoc(r,{p2:currentUser.uid,p2Name:window.getNick(),phase:"setup"}); mySetupShips=new Array(); listenShip(c); };
+function listenShip(c){ curShipCode=c; document.getElementById("sh-lobby").style.display="none"; document.getElementById("sh-room-view").style.display="block"; if(shipUnsub)shipUnsub(); shipUnsub=onSnapshot(doc(db,"ship_rooms",c),(s)=>{ if(s.exists()) renderShip(s.data()); }); }
+function renderShip(room){
+  const rv=document.getElementById("sh-room-view"), amP1=currentUser&&room.p1===currentUser.uid;
+  const myS=amP1?room.s1:room.s2, oppS=amP1?room.s2:room.s1;
+  const myH=amP1?room.h1:room.h2, oppHOnMe=amP1?room.h2:room.h1;
+  if(room.phase==="wait"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز السفن:</p><h1 style="font-size:2.6rem;color:#3b82f6;">${room.code}</h1><p>بانتظار الخصم...</p></div>`; return; }
+  if(room.phase==="setup"){ if(myS&&myS.length===4){rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h3>✓ تم نشر أسطولك! بانتظار الخصم...</h3></div>`;return;} let g=""; for(let i=0;i<25;i++){let sel=mySetupShips.includes(i);g+=`<div onclick="tgShip(${i})" style="aspect-ratio:1;background:${sel?"#3b82f6":"#1f2937"};border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;">${sel?"🚢":""}</div>`;} rv.innerHTML=`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><h3>اخفِ 4 سفن (${mySetupShips.length}/4):</h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:240px;margin:12px auto;">${g}</div><button class="btn btn-green" onclick="cfShip()">تأكيد ⚓</button></div>`; return; }
+  if(room.phase==="ended"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">🏆 الفائز: ${room.winner}</h2><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
+  let myT=currentUser&&room.turn===currentUser.uid, gOpp="", gMe="";
+  for(let i=0;i<25;i++){
+    let h=myH.includes(i), isS=oppS.includes(i);
+    gOpp+=`<div onclick="${myT&&!h?`frShip(${i})`:""}" style="aspect-ratio:1;background:${h?(isS?"#ef4444":"#374151"):"#1e293b"};border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:${myT&&!h?"pointer":"default"};">${h?(isS?"💥":"🌊"):"🎯"}</div>`;
+    let hitMe=oppHOnMe.includes(i), myShipHere=myS.includes(i);
+    gMe+=`<div style="aspect-ratio:1;background:${hitMe?(myShipHere?"#991b1b":"#374151"):(myShipHere?"#1d4ed8":"#0f172a")};border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;">${hitMe?(myShipHere?"🔥":"💦"):(myShipHere?"🚢":"")}</div>`;
+  }
+  let myAlive = 4 - myS.filter(pos => oppHOnMe.includes(pos)).length;
+  rv.innerHTML=`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;">
+    <h3 style="color:${myT?"#34d399":"#fbbf24"};">${myT?"🚀 دورك! اقصف شبكة خصمك":"⏳ خصمك يطلق الآن..."}</h3>
+    <p style="font-size:0.8rem;color:#9ca3af;margin-top:4px;">🎯 شاشة الهجوم (اضغط لقصف الخصم):</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:240px;margin:8px auto 15px;">${gOpp}</div>
+    <hr style="border-color:#1f2937;margin:10px 0;">
+    <p style="font-size:0.82rem;color:#60a5fa;">🛡️ شاشتك (سفنك المتبقية: <strong>${myAlive}/4</strong>):</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:200px;margin:8px auto;">${gMe}</div>
+  </div>`;
+}
+window.tgShip = (i) => { if(mySetupShips.includes(i))mySetupShips=mySetupShips.filter(x=>x!==i); else if(mySetupShips.length<4)mySetupShips.push(i); renderShip({phase:"setup",p1:currentUser.uid,s1:new Array(),s2:new Array()}); };
+window.cfShip = async () => { if(mySetupShips.length!==4)return alert("اختر 4 سفن!"); const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,u=amP1?{s1:mySetupShips}:{s2:mySetupShips}; if(amP1?(d.s2?.length===4):(d.s1?.length===4))u.phase="battle"; await updateDoc(r,u); };
+window.frShip = async (i) => { const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,h=amP1?[...d.h1,i]:[...d.h2,i],opp=amP1?d.s2:d.s1,u=amP1?{h1:h,turn:d.p2}:{h2:h,turn:d.p1}; if(opp.filter(p=>h.includes(p)).length===4){u.phase="ended";u.winner=amP1?d.p1Name:d.p2Name;} await updateDoc(r,u); };
+
+
+
+// 16. تحدي المعلومات السريع
+const quizBank = [
+  { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], ans: 1 },
+  { q: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب؟", opts: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], ans: 2 },
+  { q: "ما هو أسرع حيوان بري في العالم؟", opts: ["الأسد", "الفهد", "الغزال", "النمر"], ans: 1 },
+  { q: "ما هي عاصمة اليابان؟", opts: ["بكين", "سيول", "طوكيو", "بانكوك"], ans: 2 },
+  { q: "كم عدد كواكب المجموعة الشمسية؟", opts: ["7 كواكب", "8 كواكب", "9 كواكب", "10 كواكب"], ans: 1 },
+  { q: "ما هو العنصر الكيميائي الذي رمزه O؟", opts: ["الذهب", "الأكسجين", "الحديد", "الفضة"], ans: 1 },
+  { q: "في أي قارة تقع دولة البرازيل؟", opts: ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], ans: 0 },
+  { q: "ما هو أطول نهر في العالم؟", opts: ["نهر الأمازون", "نهر النيل", "نهر الفرات", "نهر المسيسيبي"], ans: 1 },
+  { q: "كم عدد ألوان قوس قزح؟", opts: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], ans: 2 },
+  { q: "ما هي اللغة الرسمية في البرازيل؟", opts: ["الإسبانية", "البرتغالية", "الإنجليزية", "الفرنسية"], ans: 1 }
+];
+let qzList = new Array(), qzIdx = 0, qzScore = 0, qzTick = null;
+
+
+window.startQuiz = () => {
+  qzList = [...quizBank].sort(() => Math.random() - 0.5).slice(0, 7);
+  qzIdx = 0; qzScore = 0;
+  document.getElementById("qz-start").style.display = "none";
+  document.getElementById("qz-play").style.display = "block";
+  showQuizQ();
+};
+
+function showQuizQ() {
+  clearInterval(qzTick);
+  if (qzIdx >= qzList.length) { finishQuiz(); return; }
+  let item = qzList[qzIdx], sec = 10;
+  document.getElementById("qz-progress").innerText = `السؤال ${qzIdx + 1}/${qzList.length}`;
+  document.getElementById("qz-score").innerText = qzScore;
+  document.getElementById("qz-timer").innerText = sec;
+  document.getElementById("qz-q").innerText = item.q;
+  document.getElementById("qz-opts").innerHTML = item.opts.map((o, i) => `<button class="btn" style="background:#1f2937;text-align:right;" onclick="ansQuiz(${i})">${o}</button>`).join("");
+  qzTick = setInterval(() => {
+    sec--; let el = document.getElementById("qz-timer"); if (el) el.innerText = sec;
+    if (sec <= 0) { clearInterval(qzTick); qzIdx++; showQuizQ(); }
+  }, 1000);
+}
+
+window.ansQuiz = (i) => {
+  clearInterval(qzTick);
+  if (i === qzList[qzIdx].ans) qzScore += 10;
+  qzIdx++; showQuizQ();
+};
+
+async function finishQuiz() {
+  document.getElementById("qz-play").style.display = "none";
+  document.getElementById("qz-start").style.display = "block";
+  alert(`🎉 انتهى التحدي! نتيجتك: ${qzScore} من 70 نقطة!`);
+  if (currentUser && qzScore > 0) {
+    await addDoc(collection(db, "quiz_scores"), { name: window.getNick(), score: qzScore, time: serverTimestamp() });
+    window.loadQuizBoard();
+  }
+}
+
+window.loadQuizBoard = async () => {
+  const b = document.getElementById("qz-board"); if (!b) return;
+  const s = await getDocs(collection(db, "quiz_scores"));
+  let a = new Array(); s.forEach(d => a.push(d.data()));
+  a.sort((x, y) => y.score - x.score);
+  b.innerHTML = a.slice(0, 5).map((x, i) => `<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#fbbf24;">${x.score} نقطة ⭐</strong></div>`).join("") || "<p style='color:#9ca3af;text-align:center;'>كن أول متصدر!</p>";
 };
 
 
-// 20. إزالة الموسيقى من الفيديو
+
+// 17. لو خيروك بالنسب الحية
+
+window.postWyr = async () => {
+  if (!currentUser) return;
+  let a = document.getElementById("wyr-a").value.trim(), b = document.getElementById("wyr-b").value.trim();
+  if (!a || !b) return alert("اكتب الخيارين أولاً!");
+  document.getElementById("wyr-a").value = ""; document.getElementById("wyr-b").value = "";
+  await addDoc(collection(db, "wyr_items"), { a: a, b: b, va: 0, vb: 0, voters: new Array(), time: serverTimestamp() });
+  window.loadWyr();
+};
+
+window.loadWyr = async () => {
+  const f = document.getElementById("wyr-feed"); if (!f) return;
+  const s = await getDocs(collection(db, "wyr_items"));
+  let arr = [
+    { id: "def1", a: "تعيش بدون إنترنت سنة كاملة 📵", b: "تعيش بدون أكل مطاعم سنة كاملة 🍔", va: 14, vb: 22, voters: new Array() },
+    { id: "def2", a: "تقرأ أفكار الناس من حولك 🧠", b: "تسافر عبر الزمن للمستقبل ⏳", va: 19, vb: 17, voters: new Array() }
+  ];
+  s.forEach(d => arr.unshift({ id: d.id, ...d.data() }));
+  f.innerHTML = arr.map(w => {
+    let tot = (w.va || 0) + (w.vb || 0);
+    let pa = tot > 0 ? Math.round((w.va / tot) * 100) : 50, pb = 100 - pa;
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;">
+      <h4 style="color:#fbbf24;margin-bottom:10px;text-align:center;">🎲 لو خيروك بين:</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn" style="background:#1e3a8a;justify-content:space-between;display:flex;" onclick="voteWyr('${w.id}','a')"><span>${w.a}</span><strong>${pa}%</strong></button>
+        <button class="btn" style="background:#701a75;justify-content:space-between;display:flex;" onclick="voteWyr('${w.id}','b')"><span>${w.b}</span><strong>${pb}%</strong></button>
+      </div>
+    </div>`;
+  }).join("");
+};
+
+window.voteWyr = async (id, ch) => {
+  if (id.startsWith("def")) return alert("✅ تم تسجيل اختيارك! (أضف أسئلتك الخاصة لحفظها دائماً)");
+  if (!currentUser) return alert("سجّل دخولك للتصويت!");
+  const r = doc(db, "wyr_items", id), s = await getDoc(r); if (!s.exists()) return;
+  let d = s.data(); if (d.voters?.includes(currentUser.uid)) return alert("صوّت مسبقاً!");
+  await updateDoc(r, { va: (d.va||0)+(ch==="a"?1:0), vb: (d.vb||0)+(ch==="b"?1:0), voters: [...(d.voters||new Array()), currentUser.uid] });
+  window.loadWyr();
+};
+
+
+// 18. كبسولة الزمن
+
+window.saveCapsule = async () => {
+  if (!currentUser) return;
+  let msg = document.getElementById("cap-msg").value.trim(), dt = document.getElementById("cap-date").value;
+  if (!msg || !dt) return alert("اكتب الرسالة وحدد تاريخ الفتح!");
+  await addDoc(collection(db, "time_capsules"), { uid: currentUser.uid, msg: msg, openDate: dt, time: serverTimestamp() });
+  document.getElementById("cap-msg").value = ""; document.getElementById("cap-date").value = "";
+  alert("🔒 تم قفل كبسولة الزمن بنجاح! لن تفتح إلا في تاريخ: " + dt);
+  window.loadCapsules();
+};
+
+window.loadCapsules = async () => {
+  if (!currentUser) return;
+  const box = document.getElementById("cap-list"); if (!box) return;
+  const s = await getDocs(query(collection(db, "time_capsules"), where("uid", "==", currentUser.uid)));
+  if (s.empty) { box.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد كبسولات محفوظة..</p>"; return; }
+  let today = new Date().toISOString().split("T")[0], items = new Array();
+  s.forEach(d => items.push(d.data()));
+  box.innerHTML = items.map(c => {
+    let unlocked = today >= c.openDate;
+    return `<div class="msg-item" style="flex-direction:column;align-items:flex-start;gap:6px;">
+      <span style="font-size:0.8rem;color:${unlocked?"#34d399":"#f59e0b"};">${unlocked ? "🔓 مفتوحة (موعدها: "+c.openDate+")" : "🔒 مقفلة حتى تاريخ: "+c.openDate}</span>
+      <p style="color:#fff;">${unlocked ? "« " + c.msg + " »" : "•••••••••• (محتوى سري مقفل زمنياً)"}</p>
+    </div>`;
+  }).join("");
+};
+
+window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); },1200); });
+</script>
+<script>
+let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
+function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+let curHomeCat = "all";
+window.setHomeCat = (cat, btn) => {
+  curHomeCat = cat;
+  btn.parentElement.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  window.filterHomeCards();
+};
+window.filterHomeCards = () => {
+  let q = (document.getElementById("home-search").value || "").trim().toLowerCase();
+  document.querySelectorAll(".menu-card").forEach(card => {
+    let matchCat = curHomeCat === "all" || card.getAttribute("data-cat") === curHomeCat;
+    let matchTxt = !q || card.innerText.toLowerCase().includes(q);
+    card.style.display = (matchCat && matchTxt) ? "block" : "none";
+  });
+};
+window.goHome = () => { document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById('home-view').style.display='block'; document.getElementById('home-btn').style.display='none'; };
+window.openSection = (id) => { document.getElementById('home-view').style.display='none'; document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); let el=document.getElementById(id); if(el)el.style.display='block'; document.getElementById('home-btn').style.display='inline-block'; };
+window.openTab = (secId,tabId,el) => { let sec=document.getElementById(secId); sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active')); sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.getElementById(tabId).classList.add('active'); el.classList.add('active'); };
+window.toggleTheme = () => { document.body.classList.toggle("light-mode"); let isL=document.body.classList.contains("light-mode"); document.getElementById("theme-btn").innerText=isL?"🌙":"☀️"; localStorage.setItem("ahmad_theme",isL?"light":"dark"); };
+if(localStorage.getItem("ahmad_theme")==="light"){ document.body.classList.add("light-mode"); setTimeout(()=>{let b=document.getElementById("theme-btn");if(b)b.innerText="🌙";},200); }
+
+function makeFancy(){ let t=document.getElementById('fancy-in').value.trim(),l=document.getElementById('fancy-list'); if(!t){l.innerHTML='';return;} let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`]; l.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:5px 12px;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join(''); }
+function addGpaRow(){ let d=document.createElement('div'); d.className='row-inputs'; d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">'; document.getElementById('gpa-rows').appendChild(d); }
+function calcGPA(){ let m=document.querySelectorAll('.g-mark'),h=document.querySelectorAll('.g-hour'),tp=0,th=0; for(let i=0;i<m.length;i++){let mv=parseFloat(m[i].value),hv=parseFloat(h[i].value);if(!isNaN(mv)&&!isNaN(hv)&&hv>0){tp+=mv*hv;th+=hv;}} if(th===0)return alert('أدخل علامة!'); let avg=(tp/th).toFixed(2); document.getElementById('gpa-val').innerText=avg+' %'; document.getElementById('gpa-grade').innerText='التقدير: '+(avg>=90?'امتياز 🌟':avg>=80?'جيد جداً 👏':avg>=70?'جيد 👍':'مقبول 👌'); document.getElementById('gpa-res').style.display='block'; }
+function calcSplit(){ let t=parseFloat(document.getElementById('sp-total').value),p=parseInt(document.getElementById('sp-people').value); if(!t||!p)return alert('أدخل البيانات!'); document.getElementById('sp-each').innerText=(t/p).toLocaleString('en-US',{maximumFractionDigits:2}); document.getElementById('sp-res').style.display='block'; }
+function makeWA(){ let n=document.getElementById('wa-num').value.replace(/[^0-9]/g,''),m=document.getElementById('wa-msg').value.trim(); if(!n)return alert('أدخل الرقم!'); let u='https://wa.'+'me/'+n+(m?'?text='+encodeURIComponent(m):''); document.getElementById('wa-link').innerText=u; document.getElementById('wa-open').href=u; document.getElementById('wa-res').style.display='block'; }
+function makeQR(){ let v=document.getElementById('qr-input').value.trim(); if(!v)return alert('أدخل نص!'); new QRious({element:document.getElementById('qr-canvas'),value:v,size:220,level:'H'}); document.getElementById('qr-res').style.display='block'; }
+function downloadQR(){ let a=document.createElement('a'); a.download='qr.png'; a.href=document.getElementById('qr-canvas').toDataURL('image/png'); a.click(); }
+function makePass(){ let l=parseInt(document.getElementById('pass-len').value),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#\$%^&*_+'; let p=''; for(let i=0;i<l;i++)p+=c.charAt(Math.floor(Math.random()*c.length)); document.getElementById('pass-val').innerText=p; document.getElementById('pass-res').style.display='block'; }
+function countText(){ let t=document.getElementById('txt-area').value,w=t.trim()?t.trim().split(/\s+/).length:0; document.getElementById('c-words').innerText=w; document.getElementById('c-chars').innerText=t.length; document.getElementById('c-time').innerText=Math.ceil(w/200); }
+function makePrank(){ let t=document.getElementById('pr-type').value,n=document.getElementById('pr-name').value.trim()||'صديقي',q=document.getElementById('pr-q').value.trim()||'هل تعترف إني أذكى منك؟ 😎',m=document.getElementById('pr-msg').value.trim()||'تعيش وتاكل غيرها 😂'; document.getElementById('pr-link').innerText=location.origin+location.pathname+'?p='+encObj({t:t,n:n,q:q,m:m}); document.getElementById('pr-res').style.display='block'; }
+function revealOv(title,msg,color){ document.body.style.transform='none'; document.getElementById('ov-stage').style.display='none'; document.getElementById('ov-title').innerText=title; document.getElementById('ov-msg').innerText=msg; document.getElementById('ov-reveal').style.borderColor=color||'#ef4444'; document.getElementById('ov-reveal').style.display='block'; }
+function moveRunBtn(){ let b=document.getElementById('run-btn'); if(b){b.style.position='fixed';b.style.left=Math.floor(Math.random()*65+10)+'%';b.style.top=Math.floor(Math.random()*65+15)+'%';} }
+const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت؟","لو معك مليون دولار هلا شو بتعمل؟","شو أكتر سر مخبيه عن أهلك؟"];
+const dares=["اتصل على آخر رقم وقول له: جهز الشاي وسكّر!","خلي اللي جنبك يكتب حالة واتساب من حسابك!","اعمل 20 ضغط قدام الكل هلا!","افتح آخر صورة بموبايلك وورجيها للكل!","تحدى أقوى واحد بالجلسة بمكاسرة أيدي!"];
+let uT=new Array(),uD=new Array();
+function getChallenge(tp){ let l=tp==='truth'?truths:dares,u=tp==='truth'?uT:uD; if(u.length>=l.length)u.length=0; let av=l.map((_,i)=>i).filter(i=>!u.includes(i)); let pk=av[Math.floor(Math.random()*av.length)]; u.push(pk); document.getElementById('td-type').innerText=(tp==='truth'?'🗣️ صراحة':'⚡ تحدي')+` (${u.length}/${l.length}):`; document.getElementById('td-text').innerText=l[pk]; document.getElementById('td-res').style.display='block'; }
+function spinWheel(){ let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x); if(r.length<2)return alert('اكتب اسمين!'); document.getElementById('wheel-res').style.display='block'; let w=document.getElementById('winner-name'),c=0; let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80); }
+let board=new Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
+function renderXO(){ const b=document.getElementById('xo-board'); b.innerHTML=''; board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);}); }
+function playXO(i){ if(!activeGame||board[i])return; board[i]=turn; renderXO(); const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; if(wins.some(w=>w.every(idx=>board[idx]===turn))){document.getElementById('xo-status').innerText=`🏆 فاز ${turn}`;activeGame=false;if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;} if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;} turn=turn==='X'?'O':'X'; document.getElementById('xo-turn').innerText=turn; }
+function resetXO(){ board=new Array(9).fill(''); activeGame=true; turn='X'; document.getElementById('xo-status').innerText=''; renderXO(); } renderXO();
+let rtState="idle",rtStart=0,rtTimeout=null;
+function handleRtClick(){ const box=document.getElementById("rt-box"); if(rtState==="idle"){rtState="waiting";box.style.background="#f59e0b";box.innerText="انتظر الأخضر...";rtTimeout=setTimeout(()=>{rtState="ready";rtStart=Date.now();box.style.background="#10b981";box.innerText="اضغط الآن!! ⚡";},Math.floor(Math.random()*2500)+1200);} else if(rtState==="waiting"){clearTimeout(rtTimeout);rtState="idle";box.style.background="#ef4444";box.innerText="مبكراً! حاول مجدداً";} else if(rtState==="ready"){let diff=Date.now()-rtStart;rtState="idle";box.style.background="#3b82f6";box.innerText=`سرعتك: ${diff} ms!`;if(window.saveRtScore)window.saveRtScore(diff);} }
+function makeCrushLink(){ let me=document.getElementById('cr-me').value.replace('@','').trim().toLowerCase(),tg=document.getElementById('cr-target').value.replace('@','').trim().toLowerCase(),hint=document.getElementById('cr-hint').value.trim()||'شخص قريب منك 😉'; if(!me||!tg)return alert('أدخل اليوزرات!'); document.getElementById('cr-link').innerText=location.origin+location.pathname+'?c='+encObj({m:me,t:tg,h:hint}); document.getElementById('cr-res').style.display='block'; }
+function verifyCrush(meEnc,hint){ let g=document.getElementById('cr-guess').value.replace('@','').trim().toLowerCase(); if(g===meEnc)revealOv('🎉 تطابق!','الشخص المعجب بك هو (@'+meEnc+')! ❤️','#10b981'); else alert('❌ ليس هو! تلميح: '+hint); }
+function calcLove(){ let n1=document.getElementById('lv-1').value.trim(),n2=document.getElementById('lv-2').value.trim(); if(!n1||!n2)return; let c=(n1+n2).toLowerCase(),s=0; for(let i=0;i<c.length;i++)s+=c.charCodeAt(i)*(i+1); let p=(s%51)+50; document.getElementById('lv-pct').innerText=p+'%'; document.getElementById('lv-msg').innerText=p>=85?'توافق أسطوري 💍❤️':'انسجام جميل جداً 😍✨'; document.getElementById('lv-res').style.display='block'; }
+(function handleLinks(){
+  let params=new URLSearchParams(location.search),scr=document.getElementById('overlay-screen'),stg=document.getElementById('ov-stage');
+  if(params.get('p')){
+    try{
+      let o=decObj(params.get('p')); scr.style.display='flex';
+      if(o.t==='hack'){ scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.whiteSpace='pre-line';let lines=['> Connecting to ['+o.n+']...','> Reading Chats... [100%]','⚠️ SYSTEM COMPROMISED!'];let i=0,iv=setInterval(()=>{if(i<lines.length){stg.innerText+=lines[i]+'\n\n';i++;}else{clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),1400);}},800); }
+      else if(o.t==='run'){ window.prMsg='كنت متأكد! 😂\n'+o.m; stg.innerHTML=`<h2>يا ${o.n}.. جاوب بصراحة 👇</h2><p style="font-size:1.3rem;color:#60a5fa;margin:20px 0;">${o.q}</p><button class="btn btn-green" onclick="revealOv('😂 مقلب!',window.prMsg)">نعم أكيد 😍</button> <button id="run-btn" class="btn btn-red" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا ❌</button>`; }
+      else if(o.t==='flip'){ document.body.style.transform='rotate(180deg)'; stg.innerHTML=`<h1>🙃</h1><h2>تم قلب شاشتك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
+      else if(o.t==='bat'){ scr.style.background='#1a0505';let sec=5; stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2>تحذير حرج يا ${o.n}! إغلاق خلال <span id="b-sec">5</span> ثوانٍ...</h2>`; let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900); }
+      else if(o.t==='crack'){ scr.style.background='#000'; stg.innerHTML=`<h1 style="font-size:4rem;">💥</h1><h2 style="color:#ef4444;">انكسرت شاشة هاتفك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
+      else if(o.t==='virus'){ scr.style.background='#220404';let pct=0; stg.innerHTML=`<h1 style="font-size:3.5rem;">🚨</h1><h2>تشفير ملفات ${o.n}... <span id="v-txt">0%</span></h2>`; let iv=setInterval(()=>{pct+=25;let tx=document.getElementById('v-txt');if(tx)tx.innerText=pct+'%';if(pct>=100){clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),700);}},700); }
+    }catch(e){}
+  } else if(params.get('c')){
+    try{ let o=decObj(params.get('c')); scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #ec4899;padding:25px;border-radius:20px;"><h1>💘</h1><h2>في شخص معجب فيك سراً!</h2><p style="margin:12px 0;">تلميح: <strong>"${o.h}"</strong></p><input type="text" id="cr-guess" placeholder="اكتب يوزر الشخص الذي تحبه..."><button class="btn btn-pink" style="width:100%;" onclick="verifyCrush('${o.m}','${o.h}')">كشف التطابق 🔍</button></div>`; }catch(e){}
+  } else if(params.get('to')){
+    let toUid=params.get('to'),uName=params.get('uname')||'صديقك'; scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1>📩</h1><h2>أرسل رسالة مجهولة إلى (${uName})</h2><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية..."></textarea><button class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال 🕵️</button></div>`;
+  }
+})();
+window.shareSite = () => {
+  let u = location.origin + location.pathname;
+  if (navigator.share) { navigator.share({ title: "موقع أحمد المجاني 100%", text: "جرب هذا الموقع فيه 15 لعبة وأداة مجانية (مافيا، برا السالفة، صارحني، ومقالب)! 🔥", url: u }); }
+  else { navigator.clipboard.writeText(u); alert("تم نسخ رابط الموقع! شاركه الآن مع أصحابك 🚀"); }
+};
+function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
+</script>
+</body>
+</html>// 20. إزالة الموسيقى من الفيديو داخل المتصفح مباشرة
 window.processVideoRemover = async () => {
-  const fileIn = document.getElementById("vv-file");
-  const file = fileIn.files[0];
+  const file = document.getElementById("vv-file").files[0];
   if (!file) return alert("يرجى اختيار ملف فيديو أولاً!");
-
-  const btn = document.getElementById("vv-btn");
-  const pBox = document.getElementById("vv-prog-box");
-  const rBox = document.getElementById("vv-res-box");
-  const bar = document.getElementById("vv-bar");
-  const status = document.getElementById("vv-status");
-  const eta = document.getElementById("vv-eta");
-
-  btn.disabled = true; btn.innerText = "⏳ جاري معالجة الفيديو...";
-  pBox.style.display = "block"; rBox.style.display = "none";
-
-  let pct = 8, remSec = 25;
-  bar.style.width = "8%";
-  let timer = setInterval(() => {
-    if (pct < 95) pct += 4;
-    if (remSec > 1) remSec--;
-    bar.style.width = pct + "%";
-    eta.innerText = `التقدم: ${pct}%  |  الوقت المتبقي التقريبي: ${remSec} ثانية`;
-    if (pct > 30) status.innerText = "🎬 الذكاء الاصطناعي يعزل الموسيقى ويدمج الصوت الصافي...";
-  }, 800);
+  const btn = document.getElementById("vv-btn"), pBox = document.getElementById("vv-prog-box"), rBox = document.getElementById("vv-res-box"), bar = document.getElementById("vv-bar"), status = document.getElementById("vv-status"), eta = document.getElementById("vv-eta");
+  btn.disabled = true; pBox.style.display = "block"; rBox.style.display = "none";
+  bar.style.width = "30%"; status.innerText = "🎬 جاري تنظيف صوت الفيديو وإزالة الموسيقى..."; eta.innerText = "يرجى الانتظار حتى ينتهي تشغيل المقطع...";
 
   try {
-    const baseUrl = "https://ahmad1058483-ahmad-vocal." + "hf.space";
-    const fd = new FormData();
-    fd.append("files", file);
-    const upRes = await fetch(baseUrl + "/gradio_api/upload", { method: "POST", body: fd });
-    if (!upRes.ok) throw new Error("فشل رفع الفيديو إلى السيرفر");
-    const upData = await upRes.json();
-    const serverPath = upData[0];
+    const vid = document.createElement("video");
+    vid.src = URL.createObjectURL(file);
+    vid.muted = false; vid.playsInline = true;
+    await new Promise(r => { vid.onloadedmetadata = r; });
 
-    const payload = JSON.stringify({ data: [{ video: { path: serverPath, orig_name: file.name, meta: { _type: "gradio.FileData" } } }] });
-    const ep = "/gradio_api/call/remove_video_music";
-    const callRes = await fetch(baseUrl + ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload });
-    if (!callRes.ok) throw new Error("خطأ في معالجة الفيديو (" + callRes.status + ")");
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaElementSource(vid);
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 240;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
+    const dest = ctx.createMediaStreamDestination();
+    src.connect(hp); hp.connect(lp); lp.connect(dest);
 
-    const callData = await callRes.json();
-    const streamRes = await fetch(baseUrl + ep + "/" + callData.event_id);
-    const streamTxt = await streamRes.text();
-    let resultUrl = null;
-    for (const line of streamTxt.split("\n")) {
-      if (line.startsWith("data:")) {
-        try {
-          let parsed = JSON.parse(line.slice(5).trim());
-          if (Array.isArray(parsed) && parsed[0]) {
-            let vidObj = parsed[0].video || parsed[0];
-            resultUrl = vidObj.url || (baseUrl + "/gradio_api/file=" + vidObj.path);
-          }
-        } catch (err) {}
+    const vStream = vid.captureStream ? vid.captureStream() : vid.mozCaptureStream();
+    const combined = new MediaStream([...vStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    const rec = new MediaRecorder(combined);
+    const chunks = new Array();
+    rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+    const done = new Promise(r => { rec.onstop = r; });
+    rec.start(); vid.play();
+
+    let iv = setInterval(() => {
+      if (vid.duration) {
+        let p = Math.min(99, Math.round((vid.currentTime / vid.duration) * 100));
+        bar.style.width = p + "%";
+        eta.innerText = `التقدم: ${p}% | المتبقي: ${Math.max(0, Math.ceil(vid.duration - vid.currentTime))} ثانية`;
       }
-    }
+    }, 300);
 
-    clearInterval(timer);
-    if (!resultUrl) throw new Error("لم تكتمل معالجة الفيديو، جرّب مقطعاً أقصر.");
+    vid.onended = () => { clearInterval(iv); rec.stop(); ctx.close(); };
+    await done;
 
-    bar.style.width = "100%";
-    status.innerText = "✅ تم إزالة الموسيقى من الفيديو!";
-    eta.innerText = "100% مكتمل";
-
+    const outBlob = new Blob(chunks, { type: "video/webm" });
+    const outUrl = URL.createObjectURL(outBlob);
     let dotIdx = file.name.lastIndexOf(".");
     let baseName = dotIdx !== -1 ? file.name.substring(0, dotIdx) : file.name;
-    let finalName = `${baseName} 🎵❌.mp4`;
+    let finalName = `${baseName} 🎵❌.webm`;
 
-    const vidEl = document.getElementById("vv-video");
+    document.getElementById("vv-video").src = outUrl;
     const dlBtn = document.getElementById("vv-dl");
-    vidEl.src = resultUrl;
-    dlBtn.href = resultUrl;
-    dlBtn.download = finalName;
-    dlBtn.innerText = `⬇️ تحميل (${finalName})`;
+    dlBtn.href = outUrl; dlBtn.download = finalName; dlBtn.innerText = `⬇️ تحميل (${finalName})`;
 
-    pBox.style.display = "none";
-    rBox.style.display = "block";
+    pBox.style.display = "none"; rBox.style.display = "block";
   } catch (e) {
-    clearInterval(timer);
-    pBox.style.display = "none";
-    alert("⚠️ تنبيه: " + e.message);
+    pBox.style.display = "none"; alert("⚠️ تعذر معالجة الفيديو على هذا المتصفح: " + e.message);
   }
-  btn.disabled = false; btn.innerText = "🚀 ابدأ تنظيف الفيديو من الموسيقى";
+  btn.disabled = false;
 };
 
 window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
