@@ -691,13 +691,8 @@ window.processVocalRemover = async () => {
     const dlBtn = document.getElementById("vc-dl");
     audioEl.src = resultUrl;
 
-    try {
-      const blobRes = await fetch(resultUrl);
-      const blob = await blobRes.blob();
-      dlBtn.href = URL.createObjectURL(blob);
-    } catch (err) {
-      dlBtn.href = resultUrl;
-    }
+    dlBtn.href = resultUrl;
+    dlBtn.target = "_blank";
     dlBtn.download = finalName;
     dlBtn.innerText = `⬇️ تحميل (${finalName})`;
 
