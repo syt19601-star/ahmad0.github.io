@@ -73,22 +73,31 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
   <h1 class="hero-title">مرحباً بك في موقع أحمد المجاني 100%</h1>
   <p class="hero-sub">اختر القسم الذي يناسبك واستمتع بأقوى الأدوات والألعاب والرسائل السرية مجاناً</p>
   <button class="btn btn-green" style="margin-bottom:25px;padding:10px 22px;" onclick="shareSite()">📤 شارك الموقع مع أصحابك</button>
+  <div style="max-width:600px;margin:0 auto 20px;">
+    <input type="text" id="home-search" placeholder="🔍 ابحث عن لعبة أو أداة (مثال: مافيا، زخرفة، صارحني)..." oninput="filterHomeCards()" style="margin-bottom:10px;text-align:center;">
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+      <button class="tab active" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('all',this)">✨ الكل (15)</button>
+      <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('online',this)">🎮 ألعاب أونلاين</button>
+      <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('social',this)">💬 تواصل ومقالب</button>
+      <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('tools',this)">🛠️ أدوات ذكية</button>
+    </div>
+  </div>
   <div class="menu-grid">
-    <div class="menu-card" onclick="openSection('sec-tools')"><span class="ico">🛠️</span><h3>1. صندوق الأدوات الذكية</h3><p>زخرفة الأسماء، حاسبة المعدل، تقسيم الفاتورة، واتساب، QR، كلمات مرور، وعداد النصوص.</p></div>
-    <div class="menu-card" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>6 مقالب مصلّحة، صراحة وتحدي، قرعة الأصحاب، X-O، واختبار سرعة ردة الفعل.</p></div>
-    <div class="menu-card" onclick="openSection('sec-crush')"><span class="ico">💘</span><h3>3. رادار الإعجاب السري</h3><p>اكتب يوزر الإنستا لمن تحب وأنشئ رابط تطابق سري لا يكشف اسمك إلا إذا بادلك الشعور!</p></div>
-    <div class="menu-card" onclick="openSection('sec-love')"><span class="ico">❤️</span><h3>4. مقياس الحب والتوافق</h3><p>اكتب اسمين واكتشف نسبة الحب والانسجام بينهما مع تحليل طريف لثنائيكما.</p></div>
-    <div class="menu-card" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك بسرية.</p></div>
-    <div class="menu-card" onclick="openSection('sec-chat')"><span class="ico">💬</span><h3>6. غرفة الدردشة الحية</h3><p>تحدث مباشرة مع زوار الموقع مع ميزة الرد، التفاعلات، والاسم المستعار!</p></div>
-    <div class="menu-card" onclick="openSection('sec-poll')"><span class="ico">🗳️</span><h3>7. مستشار القرارات (تصويت)</h3><p>محتار بين خيارين أو أكثر؟ انشر استطلاعك ودع الناس تصوّت لمساعدتك في القرار!</p></div>
-    <div class="menu-card" onclick="openSection('sec-confess')"><span class="ico">📢</span><h3>8. حائط الاعترافات العامة</h3><p>اكتب اعترافك أو فضفضتك للجميع بدون ظهور اسمك وتفاعل مع اعترافات الآخرين!</p></div>
-    <div class="menu-card" onclick="openSection('sec-ideas')"><span class="ico">💡</span><h3>9. بنك الأفكار والمقترحات</h3><p>اقترح ميزات جديدة للموقع أو أفكار مشاريع وصوّت للأفكار الأفضل!</p></div>
-    <div class="menu-card" onclick="openSection('sec-mafia')" style="border-color:#ef4444;"><span class="ico">🕵️</span><h3>10. لعبة المافيا أونلاين</h3><p>أنشئ غرفة مع أصحابك! توزيع أدوار سري وشات ذكي للنهار والليل وتصويت حي!</p></div>
-    <div class="menu-card" onclick="openSection('sec-spy')" style="border-color:#f59e0b;"><span class="ico">🕵️‍♂️</span><h3>11. لعبة برا السالفة أونلاين</h3><p>اختر الفئة واكتشف مين الشخص اللي برا السالفة من خلال الأسئلة والتصويت!</p></div>
-    <div class="menu-card" onclick="openSection('sec-draw')" style="border-color:#ec4899;"><span class="ico">🎨</span><h3>12. لعبة ارسم وخمّن</h3><p>ارسم الكلمة السرية بإصبعك وخلي أصحابك يخمنوها لحظة بلحظة ويكسبوا النقاط!</p></div>
-    <div class="menu-card" onclick="openSection('sec-bomb')" style="border-color:#ef4444;"><span class="ico">💣</span><h3>13. القنبلة الموقوتة أونلاين</h3><p>اكتب كلمة صحيحة قبل ما تنفجر القنبلة بيدك وتنتقل لصاحبك!</p></div>
-    <div class="menu-card" onclick="openSection('sec-court')" style="border-color:#8b5cf6;"><span class="ico">⚖️</span><h3>14. محكمة الأصحاب</h3><p>اعرض موقفك أو خلافك ودع أعضاء الموقع يحكمون: معك حق أم مخطئ!</p></div>
-    <div class="menu-card" onclick="openSection('sec-ship')" style="border-color:#3b82f6;"><span class="ico">🚢</span><h3>15. معركة السفن (1v1)</h3><p>اخفِ سفنك على الشبكة وأطلق القذائف لتدمير أسطول صديقك أونلاين!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-tools')"><span class="ico">🛠️</span><h3>1. صندوق الأدوات الذكية</h3><p>زخرفة الأسماء، حاسبة المعدل، تقسيم الفاتورة، واتساب، QR، كلمات مرور، وعداد النصوص.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>6 مقالب مصلّحة، صراحة وتحدي، قرعة الأصحاب، X-O، واختبار سرعة ردة الفعل.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-crush')"><span class="ico">💘</span><h3>3. رادار الإعجاب السري</h3><p>اكتب يوزر الإنستا لمن تحب وأنشئ رابط تطابق سري لا يكشف اسمك إلا إذا بادلك الشعور!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-love')"><span class="ico">❤️</span><h3>4. مقياس الحب والتوافق</h3><p>اكتب اسمين واكتشف نسبة الحب والانسجام بينهما مع تحليل طريف لثنائيكما.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك بسرية.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-chat')"><span class="ico">💬</span><h3>6. غرفة الدردشة الحية</h3><p>تحدث مباشرة مع زوار الموقع مع ميزة الرد، التفاعلات، والاسم المستعار!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-poll')"><span class="ico">🗳️</span><h3>7. مستشار القرارات (تصويت)</h3><p>محتار بين خيارين أو أكثر؟ انشر استطلاعك ودع الناس تصوّت لمساعدتك في القرار!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-confess')"><span class="ico">📢</span><h3>8. حائط الاعترافات العامة</h3><p>اكتب اعترافك أو فضفضتك للجميع بدون ظهور اسمك وتفاعل مع اعترافات الآخرين!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-ideas')"><span class="ico">💡</span><h3>9. بنك الأفكار والمقترحات</h3><p>اقترح ميزات جديدة للموقع أو أفكار مشاريع وصوّت للأفكار الأفضل!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-mafia')" style="border-color:#ef4444;"><span class="ico">🕵️</span><h3>10. لعبة المافيا أونلاين</h3><p>أنشئ غرفة مع أصحابك! توزيع أدوار سري وشات ذكي للنهار والليل وتصويت حي!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-spy')" style="border-color:#f59e0b;"><span class="ico">🕵️‍♂️</span><h3>11. لعبة برا السالفة أونلاين</h3><p>اختر الفئة واكتشف مين الشخص اللي برا السالفة من خلال الأسئلة والتصويت!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-draw')" style="border-color:#ec4899;"><span class="ico">🎨</span><h3>12. لعبة ارسم وخمّن</h3><p>ارسم الكلمة السرية بإصبعك وخلي أصحابك يخمنوها لحظة بلحظة ويكسبوا النقاط!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-bomb')" style="border-color:#ef4444;"><span class="ico">💣</span><h3>13. القنبلة الموقوتة أونلاين</h3><p>اكتب كلمة صحيحة قبل ما تنفجر القنبلة بيدك وتنتقل لصاحبك!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-court')" style="border-color:#8b5cf6;"><span class="ico">⚖️</span><h3>14. محكمة الأصحاب</h3><p>اعرض موقفك أو خلافك ودع أعضاء الموقع يحكمون: معك حق أم مخطئ!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-ship')" style="border-color:#3b82f6;"><span class="ico">🚢</span><h3>15. معركة السفن (1v1)</h3><p>اخفِ سفنك على الشبكة وأطلق القذائف لتدمير أسطول صديقك أونلاين!</p></div>
   </div>
 </div>
 <div id="sec-tools" class="sec-view">
@@ -421,6 +430,7 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <div id="admin-ads-list"><p style="color:#9ca3af;text-align:center;">جاري تحميل الطلبات...</p></div>
   </div>
 </div>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:18px;left:18px;background:var(--primary);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:45;">⬆️</button>
 <footer>جميع الحقوق محفوظة © 2026 | موقع أحمد المجاني 100%</footer>
 <script type="module">
 const cdn = 'https://www.gstatic.' + 'com/firebasejs/10.12.0/';
@@ -468,6 +478,7 @@ window.submitShamAd = async () => {
   let n = document.getElementById("sh-ad-name").value.trim();
   let t = document.getElementById("sh-ad-text").value.trim();
   let c = document.getElementById("sh-ad-contact").value.trim();
+  let c = document.getElementById("sh-ad-contact").value.trim();
   let tx = document.getElementById("sh-ad-tx").value.trim();
   let f = document.getElementById("sh-ad-img").files[0];
   if (!n || !t || !c || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
@@ -476,7 +487,7 @@ window.submitShamAd = async () => {
   try {
     let imgData = await window.compressReceipt(f);
     await addDoc(collection(db, "sham_ads"), { name: n, adText: t, contact: c, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
-    document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
+    document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
     document.getElementById("sham-modal").style.display = "none";
     alert("✅ تم إرسال إعلانك وصورة الوصل للمراجعة! سيتم تفعيله فور التحقق من التحويل.");
   } catch (e) { alert("حدث خطأ: " + e.message); }
@@ -491,7 +502,7 @@ window.openAdminModal = async () => {
   let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
   box.innerHTML = arr.map(a => `<div style="background:var(--bg);border:1px solid ${a.active?"#10b981":"#374151"};border-radius:12px;padding:12px;margin-bottom:12px;">
     <div style="display:flex;justify-content:space-between;"><strong style="color:#60a5fa;">${a.name}</strong><span style="font-size:0.75rem;color:#fbbf24;">رقم العملية: ${a.txId}</span></div>
-    <p style="margin:6px 0;font-size:0.9rem;">${a.adText}</p><p style="font-size:0.82rem;color:#34d399;margin-bottom:6px;">📲 للتواصل: ${a.contact || "غير محدد"}</p>
+    <p style="margin:6px 0;font-size:0.9rem;">${a.adText}</p><p style="font-size:0.82rem;color:#34d399;margin-bottom:6px;">📲 التواصل: ${a.contact || "غير محدد"}</p><p style="font-size:0.82rem;color:#34d399;margin-bottom:6px;">📲 للتواصل: ${a.contact || "غير محدد"}</p>
     ${a.receipt ? `<img src="${a.receipt}" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin:8px 0;background:#000;">` : ""}
     <div style="display:flex;gap:8px;">
       <button class="btn btn-green" style="flex:1;padding:6px;" onclick="activateShamAd('${a.id}')">${a.active?"✅ مفعّل حالياً":"تفعيل الإعلان 🚀"}</button>
@@ -701,19 +712,32 @@ const drawPool = [
 window.createDrawRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"draw_rooms",c),{code:c,host:currentUser.uid,phase:"lobby",players:[{uid:currentUser.uid,name:window.getNick(),score:0}],drawerUid:"",word:"",imgData:"",guesses:new Array()}); listenDraw(c); };
 window.joinDrawRoom = async () => { if(!currentUser)return; let c=document.getElementById("dr-code-in").value.trim(),r=doc(db,"draw_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===currentUser.uid)) await updateDoc(r,{players:[...d.players,{uid:currentUser.uid,name:window.getNick(),score:0}]}); listenDraw(c); };
 function listenDraw(c){ curDrawCode=c; document.getElementById("dr-lobby").style.display="none"; document.getElementById("dr-room-view").style.display="block"; if(drawUnsub)drawUnsub(); drawUnsub=onSnapshot(doc(db,"draw_rooms",c),(s)=>{ if(s.exists()) renderDraw(s.data()); }); }
+let drPenColor = "#000000";
+window.setDrCol = (c) => { drPenColor = c; };
+
 function renderDraw(room){
   const rv=document.getElementById("dr-room-view"), isHost=currentUser&&room.host===currentUser.uid, isDr=currentUser&&room.drawerUid===currentUser.uid;
-  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة الرسم:</p><h1 style="font-size:2.6rem;color:#ec4899;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-pink" onclick="nextDrawRound()">ابدأ الجولة 🎨</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة الرسم:</p><h1 style="font-size:2.6rem;color:#ec4899;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>`${p.name} (${p.score||0}⭐)`).join(" • ")}</p>${isHost?`<button class="btn btn-pink" onclick="nextDrawRound()">ابدأ الجولة 🎨</button>`:`<p>بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  let scBar = `<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">${room.players.map(p=>`<span style="background:#1f2937;padding:4px 9px;border-radius:10px;font-size:0.8rem;">${p.name}: <strong style="color:#34d399;">${p.score||0}⭐</strong></span>`).join("")}</div>`;
   if(isDr){
-    if(!document.getElementById("dr-canvas")){ rv.innerHTML=`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="color:#fbbf24;margin-bottom:8px;">ارسم كلمة: <strong>${room.word}</strong></p><canvas id="dr-canvas" width="270" height="220" style="background:#fff;border-radius:12px;touch-action:none;"></canvas><div style="margin-top:8px;"><button class="btn btn-orange" onclick="clearDr()">مسح 🗑️</button> ${isHost?`<button class="btn btn-purple" onclick="nextDrawRound()">التالي ⏭️</button>`:""}</div></div>`; initDr(); }
+    if(!document.getElementById("dr-canvas")){
+      rv.innerHTML=scBar+`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="color:#fbbf24;margin-bottom:8px;">ارسم كلمة: <strong style="font-size:1.3rem;">${room.word}</strong></p><canvas id="dr-canvas" width="270" height="220" style="background:#fff;border-radius:12px;touch-action:none;"></canvas><div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap;"><button class="btn" style="background:#000;padding:6px 10px;" onclick="setDrCol('#000000')">⚫</button><button class="btn" style="background:#ef4444;padding:6px 10px;" onclick="setDrCol('#ef4444')">🔴</button><button class="btn" style="background:#3b82f6;padding:6px 10px;" onclick="setDrCol('#3b82f6')">🔵</button><button class="btn" style="background:#10b981;padding:6px 10px;" onclick="setDrCol('#10b981')">🟢</button><button class="btn btn-orange" style="padding:6px 10px;" onclick="clearDr()">مسح 🗑️</button></div>${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>`:""}</div>`;
+      initDr();
+    }
   } else {
-    rv.innerHTML=`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="margin-bottom:8px;">خمّن الرسمة:</p><img src="${room.imgData||""}" style="width:270px;height:220px;background:#fff;border-radius:12px;"><div style="display:flex;gap:8px;margin-top:10px;"><input type="text" id="dr-guess-in" placeholder="تخمينك..." style="margin:0;"><button class="btn btn-green" onclick="submitDrGuess()">تخمين</button></div><div style="margin-top:8px;">${(room.guesses||new Array()).slice(-4).map(g=>`<p style="font-size:0.85rem;"><strong>${g.s}:</strong> ${g.t}</p>`).join("")}</div>${isHost?`<button class="btn btn-purple" style="margin-top:8px;" onclick="nextDrawRound()">التالي ⏭️</button>`:""}</div>`;
+    rv.innerHTML=scBar+`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="margin-bottom:8px;">خمّن الرسمة:</p><img src="${room.imgData||""}" style="width:270px;height:220px;background:#fff;border-radius:12px;"><div style="display:flex;gap:8px;margin-top:10px;"><input type="text" id="dr-guess-in" placeholder="تخمينك..." style="margin:0;" onkeypress="if(event.key==='Enter') submitDrGuess()"><button class="btn btn-green" onclick="submitDrGuess()">تخمين</button></div><div style="margin-top:8px;">${(room.guesses||new Array()).slice(-4).map(g=>`<p style="font-size:0.85rem;color:${g.ok?"#34d399":"#cbd5e1"};"><strong>${g.s}:</strong> ${g.t}</p>`).join("")}</div>${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>`:""}</div>`;
   }
 }
 window.clearDr = () => { const c=document.getElementById("dr-canvas"); if(c){c.getContext("2d").clearRect(0,0,c.width,c.height); updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:""});} };
-function initDr(){ const c=document.getElementById("dr-canvas"),ctx=c.getContext("2d"); ctx.lineWidth=4; ctx.lineCap="round"; let dr=false,tm=null; const pos=e=>{let r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}; const st=e=>{dr=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}; const mv=e=>{if(!dr)return;e.preventDefault();let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();clearTimeout(tm);tm=setTimeout(()=>updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)}),400);}; const en=()=>{dr=false;updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)});}; c.addEventListener("mousedown",st);c.addEventListener("mousemove",mv);c.addEventListener("mouseup",en);c.addEventListener("touchstart",st);c.addEventListener("touchmove",mv);c.addEventListener("touchend",en); }
+function initDr(){ const c=document.getElementById("dr-canvas"),ctx=c.getContext("2d"); ctx.lineWidth=4; ctx.lineCap="round"; let dr=false,tm=null; const pos=e=>{let r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}; const st=e=>{dr=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}; const mv=e=>{if(!dr)return;e.preventDefault();let p=pos(e);ctx.strokeStyle=drPenColor;ctx.lineTo(p.x,p.y);ctx.stroke();clearTimeout(tm);tm=setTimeout(()=>updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)}),400);}; const en=()=>{dr=false;updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)});}; c.addEventListener("mousedown",st);c.addEventListener("mousemove",mv);c.addEventListener("mouseup",en);c.addEventListener("touchstart",st);c.addEventListener("touchmove",mv);c.addEventListener("touchend",en); }
 window.nextDrawRound = async () => { const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r),d=s.data(); await updateDoc(r,{phase:"playing",drawerUid:d.players[Math.floor(Math.random()*d.players.length)].uid,word:drawPool[Math.floor(Math.random()*drawPool.length)],imgData:"",guesses:new Array()}); };
-window.submitDrGuess = async () => { const i=document.getElementById("dr-guess-in"),t=i.value.trim(); if(!t)return; i.value=""; const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r),d=s.data(),ok=t===d.word; if(ok)alert("🎉 صح! كسبت 10 نقاط!"); await updateDoc(r,{guesses:[...(d.guesses||new Array()),{s:window.getNick(),t:ok?"🎉 عرف الكلمة!":t}]}); };
+window.submitDrGuess = async () => {
+  const i=document.getElementById("dr-guess-in"),t=i.value.trim(); if(!t)return; i.value="";
+  const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r),d=s.data(),ok=t===d.word;
+  let pls=d.players;
+  if(ok){ pls=pls.map(p=>p.uid===currentUser.uid?{...p,score:(p.score||0)+10}:p); alert("🎉 إجابة صحيحة! أُضيفت 10 نقاط لرصيدك!"); }
+  await updateDoc(r,{players:pls,guesses:[...(d.guesses||new Array()),{s:window.getNick(),t:ok?"🎉 عرف الكلمة (+10 نقاط)!":t,ok:ok}]});
+};
 const bombLetters = ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ر", "ز", "س", "ش", "ص", "ط", "ع", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
 let lastBoomId = 0;
 
@@ -809,6 +833,21 @@ window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess();
 let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
 function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
 function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+let curHomeCat = "all";
+window.setHomeCat = (cat, btn) => {
+  curHomeCat = cat;
+  btn.parentElement.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  window.filterHomeCards();
+};
+window.filterHomeCards = () => {
+  let q = (document.getElementById("home-search").value || "").trim().toLowerCase();
+  document.querySelectorAll(".menu-card").forEach(card => {
+    let matchCat = curHomeCat === "all" || card.getAttribute("data-cat") === curHomeCat;
+    let matchTxt = !q || card.innerText.toLowerCase().includes(q);
+    card.style.display = (matchCat && matchTxt) ? "block" : "none";
+  });
+};
 window.goHome = () => { document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById('home-view').style.display='block'; document.getElementById('home-btn').style.display='none'; };
 window.openSection = (id) => { document.getElementById('home-view').style.display='none'; document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); let el=document.getElementById(id); if(el)el.style.display='block'; document.getElementById('home-btn').style.display='inline-block'; };
 window.openTab = (secId,tabId,el) => { let sec=document.getElementById(secId); sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active')); sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.getElementById(tabId).classList.add('active'); el.classList.add('active'); };
