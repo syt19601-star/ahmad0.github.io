@@ -685,7 +685,7 @@ window.processVocalRemover = async () => {
 
     let dotIdx = file.name.lastIndexOf(".");
     let baseName = dotIdx !== -1 ? file.name.substring(0, dotIdx) : file.name;
-    let finalName = `${baseName} 🎵❌.wav`;
+    let finalName = `${baseName} 🎵❌.mp3`;
 
     const audioEl = document.getElementById("vc-audio");
     const dlBtn = document.getElementById("vc-dl");
