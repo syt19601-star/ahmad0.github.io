@@ -56,11 +56,7 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
 body.light-mode { --bg:#f3f4f6; --card:#ffffff; --border:#d1d5db; --text:#111827; --muted:#4b5563; }
 body.light-mode input, body.light-mode textarea, body.light-mode select { color:#111827; }
 </style>
-<script>
-window.onerror = function(msg, url, line) {
-  alert("⚠️ خطأ برمجي في السطر (" + line + "):\n" + msg);
-};
-</script>
+
 <style>
 html, body { max-width: 100% !important; overflow-x: hidden !important; position: relative !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 header, #home-view, .sec-view, #ad-container, footer { max-width: 100vw !important; box-sizing: border-box !important; }
@@ -1133,7 +1129,7 @@ window.loadCapsules = async () => {
 window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); },1200); });
 </script>
 <script>
-let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
+var sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
 function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
 function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
 let curHomeCat = "all";
@@ -1212,7 +1208,7 @@ function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerTe
 </body>
 </html>
 <script>
-let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
+var sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
 function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
 function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
 let curHomeCat = "all";
