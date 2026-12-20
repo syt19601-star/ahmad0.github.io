@@ -881,6 +881,7 @@ window.cfShip = async () => { if(mySetupShips.length!==4)return alert("اختر 
 window.frShip = async (i) => { const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,h=amP1?[...d.h1,i]:[...d.h2,i],opp=amP1?d.s2:d.s1,u=amP1?{h1:h,turn:d.p2}:{h2:h,turn:d.p1}; if(opp.filter(p=>h.includes(p)).length===4){u.phase="ended";u.winner=amP1?d.p1Name:d.p2Name;} await updateDoc(r,u); };
 
 
+
 // 16. تحدي المعلومات السريع
 const quizBank = [
   { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], ans: 1 },
@@ -895,6 +896,7 @@ const quizBank = [
   { q: "ما هي اللغة الرسمية في البرازيل؟", opts: ["الإسبانية", "البرتغالية", "الإنجليزية", "الفرنسية"], ans: 1 }
 ];
 let qzList = new Array(), qzIdx = 0, qzScore = 0, qzTick = null;
+
 
 window.startQuiz = () => {
   qzList = [...quizBank].sort(() => Math.random() - 0.5).slice(0, 7);
@@ -944,7 +946,9 @@ window.loadQuizBoard = async () => {
 };
 
 
+
 // 17. لو خيروك بالنسب الحية
+
 window.postWyr = async () => {
   if (!currentUser) return;
   let a = document.getElementById("wyr-a").value.trim(), b = document.getElementById("wyr-b").value.trim();
@@ -984,7 +988,9 @@ window.voteWyr = async (id, ch) => {
   window.loadWyr();
 };
 
+
 // 18. كبسولة الزمن
+
 window.saveCapsule = async () => {
   if (!currentUser) return;
   let msg = document.getElementById("cap-msg").value.trim(), dt = document.getElementById("cap-date").value;
