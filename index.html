@@ -65,7 +65,7 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <button class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.8rem;position:relative;" onclick="showNotifs()">🔔<span id="notif-dot" style="display:none;position:absolute;top:2px;right:2px;width:7px;height:7px;background:#ef4444;border-radius:50%;"></span></button>
     <button id="admin-hdr-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;border-color:#f59e0b;color:#fbbf24;" onclick="openAdminModal()">👑 الإدارة</button>
     <button id="edit-nick-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;border-color:#60a5fa;color:#60a5fa;" onclick="openNickModal()">✏️ اسمي</button>
-    <button id="auth-hdr-btn" class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.78rem;border-color:#10b981;color:#10b981;" onclick="toggleAuthHdr()">🔵 دخول</button>
+    <button id="auth-hdr-btn" class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.78rem;border-color:#10b981;color:#10b981;" onclick="if(window.toggleAuthHdr){window.toggleAuthHdr();}else{alert('جاري الاتصال بالسيرفر، انتظر ثانية واضغط مجدداً...');}">🔵 دخول</button>
     <button id="home-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;" onclick="goHome()">🏠</button>
   </div>
 </header>
@@ -76,7 +76,7 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
   <div style="max-width:600px;margin:0 auto 20px;">
     <input type="text" id="home-search" placeholder="🔍 ابحث عن لعبة أو أداة (مثال: مافيا، زخرفة، صارحني)..." oninput="filterHomeCards()" style="margin-bottom:10px;text-align:center;">
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-      <button class="tab active" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('all',this)">✨ الكل (15)</button>
+      <button class="tab active" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('all',this)">✨ الكل (18)</button>
       <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('online',this)">🎮 ألعاب أونلاين</button>
       <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('social',this)">💬 تواصل ومقالب</button>
       <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('tools',this)">🛠️ أدوات ذكية</button>
@@ -98,6 +98,9 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <div class="menu-card" data-cat="online" onclick="openSection('sec-bomb')" style="border-color:#ef4444;"><span class="ico">💣</span><h3>13. القنبلة الموقوتة أونلاين</h3><p>اكتب كلمة صحيحة قبل ما تنفجر القنبلة بيدك وتنتقل لصاحبك!</p></div>
     <div class="menu-card" data-cat="social" onclick="openSection('sec-court')" style="border-color:#8b5cf6;"><span class="ico">⚖️</span><h3>14. محكمة الأصحاب</h3><p>اعرض موقفك أو خلافك ودع أعضاء الموقع يحكمون: معك حق أم مخطئ!</p></div>
     <div class="menu-card" data-cat="online" onclick="openSection('sec-ship')" style="border-color:#3b82f6;"><span class="ico">🚢</span><h3>15. معركة السفن (1v1)</h3><p>اخفِ سفنك على الشبكة وأطلق القذائف لتدمير أسطول صديقك أونلاين!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-quiz')" style="border-color:#10b981;"><span class="ico">🧠</span><h3>16. تحدي المعلومات السريع</h3><p>اختبر ذكاءك وسرعتك في 10 أسئلة متنوعة وتصدر لوحة شرف الموقع!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-wyr')" style="border-color:#f59e0b;"><span class="ico">🎲</span><h3>17. لو خيروك بالنسب الحية</h3><p>اختر بين أصعب المواقف وشاهد نسبة تصويت الأعضاء الحقيقية وأضف أسئلتك!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-capsule')" style="border-color:#8b5cf6;"><span class="ico">⏳</span><h3>18. كبسولة الزمن السرية</h3><p>اكتب رسالة للمستقبل وقفلها بتاريخ محدد؛ لن تفتح إلا في موعدها!</p></div>
   </div>
 </div>
 <div id="sec-tools" class="sec-view">
@@ -368,6 +371,56 @@ body.light-mode input, body.light-mode textarea, body.light-mode select { color:
     <div id="sh-room-view" style="display:none;"></div>
   </div>
 </div>
+<div id="sec-quiz" class="sec-view">
+  <div class="tool-box active">
+    <h2>🧠 تحدي المعلومات السريع</h2>
+    <p class="desc">أجب عن 7 أسئلة بأسرع وقت قبل انتهاء العداد وسجّل اسمك في لوحة المتصدرين!</p>
+    <div id="qz-start" style="text-align:center;">
+      <button class="btn btn-green" style="padding:12px 28px;font-size:1.05rem;" onclick="startQuiz()">ابدأ التحدي الآن 🚀</button>
+    </div>
+    <div id="qz-play" style="display:none;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;color:#fbbf24;">
+        <span id="qz-progress">السؤال 1/7</span>
+        <span>⏱️ <strong id="qz-timer">10</strong>s | النقاط: <strong id="qz-score">0</strong></span>
+      </div>
+      <div style="background:var(--bg);padding:18px;border-radius:14px;border:1px solid var(--border);margin-bottom:12px;">
+        <h3 id="qz-q" style="line-height:1.5;"></h3>
+      </div>
+      <div id="qz-opts" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <h3 style="margin:20px 0 10px;">🏆 أذكى 5 لاعبين في الموقع:</h3>
+    <div id="qz-board"></div>
+  </div>
+</div>
+
+<div id="sec-wyr" class="sec-view">
+  <div class="tool-box active">
+    <h2>🎲 تحدي لو خيروك (بالنسب الحية)</h2>
+    <p class="desc">صوّت على المواقف المحيّرة وشاهد رأي الأغلبية، أو أضف موقفاً من عندك!</p>
+    <div id="wyr-creator" style="display:none;background:var(--bg);padding:14px;border-radius:14px;border:1px solid var(--border);margin-bottom:16px;">
+      <input type="text" id="wyr-a" placeholder="الخيار الأول (مثال: تعيش بدون إنترنت سنة)">
+      <input type="text" id="wyr-b" placeholder="الخيار الثاني (مثال: تعيش بدون أكل مطاعم سنة)">
+      <button class="btn btn-orange" onclick="postWyr()">نشر لو خيروك 🎲</button>
+    </div>
+    <div id="wyr-feed"></div>
+  </div>
+</div>
+
+<div id="sec-capsule" class="sec-view">
+  <div class="tool-box active">
+    <h2>⏳ كبسولة الزمن (رسالة للمستقبل)</h2>
+    <p class="desc">اكتب رسالة لنفسك أو لصديقك واختر تاريخ فتحها؛ ستبقى مقفلة حتى يحين موعدها!</p>
+    <div id="cap-logged-out" style="text-align:center;padding:12px;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك لحفظ كبسولة زمنية</button></div>
+    <div id="cap-logged-in" style="display:none;">
+      <textarea id="cap-msg" rows="3" placeholder="اكتب رسالتك للمستقبل هنا..."></textarea>
+      <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:5px;">📅 تاريخ فتح الكبسولة:</label>
+      <input type="date" id="cap-date">
+      <button class="btn btn-purple" onclick="saveCapsule()">إغلاق وحفظ الكبسولة 🔒</button>
+      <h3 style="margin:18px 0 10px;">📦 كبسولاتك المحفوظة:</h3>
+      <div id="cap-list"></div>
+    </div>
+  </div>
+</div>
 <div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
   <div id="ov-stage" style="width:100%;max-width:480px;"></div>
   <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
@@ -536,7 +589,7 @@ window.loadActiveAd = async () => {
 };
 
 window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
-window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("خطأ: " + e.message); } };
+window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("تعذر فتح نافذة Google، تأكد من السماح بالنوافذ المنبثقة: " + e.message); } };
 window.logoutGoogle = () => signOut(auth);
 
 window.openNickModal = () => { if(!currentUser)return; document.getElementById("modal-nick-in").value = localStorage.getItem("ahmad_nick_" + currentUser.uid) || ""; document.getElementById("nick-modal").style.display = "flex"; };
@@ -572,7 +625,7 @@ onAuthStateChanged(auth, (user) => {
     show("dr-logged-out","none"); show("dr-lobby","block");
     show("bm-logged-out","none"); show("bm-lobby","block");
     show("ct-creator","block");
-    show("sh-logged-out","none"); show("sh-lobby","block");
+    show("sh-logged-out","none"); show("sh-lobby","block"); show("wyr-creator","block"); show("cap-logged-out","none"); show("cap-logged-in","block"); window.loadCapsules();
     show("edit-nick-btn","inline-block"); if(user.email && user.email.startsWith("syt19601")) show("admin-hdr-btn","inline-block");
     let savedNick = localStorage.getItem("ahmad_nick_" + user.uid);
     if (!savedNick) { document.getElementById("nick-modal").style.display = "flex"; savedNick = "عضو جديد"; }
@@ -588,7 +641,7 @@ onAuthStateChanged(auth, (user) => {
     show("dr-logged-out","block"); show("dr-lobby","none"); show("dr-room-view","none");
     show("bm-logged-out","block"); show("bm-lobby","none"); show("bm-room-view","none");
     show("ct-creator","none");
-    show("sh-logged-out","block"); show("sh-lobby","none"); show("sh-room-view","none");
+    show("sh-logged-out","block"); show("sh-lobby","none"); show("sh-room-view","none"); show("wyr-creator","none"); show("cap-logged-out","block"); show("cap-logged-in","none");
     show("edit-nick-btn","none"); show("admin-hdr-btn","none");
     window.loadPolls();
   }
@@ -793,9 +846,9 @@ async function explodeBomb(reason){
   let nextL=bombLetters[Math.floor(Math.random()*bombLetters.length)];
   await updateDoc(r,{players:pls,turnUid:nextP.uid,letter:nextL,deadline:Date.now()+10000,boomId:Date.now(),boomMsg:reason});
 }
-window.postCase = async () => { if(!currentUser)return; let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); };
+window.postCase = async () => { if(!currentUser)return; let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); };
 window.loadCases = async () => { const f=document.getElementById("ct-feed"); if(!f)return; const s=await getDocs(collection(db,"court_cases")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML=a.map(c=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;"><span>${c.author}</span><p style="margin:8px 0;">« ${c.story} »</p><button class="btn btn-green" onclick="judgeCase('${c.id}',true)">✅ معك حق (${c.r||0})</button> <button class="btn btn-red" onclick="judgeCase('${c.id}',false)">❌ مخطئ (${c.w||0})</button></div>`).join(""); };
-window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadCases(); loadActiveAd(); };
+window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(currentUser.uid))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),currentUser.uid]}); window.loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); };
 window.createShipRoom = async () => { if(!currentUser)return; let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"ship_rooms",c),{code:c,p1:currentUser.uid,p1Name:window.getNick(),p2:"",p2Name:"",phase:"wait",turn:currentUser.uid,s1:new Array(),s2:new Array(),h1:new Array(),h2:new Array(),winner:""}); mySetupShips=new Array(); listenShip(c); };
 window.joinShipRoom = async () => { if(!currentUser)return; let c=document.getElementById("sh-code-in").value.trim(),r=doc(db,"ship_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.p2&&d.p1!==currentUser.uid) await updateDoc(r,{p2:currentUser.uid,p2Name:window.getNick(),phase:"setup"}); mySetupShips=new Array(); listenShip(c); };
 function listenShip(c){ curShipCode=c; document.getElementById("sh-lobby").style.display="none"; document.getElementById("sh-room-view").style.display="block"; if(shipUnsub)shipUnsub(); shipUnsub=onSnapshot(doc(db,"ship_rooms",c),(s)=>{ if(s.exists()) renderShip(s.data()); }); }
@@ -827,7 +880,138 @@ window.tgShip = (i) => { if(mySetupShips.includes(i))mySetupShips=mySetupShips.f
 window.cfShip = async () => { if(mySetupShips.length!==4)return alert("اختر 4 سفن!"); const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,u=amP1?{s1:mySetupShips}:{s2:mySetupShips}; if(amP1?(d.s2?.length===4):(d.s1?.length===4))u.phase="battle"; await updateDoc(r,u); };
 window.frShip = async (i) => { const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===currentUser.uid,h=amP1?[...d.h1,i]:[...d.h2,i],opp=amP1?d.s2:d.s1,u=amP1?{h1:h,turn:d.p2}:{h2:h,turn:d.p1}; if(opp.filter(p=>h.includes(p)).length===4){u.phase="ended";u.winner=amP1?d.p1Name:d.p2Name;} await updateDoc(r,u); };
 
-window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); loadActiveAd(); },1200); });
+
+// 16. تحدي المعلومات السريع
+const quizBank = [
+  { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], ans: 1 },
+  { q: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب؟", opts: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], ans: 2 },
+  { q: "ما هو أسرع حيوان بري في العالم؟", opts: ["الأسد", "الفهد", "الغزال", "النمر"], ans: 1 },
+  { q: "ما هي عاصمة اليابان؟", opts: ["بكين", "سيول", "طوكيو", "بانكوك"], ans: 2 },
+  { q: "كم عدد كواكب المجموعة الشمسية؟", opts: ["7 كواكب", "8 كواكب", "9 كواكب", "10 كواكب"], ans: 1 },
+  { q: "ما هو العنصر الكيميائي الذي رمزه O؟", opts: ["الذهب", "الأكسجين", "الحديد", "الفضة"], ans: 1 },
+  { q: "في أي قارة تقع دولة البرازيل؟", opts: ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], ans: 0 },
+  { q: "ما هو أطول نهر في العالم؟", opts: ["نهر الأمازون", "نهر النيل", "نهر الفرات", "نهر المسيسيبي"], ans: 1 },
+  { q: "كم عدد ألوان قوس قزح؟", opts: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], ans: 2 },
+  { q: "ما هي اللغة الرسمية في البرازيل؟", opts: ["الإسبانية", "البرتغالية", "الإنجليزية", "الفرنسية"], ans: 1 }
+];
+let qzList = new Array(), qzIdx = 0, qzScore = 0, qzTick = null;
+
+window.startQuiz = () => {
+  qzList = [...quizBank].sort(() => Math.random() - 0.5).slice(0, 7);
+  qzIdx = 0; qzScore = 0;
+  document.getElementById("qz-start").style.display = "none";
+  document.getElementById("qz-play").style.display = "block";
+  showQuizQ();
+};
+
+function showQuizQ() {
+  clearInterval(qzTick);
+  if (qzIdx >= qzList.length) { finishQuiz(); return; }
+  let item = qzList[qzIdx], sec = 10;
+  document.getElementById("qz-progress").innerText = `السؤال ${qzIdx + 1}/${qzList.length}`;
+  document.getElementById("qz-score").innerText = qzScore;
+  document.getElementById("qz-timer").innerText = sec;
+  document.getElementById("qz-q").innerText = item.q;
+  document.getElementById("qz-opts").innerHTML = item.opts.map((o, i) => `<button class="btn" style="background:#1f2937;text-align:right;" onclick="ansQuiz(${i})">${o}</button>`).join("");
+  qzTick = setInterval(() => {
+    sec--; let el = document.getElementById("qz-timer"); if (el) el.innerText = sec;
+    if (sec <= 0) { clearInterval(qzTick); qzIdx++; showQuizQ(); }
+  }, 1000);
+}
+
+window.ansQuiz = (i) => {
+  clearInterval(qzTick);
+  if (i === qzList[qzIdx].ans) qzScore += 10;
+  qzIdx++; showQuizQ();
+};
+
+async function finishQuiz() {
+  document.getElementById("qz-play").style.display = "none";
+  document.getElementById("qz-start").style.display = "block";
+  alert(`🎉 انتهى التحدي! نتيجتك: ${qzScore} من 70 نقطة!`);
+  if (currentUser && qzScore > 0) {
+    await addDoc(collection(db, "quiz_scores"), { name: window.getNick(), score: qzScore, time: serverTimestamp() });
+    window.loadQuizBoard();
+  }
+}
+
+window.loadQuizBoard = async () => {
+  const b = document.getElementById("qz-board"); if (!b) return;
+  const s = await getDocs(collection(db, "quiz_scores"));
+  let a = new Array(); s.forEach(d => a.push(d.data()));
+  a.sort((x, y) => y.score - x.score);
+  b.innerHTML = a.slice(0, 5).map((x, i) => `<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#fbbf24;">${x.score} نقطة ⭐</strong></div>`).join("") || "<p style='color:#9ca3af;text-align:center;'>كن أول متصدر!</p>";
+};
+
+
+// 17. لو خيروك بالنسب الحية
+window.postWyr = async () => {
+  if (!currentUser) return;
+  let a = document.getElementById("wyr-a").value.trim(), b = document.getElementById("wyr-b").value.trim();
+  if (!a || !b) return alert("اكتب الخيارين أولاً!");
+  document.getElementById("wyr-a").value = ""; document.getElementById("wyr-b").value = "";
+  await addDoc(collection(db, "wyr_items"), { a: a, b: b, va: 0, vb: 0, voters: new Array(), time: serverTimestamp() });
+  window.loadWyr();
+};
+
+window.loadWyr = async () => {
+  const f = document.getElementById("wyr-feed"); if (!f) return;
+  const s = await getDocs(collection(db, "wyr_items"));
+  let arr = [
+    { id: "def1", a: "تعيش بدون إنترنت سنة كاملة 📵", b: "تعيش بدون أكل مطاعم سنة كاملة 🍔", va: 14, vb: 22, voters: new Array() },
+    { id: "def2", a: "تقرأ أفكار الناس من حولك 🧠", b: "تسافر عبر الزمن للمستقبل ⏳", va: 19, vb: 17, voters: new Array() }
+  ];
+  s.forEach(d => arr.unshift({ id: d.id, ...d.data() }));
+  f.innerHTML = arr.map(w => {
+    let tot = (w.va || 0) + (w.vb || 0);
+    let pa = tot > 0 ? Math.round((w.va / tot) * 100) : 50, pb = 100 - pa;
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;">
+      <h4 style="color:#fbbf24;margin-bottom:10px;text-align:center;">🎲 لو خيروك بين:</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn" style="background:#1e3a8a;justify-content:space-between;display:flex;" onclick="voteWyr('${w.id}','a')"><span>${w.a}</span><strong>${pa}%</strong></button>
+        <button class="btn" style="background:#701a75;justify-content:space-between;display:flex;" onclick="voteWyr('${w.id}','b')"><span>${w.b}</span><strong>${pb}%</strong></button>
+      </div>
+    </div>`;
+  }).join("");
+};
+
+window.voteWyr = async (id, ch) => {
+  if (id.startsWith("def")) return alert("✅ تم تسجيل اختيارك! (أضف أسئلتك الخاصة لحفظها دائماً)");
+  if (!currentUser) return alert("سجّل دخولك للتصويت!");
+  const r = doc(db, "wyr_items", id), s = await getDoc(r); if (!s.exists()) return;
+  let d = s.data(); if (d.voters?.includes(currentUser.uid)) return alert("صوّت مسبقاً!");
+  await updateDoc(r, { va: (d.va||0)+(ch==="a"?1:0), vb: (d.vb||0)+(ch==="b"?1:0), voters: [...(d.voters||new Array()), currentUser.uid] });
+  window.loadWyr();
+};
+
+// 18. كبسولة الزمن
+window.saveCapsule = async () => {
+  if (!currentUser) return;
+  let msg = document.getElementById("cap-msg").value.trim(), dt = document.getElementById("cap-date").value;
+  if (!msg || !dt) return alert("اكتب الرسالة وحدد تاريخ الفتح!");
+  await addDoc(collection(db, "time_capsules"), { uid: currentUser.uid, msg: msg, openDate: dt, time: serverTimestamp() });
+  document.getElementById("cap-msg").value = ""; document.getElementById("cap-date").value = "";
+  alert("🔒 تم قفل كبسولة الزمن بنجاح! لن تفتح إلا في تاريخ: " + dt);
+  window.loadCapsules();
+};
+
+window.loadCapsules = async () => {
+  if (!currentUser) return;
+  const box = document.getElementById("cap-list"); if (!box) return;
+  const s = await getDocs(query(collection(db, "time_capsules"), where("uid", "==", currentUser.uid)));
+  if (s.empty) { box.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد كبسولات محفوظة..</p>"; return; }
+  let today = new Date().toISOString().split("T")[0], items = new Array();
+  s.forEach(d => items.push(d.data()));
+  box.innerHTML = items.map(c => {
+    let unlocked = today >= c.openDate;
+    return `<div class="msg-item" style="flex-direction:column;align-items:flex-start;gap:6px;">
+      <span style="font-size:0.8rem;color:${unlocked?"#34d399":"#f59e0b"};">${unlocked ? "🔓 مفتوحة (موعدها: "+c.openDate+")" : "🔒 مقفلة حتى تاريخ: "+c.openDate}</span>
+      <p style="color:#fff;">${unlocked ? "« " + c.msg + " »" : "•••••••••• (محتوى سري مقفل زمنياً)"}</p>
+    </div>`;
+  }).join("");
+};
+
+window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); loadActiveAd(); loadQuizBoard(); loadWyr(); },1200); });
 </script>
 <script>
 let sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
