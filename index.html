@@ -637,27 +637,40 @@ window.processVocalRemover = async () => {
     if (remSec > 1) remSec--;
     bar.style.width = pct + "%";
     eta.innerText = `التقدم: ${pct}%  |  الوقت المتبقي التقريبي: ${remSec} ثانية`;
-    if (pct > 30) status.innerText = "🤖 الذكاء الاصطناعي يفصل الصوت عن الموسيقى...";
+    if (pct > 25) status.innerText = "🤖 الذكاء الاصطناعي يفصل الصوت عن الموسيقى...";
   }, 800);
 
   try {
-    const { Client } = await import("https://esm.sh");
-    const spaces = ["Ahmad1058483/Ahmad-vocal"];
-    let resultUrl = null;
+    const baseUrl = "https://ahmad1058483-ahmad-vocal." + "hf.space";
+    const fd = new FormData();
+    fd.append("files", file);
+    const upRes = await fetch(baseUrl + "/gradio_api/upload", { method: "POST", body: fd });
+    if (!upRes.ok) throw new Error("تعذر رفع الملف الصوتي إلى السيرفر");
+    const upData = await upRes.json();
+    const serverPath = upData[0];
 
-    for (const sp of spaces) {
-      try {
-        const app = await Client.connect(sp);
-        const res = await app.predict(0, [file]);
-        if (res && res.data && res.data[0]) {
-          resultUrl = typeof res.data[0] === "string" ? res.data[0] : res.data[0].url;
-          if (resultUrl) break;
+    const callRes = await fetch(baseUrl + "/gradio_api/call/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: [{ path: serverPath, meta: { _type: "gradio.FileData" } }] })
+    });
+    const callData = await callRes.json();
+    const eventId = callData.event_id;
+
+    const streamRes = await fetch(baseUrl + "/gradio_api/call/predict/" + eventId);
+    const streamTxt = await streamRes.text();
+    let resultUrl = null;
+    for (const line of streamTxt.split("\n")) {
+      if (line.startsWith("data:")) {
+        let parsed = JSON.parse(line.slice(5).trim());
+        if (Array.isArray(parsed) && parsed[0]) {
+          resultUrl = parsed[0].url || (baseUrl + "/gradio_api/file=" + parsed[0].path);
         }
-      } catch (err) {}
+      }
     }
 
     clearInterval(timer);
-    if (!resultUrl) throw new Error("خادم الذكاء الاصطناعي مزدحم حالياً، حاول مجدداً بعد قليل.");
+    if (!resultUrl) throw new Error("انتهت مهلة المعالجة، حاول بمقطع أقصر أو أعد المحاولة.");
 
     bar.style.width = "100%";
     status.innerText = "✅ تم إزالة الموسيقى!";
@@ -680,7 +693,7 @@ window.processVocalRemover = async () => {
   } catch (e) {
     clearInterval(timer);
     pBox.style.display = "none";
-    alert("⚠️ تعذر إتمام المعالجة: " + e.message);
+    alert("⚠️ تنبيه: " + e.message);
   }
   btn.disabled = false; btn.innerText = "🚀 ابدأ إزالة الموسيقى";
 };
