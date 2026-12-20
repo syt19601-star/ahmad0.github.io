@@ -1205,8 +1205,8 @@ window.shareSite = () => {
 
 function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
 </script>
-</body>
-</html>
+
+
 <script>
 var sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
 function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
@@ -1284,8 +1284,8 @@ window.shareSite = () => {
 
 function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
 </script>
-</body>
-</html><p style='color:#60a5fa;text-align:center;'>جاري التحديث...</p>";
+
+<p style='color:#60a5fa;text-align:center;'>جاري التحديث...</p>";
   if (nglUnsub) nglUnsub();
   nglUnsub = onSnapshot(query(collection(db, "messages"), where("toUid", "==", currentUser.uid)), (snap) => {
     if(snap.empty){ listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل بعد..</p>"; return; }
