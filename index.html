@@ -56,6 +56,11 @@ footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem;
 body.light-mode { --bg:#f3f4f6; --card:#ffffff; --border:#d1d5db; --text:#111827; --muted:#4b5563; }
 body.light-mode input, body.light-mode textarea, body.light-mode select { color:#111827; }
 </style>
+<script>
+window.onerror = function(msg, url, line) {
+  alert("⚠️ خطأ برمجي في السطر (" + line + "):\n" + msg);
+};
+</script>
 </head>
 <body>
 <header style="padding:10px 3%;gap:6px;flex-wrap:wrap;">
