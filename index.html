@@ -81,7 +81,7 @@ window.onerror = function(msg, url, line) {
   <div style="max-width:600px;margin:0 auto 20px;">
     <input type="text" id="home-search" placeholder="🔍 ابحث عن لعبة أو أداة (مثال: مافيا، زخرفة، صارحني)..." oninput="filterHomeCards()" style="margin-bottom:10px;text-align:center;">
     <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-      <button class="tab active" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('all',this)">✨ الكل (18)</button>
+      <button class="tab active" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('all',this)">✨ الكل (19)</button>
       <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('online',this)">🎮 ألعاب أونلاين</button>
       <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('social',this)">💬 تواصل ومقالب</button>
       <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('tools',this)">🛠️ أدوات ذكية</button>
@@ -106,6 +106,7 @@ window.onerror = function(msg, url, line) {
     <div class="menu-card" data-cat="online" onclick="openSection('sec-quiz')" style="border-color:#10b981;"><span class="ico">🧠</span><h3>16. تحدي المعلومات السريع</h3><p>اختبر ذكاءك وسرعتك في 10 أسئلة متنوعة وتصدر لوحة شرف الموقع!</p></div>
     <div class="menu-card" data-cat="social" onclick="openSection('sec-wyr')" style="border-color:#f59e0b;"><span class="ico">🎲</span><h3>17. لو خيروك بالنسب الحية</h3><p>اختر بين أصعب المواقف وشاهد نسبة تصويت الأعضاء الحقيقية وأضف أسئلتك!</p></div>
     <div class="menu-card" data-cat="tools" onclick="openSection('sec-capsule')" style="border-color:#8b5cf6;"><span class="ico">⏳</span><h3>18. كبسولة الزمن السرية</h3><p>اكتب رسالة للمستقبل وقفلها بتاريخ محدد؛ لن تفتح إلا في موعدها!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-vocal')" style="border-color:#10b981;"><span class="ico">🎤</span><h3>19. إزالة الموسيقى بالذكاء الاصطناعي</h3><p>افصل صوت المغني عن الموسيقى مجاناً واحفظ الملف بنفس الاسم مع 🎵❌!</p></div>
   </div>
 </div>
 <div id="sec-tools" class="sec-view">
@@ -426,6 +427,26 @@ window.onerror = function(msg, url, line) {
     </div>
   </div>
 </div>
+<div id="sec-vocal" class="sec-view">
+  <div class="tool-box active">
+    <h2>🎤 إزالة الموسيقى وعزل الصوت (AI)</h2>
+    <p class="desc">ارفع أي أغنية وسيقوم الذكاء الاصطناعي بعزل الصوت وإزالة الموسيقى مع الحفاظ على نفس اسم الملف + 🎵❌</p>
+    <input type="file" id="vc-file" accept="audio/*" style="padding:10px;">
+    <button id="vc-btn" class="btn btn-green" style="width:100%;" onclick="processVocalRemover()">🚀 ابدأ إزالة الموسيقى</button>
+    <div id="vc-prog-box" style="display:none;margin-top:16px;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);text-align:center;">
+      <p id="vc-status" style="color:#60a5fa;font-weight:700;margin-bottom:8px;">جاري رفع الأغنية للذكاء الاصطناعي...</p>
+      <div style="width:100%;height:14px;background:#1f2937;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+        <div id="vc-bar" style="width:5%;height:100%;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width 0.4s;"></div>
+      </div>
+      <p id="vc-eta" style="font-size:0.85rem;color:#fbbf24;">الوقت المتبقي التقريبي: 35 ثانية</p>
+    </div>
+    <div id="vc-res-box" style="display:none;margin-top:16px;background:#064e3b;border:1px solid #10b981;padding:16px;border-radius:14px;text-align:center;">
+      <h3 style="color:#34d399;margin-bottom:10px;">✅ تم إزالة الموسيقى بنجاح!</h3>
+      <audio id="vc-audio" controls style="width:100%;margin-bottom:12px;"></audio>
+      <a id="vc-dl" class="btn btn-green" style="display:inline-block;width:100%;text-decoration:none;">⬇️ تحميل الصوت بدون موسيقى</a>
+    </div>
+  </div>
+</div>
 <div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
   <div id="ov-stage" style="width:100%;max-width:480px;"></div>
   <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
@@ -590,6 +611,78 @@ window.loadActiveAd = async () => {
     let link = ad.contact ? (ad.contact.startsWith("http") ? ad.contact : (/^[0-9+]+$/.test(ad.contact.replace(/\s/g,"")) ? "https://wa.me" + ad.contact.replace(/[^0-9]/g,"") : "https://instagram.com" + ad.contact.replace("@",""))) : "#";
     el.innerHTML = `⭐ إعلان (${ad.name}): <span style="color:#fff;">${ad.adText}</span> ${ad.contact ? `<a href="${link}" target="_blank" style="background:#3b82f6;color:#fff;padding:3px 9px;border-radius:8px;text-decoration:none;font-size:0.78rem;margin-right:6px;">تواصل 📲</a>` : ""}`;
   }
+};
+
+
+// 19. إزالة الموسيقى عبر Hugging Face Gradio Client
+window.processVocalRemover = async () => {
+  const fileIn = document.getElementById("vc-file");
+  const file = fileIn.files[0];
+  if (!file) return alert("يرجى اختيار ملف صوتي (أغنية) أولاً!");
+
+  const btn = document.getElementById("vc-btn");
+  const pBox = document.getElementById("vc-prog-box");
+  const rBox = document.getElementById("vc-res-box");
+  const bar = document.getElementById("vc-bar");
+  const status = document.getElementById("vc-status");
+  const eta = document.getElementById("vc-eta");
+
+  btn.disabled = true; btn.innerText = "⏳ جاري المعالجة...";
+  pBox.style.display = "block"; rBox.style.display = "none";
+
+  let pct = 5, remSec = 35;
+  bar.style.width = "5%";
+  let timer = setInterval(() => {
+    if (pct < 92) pct += 2;
+    if (remSec > 1) remSec--;
+    bar.style.width = pct + "%";
+    eta.innerText = `التقدم: ${pct}%  |  الوقت المتبقي التقريبي: ${remSec} ثانية`;
+    if (pct > 30) status.innerText = "🤖 الذكاء الاصطناعي يفصل الصوت عن الموسيقى...";
+  }, 800);
+
+  try {
+    const { Client } = await import("https://esm.sh");
+    const spaces = ["Ahmad1058483/Ahmad-vocal"];
+    let resultUrl = null;
+
+    for (const sp of spaces) {
+      try {
+        const app = await Client.connect(sp);
+        const res = await app.predict(0, [file]);
+        if (res && res.data && res.data[0]) {
+          resultUrl = typeof res.data[0] === "string" ? res.data[0] : res.data[0].url;
+          if (resultUrl) break;
+        }
+      } catch (err) {}
+    }
+
+    clearInterval(timer);
+    if (!resultUrl) throw new Error("خادم الذكاء الاصطناعي مزدحم حالياً، حاول مجدداً بعد قليل.");
+
+    bar.style.width = "100%";
+    status.innerText = "✅ تم إزالة الموسيقى!";
+    eta.innerText = "100% مكتمل";
+
+    let dotIdx = file.name.lastIndexOf(".");
+    let baseName = dotIdx !== -1 ? file.name.substring(0, dotIdx) : file.name;
+    let ext = dotIdx !== -1 ? file.name.substring(dotIdx) : ".wav";
+    let finalName = `${baseName} 🎵❌${ext}`;
+
+    const audioEl = document.getElementById("vc-audio");
+    const dlBtn = document.getElementById("vc-dl");
+    audioEl.src = resultUrl;
+    dlBtn.href = resultUrl;
+    dlBtn.download = finalName;
+    dlBtn.innerText = `⬇️ تحميل (${finalName})`;
+
+    pBox.style.display = "none";
+    rBox.style.display = "block";
+  } catch (e) {
+    clearInterval(timer);
+    pBox.style.display = "none";
+    alert("⚠️ تعذر إتمام المعالجة: " + e.message);
+  }
+  btn.disabled = false; btn.innerText = "🚀 ابدأ إزالة الموسيقى";
 };
 
 window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
