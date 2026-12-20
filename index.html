@@ -535,16 +535,16 @@ window.compressReceipt = (file) => new Promise((res) => {
 window.submitShamAd = async () => {
   let n = document.getElementById("sh-ad-name").value.trim();
   let t = document.getElementById("sh-ad-text").value.trim();
-  let c = document.getElementById("sh-ad-contact").value.trim();
-  let c = document.getElementById("sh-ad-contact").value.trim();
+  let contactVal = document.getElementById("sh-ad-contact").value.trim();
+  let contactVal = document.getElementById("sh-ad-contact").value.trim();
   let tx = document.getElementById("sh-ad-tx").value.trim();
   let f = document.getElementById("sh-ad-img").files[0];
-  if (!n || !t || !c || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
+  if (!n || !t || !contactVal || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
   const btn = document.getElementById("sh-sub-btn");
   btn.innerText = "جاري رفع الوصل..."; btn.disabled = true;
   try {
     let imgData = await window.compressReceipt(f);
-    await addDoc(collection(db, "sham_ads"), { name: n, adText: t, contact: c, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
+    await addDoc(collection(db, "sham_ads"), { name: n, adText: t, contact: contactVal, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
     document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
     document.getElementById("sham-modal").style.display = "none";
     alert("✅ تم إرسال إعلانك وصورة الوصل للمراجعة! سيتم تفعيله فور التحقق من التحويل.");
