@@ -661,189 +661,76 @@ window.loadActiveAd = async () => {
 
 
 // 19. إزالة الموسيقى عبر Hugging Face Gradio Client
-function audioBufferToWav(buffer) {
-  let numOfChan = 1, length = buffer.length * 2 + 44, out = new ArrayBuffer(length), view = new DataView(out), sampleRate = buffer.sampleRate, offset = 0, pos = 0;
-  const setUint16 = d => { view.setUint16(pos, d, true); pos += 2; };
-  const setUint32 = d => { view.setUint32(pos, d, true); pos += 4; };
-  setUint32(0x46464952); setUint32(length - 8); setUint32(0x45564157); setUint32(0x20746d66); setUint32(16); setUint16(1); setUint16(numOfChan);
-  setUint32(sampleRate); setUint32(sampleRate * 2); setUint16(2); setUint16(16); setUint32(0x61746164); setUint32(length - pos - 4);
-  let ch = buffer.getChannelData(0);
-  while (pos < length) { let s = Math.max(-1, Math.min(1, ch[offset++])); view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7FFF, true); pos += 2; }
-  return new Blob([out], { type: "audio/wav" });
+async function callHfSpace(endpoint, file, isVideo, onProg) {
+  const baseUrl = "https://ahmad1058483-ahmad-vocal." + "hf.space";
+  const fd = new FormData(); fd.append("files", file);
+  const upRes = await fetch(baseUrl + "/gradio_api/upload", { method: "POST", body: fd });
+  if (!upRes.ok) throw new Error("فشل رفع الملف للسيرفر");
+  const serverPath = (await upRes.json())[0];
+
+  const fileObj = { path: serverPath, orig_name: file.name, meta: { _type: "gradio.FileData" } };
+  const payload = JSON.stringify({ data: [isVideo ? { video: fileObj } : fileObj] });
+  const callRes = await fetch(baseUrl + "/gradio_api/call/" + endpoint, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: payload
+  });
+  if (!callRes.ok) throw new Error("تأكد أن مساحة Hugging Face في وضع Running");
+  const { event_id } = await callRes.json();
+
+  const streamRes = await fetch(baseUrl + "/gradio_api/call/" + endpoint + "/" + event_id);
+  const txt = await streamRes.text();
+  for (const line of txt.split("\n")) {
+    if (line.startsWith("data:")) {
+      try {
+        const parsed = JSON.parse(line.slice(5).trim());
+        if (Array.isArray(parsed) && parsed[0]) {
+          const obj = parsed[0].video || parsed[0];
+          return obj.url || (baseUrl + "/gradio_api/file=" + obj.path);
+        }
+      } catch (err) {}
+    }
+  }
+  throw new Error("انتهت المهلة، حاول بمقطع أقصر.");
 }
 
 window.processVocalRemover = async () => {
   const file = document.getElementById("vc-file").files[0];
-  if (!file) return alert("يرجى اختيار ملف صوتي (أغنية) أولاً!");
+  if (!file) return alert("اختر أغنية أولاً!");
   const btn = document.getElementById("vc-btn"), pBox = document.getElementById("vc-prog-box"), rBox = document.getElementById("vc-res-box"), bar = document.getElementById("vc-bar"), status = document.getElementById("vc-status"), eta = document.getElementById("vc-eta");
   btn.disabled = true; pBox.style.display = "block"; rBox.style.display = "none";
-  bar.style.width = "40%"; status.innerText = "⚡ جاري عزل الصوت وإزالة الموسيقى محلياً..."; eta.innerText = "التقدم: 50%";
-
+  let pct = 10; bar.style.width = "10%";
+  let iv = setInterval(() => { if (pct < 94) pct += 2; bar.style.width = pct + "%"; eta.innerText = "التقدم: " + pct + "%"; }, 900);
   try {
-    const arrayBuf = await file.arrayBuffer();
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const decoded = await audioCtx.decodeAudioData(arrayBuf);
-    const offline = new OfflineAudioContext(1, decoded.length, decoded.sampleRate);
-    const src = offline.createBufferSource();
-
-    const monoBuf = offline.createBuffer(1, decoded.length, decoded.sampleRate);
-    const outData = monoBuf.getChannelData(0);
-    const L = decoded.getChannelData(0);
-    const R = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : L;
-
-    // عزل صوتي ناعم ومتوازن بدون تقطيع أو تشويش
-    for (let i = 0; i < decoded.length; i++) {
-      let mid = (L[i] + R[i]) * 0.5;
-      let side = (L[i] - R[i]) * 0.5;
-      // تقليل الآلات الموسيقية الجانبية بنعومة والحفاظ على نقاء الصوت المركزي
-      let clean = mid - (side * 0.35);
-      outData[i] = Math.max(-0.95, Math.min(0.95, clean * 0.85));
-    }
-    src.buffer = monoBuf;
-
-    // فلاتر ناعمة لإزالة البيس والطبول وإبراز الصوت البشري بصفاء تام
-    const hp = offline.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 210; hp.Q.value = 0.7;
-    const lp = offline.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3600; lp.Q.value = 0.7;
-    const voiceBoost = offline.createBiquadFilter(); voiceBoost.type = "peaking"; voiceBoost.frequency.value = 1600; voiceBoost.Q.value = 1.0; voiceBoost.gain.value = 4.5;
-    const comp = offline.createDynamicsCompressor();
-    comp.threshold.value = -18; comp.knee.value = 20; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.2;
-
-    src.connect(hp); hp.connect(lp); lp.connect(voiceBoost); voiceBoost.connect(comp); comp.connect(offline.destination);
-    src.start(0);
-    const rendered = await offline.startRendering();
-    const wavBlob = audioBufferToWav(rendered);
-    const url = URL.createObjectURL(wavBlob);
-
-    bar.style.width = "100%"; status.innerText = "✅ تم إزالة الموسيقى بنجاح!"; eta.innerText = "100% مكتمل";
-    let dotIdx = file.name.lastIndexOf(".");
-    let baseName = dotIdx !== -1 ? file.name.substring(0, dotIdx) : file.name;
-    let finalName = `${baseName} 🎵❌.wav`;
-
-    document.getElementById("vc-audio").src = url;
-    const dlBtn = document.getElementById("vc-dl");
-    dlBtn.href = url; dlBtn.download = finalName; dlBtn.innerText = `⬇️ تحميل (${finalName})`;
+    status.innerText = "🤖 الذكاء الاصطناعي يفصل الصوت عن الموسيقى بدقة الاستوديو...";
+    const resUrl = await callHfSpace("remove_music", file, false);
+    clearInterval(iv); bar.style.width = "100%";
+    let baseName = file.name.lastIndexOf(".") !== -1 ? file.name.substring(0, file.name.lastIndexOf(".")) : file.name;
+    let finalName = baseName + " 🎵❌.mp3";
+    document.getElementById("vc-audio").src = resUrl;
+    const dl = document.getElementById("vc-dl"); dl.href = resUrl; dl.download = finalName; dl.innerText = "⬇️ تحميل (" + finalName + ")";
     pBox.style.display = "none"; rBox.style.display = "block";
-  } catch (e) {
-    pBox.style.display = "none"; alert("⚠️ تعذر قراءة هذا الملف الصوتي: " + e.message);
-  }
+  } catch (e) { clearInterval(iv); pBox.style.display = "none"; alert("⚠️ " + e.message); }
   btn.disabled = false;
 };
 
-window.getPlayerId = () => {
-  if (typeof auth !== "undefined" && auth.currentUser) return auth.window.getPlayerId();
-  if (currentUser && window.getPlayerId()) return window.getPlayerId();
-  let gid = localStorage.getItem("ahmad_guest_uid");
-  if (!gid) { gid = "g_" + Math.random().toString(36).substring(2, 11); localStorage.setItem("ahmad_guest_uid", gid); }
-  return gid;
+window.processVideoRemover = async () => {
+  const file = document.getElementById("vv-file").files[0];
+  if (!file) return alert("اختر فيديو أولاً!");
+  const btn = document.getElementById("vv-btn"), pBox = document.getElementById("vv-prog-box"), rBox = document.getElementById("vv-res-box"), bar = document.getElementById("vv-bar"), status = document.getElementById("vv-status"), eta = document.getElementById("vv-eta");
+  btn.disabled = true; pBox.style.display = "block"; rBox.style.display = "none";
+  let pct = 10; bar.style.width = "10%";
+  let iv = setInterval(() => { if (pct < 94) pct += 2; bar.style.width = pct + "%"; eta.innerText = "التقدم: " + pct + "%"; }, 1000);
+  try {
+    status.innerText = "🎬 الذكاء الاصطناعي يعزل موسيقى الفيديو ويرده صافياً...";
+    const resUrl = await callHfSpace("remove_video_music", file, true);
+    clearInterval(iv); bar.style.width = "100%";
+    let baseName = file.name.lastIndexOf(".") !== -1 ? file.name.substring(0, file.name.lastIndexOf(".")) : file.name;
+    let finalName = baseName + " 🎵❌.mp4";
+    document.getElementById("vv-video").src = resUrl;
+    const dl = document.getElementById("vv-dl"); dl.href = resUrl; dl.download = finalName; dl.innerText = "⬇️ تحميل (" + finalName + ")";
+    pBox.style.display = "none"; rBox.style.display = "block";
+  } catch (e) { clearInterval(iv); pBox.style.display = "none"; alert("⚠️ " + e.message); }
+  btn.disabled = false;
 };
-
-
-// 21. أربعة تربح
-var curC4Code="", c4Unsub=null;
-window.createC4Room=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();await setDoc(doc(db,"c4_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",grid:Array(42).fill(0),turn:u,s1:0,s2:0,winner:""});listenC4(c);};
-window.joinC4Room=async()=>{let u=window.getPlayerId(),c=document.getElementById("c4-code-in").value.trim(),r=doc(db,"c4_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenC4(c);};
-function listenC4(c){curC4Code=c;document.getElementById("c4-lobby").style.display="none";document.getElementById("c4-room-view").style.display="block";if(c4Unsub)c4Unsub();c4Unsub=onSnapshot(doc(db,"c4_rooms",c),(s)=>{if(s.exists())renderC4(s.data());});}
-function checkC4Win(g,v){for(let r=0;r<6;r++)for(let c=0;c<7;c++){let i=r*7+c;if((c<=3&&g[i]===v&&g[i+1]===v&&g[i+2]===v&&g[i+3]===v)||(r<=2&&g[i]===v&&g[i+7]===v&&g[i+14]===v&&g[i+21]===v)||(r<=2&&c<=3&&g[i]===v&&g[i+8]===v&&g[i+16]===v&&g[i+24]===v)||(r<=2&&c>=3&&g[i]===v&&g[i+6]===v&&g[i+12]===v&&g[i+18]===v))return true;}return false;}
-function renderC4(room){const rv=document.getElementById("c4-room-view"),u=window.getPlayerId();if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز الغرفة:</p><h1 style='font-size:2.6rem;color:#ef4444;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}let myT=room.turn===u,myC=room.p1===u?"🔴":"🟡",cells="";for(let i=0;i<42;i++){let col=i%7,v=room.grid[i];let act=myT&&!room.winner?"dropC4("+col+")":"";cells+="<div onclick='"+act+"' style='aspect-ratio:1;background:#1e3a8a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:"+(myT&&!room.winner?"pointer":"default")+";'>"+(v===1?"🔴":(v===2?"🟡":""))+"</div>";}let st=room.winner?(room.winner==="draw"?"🤝 تعادل!":"🏆 الفائز: "+room.winner):(myT?"🎯 دورك ("+myC+")":"⏳ دور الخصم...");rv.innerHTML="<div style='background:var(--bg);padding:14px;border-radius:16px;text-align:center;'><div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:8px;font-size:0.85rem;'><span>🔴 "+room.p1Name+": "+room.s1+"</span><span>🟡 "+room.p2Name+": "+room.s2+"</span></div><h3 style='color:#60a5fa;margin-bottom:8px;'>"+st+"</h3><div style='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:270px;margin:0 auto 10px;background:#1d4ed8;padding:7px;border-radius:12px;'>"+cells+"</div>"+(room.winner?"<button class='btn btn-green' onclick='resetC4()'>جولة جديدة 🔄</button>":"")+"</div>";}
-window.dropC4=async(col)=>{const r=doc(db,"c4_rooms",curC4Code),s=await getDoc(r);if(!s.exists())return;let d=s.data(),u=window.getPlayerId();if(d.turn!==u||d.winner)return;let g=[...d.grid],ti=-1;for(let row=5;row>=0;row--)if(g[row*7+col]===0){ti=row*7+col;break;}if(ti===-1)return;let pv=d.p1===u?1:2;g[ti]=pv;let won=checkC4Win(g,pv),wn=won?(pv===1?d.p1Name:d.p2Name):(!g.includes(0)?"draw":"");await updateDoc(r,{grid:g,turn:pv===1?d.p2:d.p1,winner:wn,s1:d.s1+(won&&pv===1?1:0),s2:d.s2+(won&&pv===2?1:0)});};
-window.resetC4=async()=>{const r=doc(db,"c4_rooms",curC4Code),s=await getDoc(r);if(s.exists())await updateDoc(r,{grid:Array(42).fill(0),winner:"",turn:s.data().p1});};
-
-// 22. كاسر الشيفرة
-var curCdCode="", cdUnsub=null;
-window.createCodeRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();await setDoc(doc(db,"code_rooms",c),{code:c,phase:"wait",p1:u,p1Name:window.getNick(),p2:"",p2Name:"",sec1:"",sec2:"",turn:u,logs:new Array(),winner:""});listenCode(c);};
-window.joinCodeRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("cd-code-in").value.trim(),r=doc(db,"code_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick(),phase:"setup"});listenCode(c);};
-function listenCode(c){curCdCode=c;document.getElementById("cd-lobby").style.display="none";document.getElementById("cd-room-view").style.display="block";if(cdUnsub)cdUnsub();cdUnsub=onSnapshot(doc(db,"code_rooms",c),(s)=>{if(s.exists())renderCode(s.data());});}
-function renderCode(room){const rv=document.getElementById("cd-room-view"),u=window.getPlayerId(),amP1=room.p1===u;if(room.phase==="wait"){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز كاسر الشيفرة:</p><h1 style='font-size:2.6rem;color:#10b981;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}if(room.phase==="setup"){let mySec=amP1?room.sec1:room.sec2;if(mySec){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><h3>🔒 تم قفل شيفرتك ("+mySec+")! بانتظار الخصم...</h3></div>";return;}rv.innerHTML="<div style='background:var(--bg);padding:16px;border-radius:16px;text-align:center;'><h3>اختر رقمك السري (4 أرقام):</h3><input type='text' id='my-sec-in' maxlength='4' placeholder='مثال: 4829' style='text-align:center;font-size:1.4rem;letter-spacing:4px;'><button class='btn btn-green' onclick='saveMyCode()'>تأكيد الشيفرة 🔒</button></div>";return;}if(room.phase==="ended"){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><h2 style='color:#34d399;'>🏆 كسر الشيفرة: "+room.winner+"</h2><p style='margin:8px 0;'>شيفرة "+room.p1Name+": "+room.sec1+" | شيفرة "+room.p2Name+": "+room.sec2+"</p><button class='btn btn-green' onclick='resetCode()'>جولة جديدة 🔄</button></div>";return;}let myT=room.turn===u;let logsHtml=(room.logs||new Array()).slice().reverse().map(l=>"<div class='msg-item'><span><strong>"+l.n+":</strong> "+l.g+"</span><span style='color:#60a5fa;'>"+l.h+"</span></div>").join("");rv.innerHTML="<div style='background:var(--bg);padding:14px;border-radius:16px;text-align:center;'><h3 style='color:"+(myT?"#34d399":"#fbbf24")+";margin-bottom:8px;'>"+(myT?"🎯 دورك! خمّن شيفرة خصمك":"⏳ خصمك يخمن الآن...")+"</h3>"+(myT?"<div style='display:flex;gap:8px;margin-bottom:10px;'><input type='text' id='cd-guess-in' maxlength='4' placeholder='4 أرقام...' style='margin:0;text-align:center;'><button class='btn btn-green' onclick='guessCode()'>فحص 🔍</button></div>":"")+"<div style='max-height:160px;overflow-y:auto;text-align:right;font-size:0.85rem;'>"+logsHtml+"</div></div>";}
-window.saveMyCode=async()=>{let v=document.getElementById("my-sec-in").value.replace(/[^0-9]/g,"");if(v.length!==4)return alert("أدخل 4 أرقام بالضبط!");const r=doc(db,"code_rooms",curCdCode),s=await getDoc(r),d=s.data(),amP1=d.p1===window.getPlayerId();let up=amP1?{sec1:v}:{sec2:v};if((amP1&&d.sec2)||(!amP1&&d.sec1))up.phase="play";await updateDoc(r,up);};
-window.guessCode=async()=>{let g=document.getElementById("cd-guess-in").value.replace(/[^0-9]/g,"");if(g.length!==4)return alert("أدخل 4 أرقام!");const r=doc(db,"code_rooms",curCdCode),s=await getDoc(r),d=s.data(),u=window.getPlayerId(),amP1=d.p1===u,target=amP1?d.sec2:d.sec1;let exact=0,near=0;for(let i=0;i<4;i++){if(g[i]===target[i])exact++;else if(target.includes(g[i]))near++;}let hint="✅ "+exact+" بمكانه | 🟡 "+near+" موجود";let logs=[...(d.logs||new Array()),{n:window.getNick(),g:g,h:hint}];if(exact===4)await updateDoc(r,{logs:logs,phase:"ended",winner:window.getNick()});else await updateDoc(r,{logs:logs,turn:amP1?d.p2:d.p1});};
-window.resetCode=async()=>{const r=doc(db,"code_rooms",curCdCode),s=await getDoc(r);if(s.exists())await updateDoc(r,{phase:"setup",sec1:"",sec2:"",logs:new Array(),winner:"",turn:s.data().p1});};
-
-
-// 23. تحدي الذاكرة 1v1
-var curMmCode="", mmUnsub=null;
-window.createMemRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();let icons=["🍎","🚀","💎","🐱","⚽","🎸","🌟","🔥","🍕","👑"];let deck=[...icons,...icons].sort(()=>Math.random()-0.5);await setDoc(doc(db,"mem_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",deck:deck,matched:Array(20).fill(false),flipped:new Array(),turn:u,s1:0,s2:0});listenMem(c);};
-window.joinMemRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("mm-code-in").value.trim(),r=doc(db,"mem_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenMem(c);};
-function listenMem(c){curMmCode=c;document.getElementById("mm-lobby").style.display="none";document.getElementById("mm-room-view").style.display="block";if(mmUnsub)mmUnsub();mmUnsub=onSnapshot(doc(db,"mem_rooms",c),(s)=>{if(s.exists())renderMem(s.data());});}
-function renderMem(room){const rv=document.getElementById("mm-room-view"),u=window.getPlayerId();if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز الذاكرة:</p><h1 style='font-size:2.6rem;color:#3b82f6;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}let myT=room.turn===u,done=room.matched.every(Boolean);let cards=room.deck.map((ico,i)=>{let open=room.matched[i]||room.flipped.includes(i);let act=myT&&!open&&room.flipped.length<2?"flipMem("+i+")":"";return "<div onclick='"+act+"' style='aspect-ratio:1;background:"+(room.matched[i]?"#065f46":(open?"#1d4ed8":"#1f2937"))+";border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:"+(myT&&!open?"pointer":"default")+";'>"+(open?ico:"❓")+"</div>";}).join("");rv.innerHTML="<div style='background:var(--bg);padding:14px;border-radius:16px;text-align:center;'><div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:8px;font-size:0.85rem;'><span>"+room.p1Name+": "+room.s1+"</span><span>"+room.p2Name+": "+room.s2+"</span></div><h3 style='color:#fbbf24;margin-bottom:8px;'>"+(done?"🏆 انتهت الجولة!":(myT?"🎯 دورك اكشف بطاقتين":"⏳ دور الخصم..."))+"</h3><div style='display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:260px;margin:0 auto;'>"+cards+"</div></div>";}
-window.flipMem=async(i)=>{const r=doc(db,"mem_rooms",curMmCode),s=await getDoc(r);if(!s.exists())return;let d=s.data(),u=window.getPlayerId();if(d.turn!==u||d.flipped.length>=2||d.matched[i]||d.flipped.includes(i))return;let fl=[...d.flipped,i];await updateDoc(r,{flipped:fl});if(fl.length===2){setTimeout(async()=>{const s2=await getDoc(r),d2=s2.data();if(d2.deck[fl[0]]===d2.deck[fl[1]]){let m=[...d2.matched];m[fl[0]]=true;m[fl[1]]=true;let amP1=d2.p1===u;await updateDoc(r,{matched:m,flipped:new Array(),s1:d2.s1+(amP1?1:0),s2:d2.s2+(!amP1?1:0)});}else{await updateDoc(r,{flipped:new Array(),turn:d2.p1===u?d2.p2:d2.p1});}},900);}};
-
-// 24. كاسحة الألغام 1v1
-var curMnCode="", mnUnsub=null;
-window.createMineRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();let mines=new Array();while(mines.length<7){let x=Math.floor(Math.random()*25);if(!mines.includes(x))mines.push(x);}await setDoc(doc(db,"mine_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",mines:mines,opened:new Array(),turn:u,s1:0,s2:0});listenMine(c);};
-window.joinMineRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("mn-code-in").value.trim(),r=doc(db,"mine_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenMine(c);};
-function listenMine(c){curMnCode=c;document.getElementById("mn-lobby").style.display="none";document.getElementById("mn-room-view").style.display="block";if(mnUnsub)mnUnsub();mnUnsub=onSnapshot(doc(db,"mine_rooms",c),(s)=>{if(s.exists())renderMine(s.data());});}
-function renderMine(room){const rv=document.getElementById("mn-room-view"),u=window.getPlayerId();if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز كاسحة الألغام:</p><h1 style='font-size:2.6rem;color:#f59e0b;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}let myT=room.turn===u,done=room.opened.length>=25,grid="";for(let i=0;i<25;i++){let op=room.opened.includes(i),isM=room.mines.includes(i);let act=myT&&!op?"openMine("+i+")":"";grid+="<div onclick='"+act+"' style='aspect-ratio:1;background:"+(op?(isM?"#dc2626":"#059669"):"#1e293b")+";border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:"+(myT&&!op?"pointer":"default")+";'>"+(op?(isM?"💣":"💎"):"⬜")+"</div>";}rv.innerHTML="<div style='background:var(--bg);padding:14px;border-radius:16px;text-align:center;'><div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:8px;font-size:0.85rem;'><span>"+room.p1Name+": "+room.s1+"⭐</span><span>"+room.p2Name+": "+room.s2+"⭐</span></div><h3 style='color:#60a5fa;margin-bottom:8px;'>"+(done?"🏁 انتهت الشبكة!":(myT?"🎯 دورك افتح مربعاً":"⏳ دور الخصم..."))+"</h3><div style='display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:240px;margin:0 auto;'>"+grid+"</div></div>";}
-window.openMine=async(i)=>{const r=doc(db,"mine_rooms",curMnCode),s=await getDoc(r);if(!s.exists())return;let d=s.data(),u=window.getPlayerId();if(d.turn!==u||d.opened.includes(i))return;let op=[...d.opened,i],isM=d.mines.includes(i),delta=isM?-3:1,amP1=d.p1===u;await updateDoc(r,{opened:op,s1:d.s1+(amP1?delta:0),s2:d.s2+(!amP1?delta:0),turn:amP1?d.p2:d.p1});};
-
-// 25. هل تعرفني؟ 1v1
-const knowQs=[{q:"ما هي أكلتي المفضلة؟",o:["شاورما","بيتزا","برغر","مشاوي"]},{q:"أكثر وقت أحبه في اليوم؟",o:["الصباح الباكر","العصر","الليل والسهر","الظهيرة"]},{q:"لو سافرت الآن أين أذهب؟",o:["البحر والشاطئ","الجبال والطبيعة","مدينة كبيرة","البيت والراحة"]},{q:"أكثر صفة تصفني؟",o:["الهدوء","العصبية السريعة","المرح والضحك","العناد"]},{q:"مشروبي المفضل؟",o:["قهوة","شاي","عصير طبيعي","مشروب غازي"]}];
-var curKnCode="", knUnsub=null;
-window.createKnowRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();await setDoc(doc(db,"know_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",qIdx:0,ans1:-1,guess2:-1,score:0});listenKnow(c);};
-window.joinKnowRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("kn-code-in").value.trim(),r=doc(db,"know_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenKnow(c);};
-function listenKnow(c){curKnCode=c;document.getElementById("kn-lobby").style.display="none";document.getElementById("kn-room-view").style.display="block";if(knUnsub)knUnsub();knUnsub=onSnapshot(doc(db,"know_rooms",c),(s)=>{if(s.exists())renderKnow(s.data());});}
-function renderKnow(room){const rv=document.getElementById("kn-room-view"),u=window.getPlayerId();if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز هل تعرفني:</p><h1 style='font-size:2.6rem;color:#ec4899;'>"+room.code+"</h1><p>بانتظار الطرف الثاني...</p></div>";return;}if(room.qIdx>=knowQs.length){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><h2>💖 نتيجة التوافق: "+room.score+" من "+knowQs.length+"</h2></div>";return;}let item=knowQs[room.qIdx],amP1=room.p1===u;if(room.ans1===-1){let btns=item.o.map((x,i)=>"<button class='btn' style='width:100%;margin-top:8px;background:#1f2937;' onclick='setKnowAns("+i+")'>"+x+"</button>").join("");rv.innerHTML="<div style='background:var(--bg);padding:16px;border-radius:16px;text-align:center;'><h3>"+item.q+"</h3>"+(amP1?btns:"<p style='color:#fbbf24;margin-top:10px;'>بانتظار "+room.p1Name+" ليختار إجابته...</p>")+"</div>";}else{let btns=item.o.map((x,i)=>"<button class='btn btn-pink' style='width:100%;margin-top:8px;' onclick='guessKnowAns("+i+")'>"+x+"</button>").join("");rv.innerHTML="<div style='background:var(--bg);padding:16px;border-radius:16px;text-align:center;'><h3>"+item.q+"</h3>"+(!amP1?btns:"<p style='color:#34d399;margin-top:10px;'>تم حفظ إجابتك! بانتظار تخمين "+room.p2Name+"...</p>")+"</div>";}}
-window.setKnowAns=async(i)=>{await updateDoc(doc(db,"know_rooms",curKnCode),{ans1:i});};
-window.guessKnowAns=async(i)=>{const r=doc(db,"know_rooms",curKnCode),s=await getDoc(r),d=s.data(),ok=i===d.ans1;alert(ok?"🎉 صح! تعرفه جيداً!":"❌ خطأ! الإجابة كانت: "+knowQs[d.qIdx].o[d.ans1]);await updateDoc(r,{qIdx:d.qIdx+1,ans1:-1,score:d.score+(ok?1:0)});};
-
-
-// 26. XO 1v1
-var curXoCode="", xoUnsub=null;
-window.createXoRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();await setDoc(doc(db,"xo_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",board:["","","","","","","","",""],turn:u,s1:0,s2:0,winner:""});listenXo(c);};
-window.joinXoRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("xo-code-in").value.trim(),r=doc(db,"xo_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenXo(c);};
-function listenXo(c){curXoCode=c;document.getElementById("xo-lobby").style.display="none";document.getElementById("xo-room-view").style.display="block";if(xoUnsub)xoUnsub();xoUnsub=onSnapshot(doc(db,"xo_rooms",c),(s)=>{if(s.exists())renderXo(s.data());});}
-function renderXo(room){const rv=document.getElementById("xo-room-view"),u=window.getPlayerId();if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز XO:</p><h1 style='font-size:2.6rem;color:#8b5cf6;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}let myT=room.turn===u,myS=room.p1===u?"❌":"⭕";let cells=room.board.map((v,i)=>{let act=myT&&!v&&!room.winner?"playXo("+i+")":"";return "<div onclick='"+act+"' style='aspect-ratio:1;background:#1e293b;border:2px solid #334155;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:"+(myT&&!v&&!room.winner?"pointer":"default")+";'>"+v+"</div>";}).join("");let st=room.winner?(room.winner==="draw"?"🤝 تعادل!":"🏆 الفائز: "+room.winner):(myT?"🎯 دورك ("+myS+")":"⏳ دور الخصم...");rv.innerHTML="<div style='background:var(--bg);padding:14px;border-radius:16px;text-align:center;'><div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:8px;font-size:0.85rem;'><span>❌ "+room.p1Name+": "+room.s1+"</span><span>⭕ "+room.p2Name+": "+room.s2+"</span></div><h3 style='color:#60a5fa;margin-bottom:8px;'>"+st+"</h3><div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:230px;margin:0 auto 12px;'>"+cells+"</div>"+(room.winner?"<button class='btn btn-green' onclick='resetXo()'>جولة جديدة 🔄</button>":"")+"</div>";}
-window.playXo=async(i)=>{const r=doc(db,"xo_rooms",curXoCode),s=await getDoc(r);if(!s.exists())return;let d=s.data(),u=window.getPlayerId();if(d.turn!==u||d.board[i]||d.winner)return;let b=[...d.board];b[i]=d.p1===u?"❌":"⭕";const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let won=w.some(x=>b[x[0]]&&b[x[0]]===b[x[1]]&&b[x[1]]===b[x[2]]);let wn=won?(d.p1===u?d.p1Name:d.p2Name):(!b.includes("")?"draw":"");await updateDoc(r,{board:b,turn:d.p1===u?d.p2:d.p1,winner:wn,s1:d.s1+(won&&d.p1===u?1:0),s2:d.s2+(won&&d.p2===u?1:0)});};
-window.resetXo=async()=>{const r=doc(db,"xo_rooms",curXoCode),s=await getDoc(r);if(s.exists())await updateDoc(r,{board:["","","","","","","","",""],winner:"",turn:s.data().p1});};
-
-// 27. حجر ورقة مقص 1v1
-var curRpsCode="", rpsUnsub=null;
-window.createRpsRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();await setDoc(doc(db,"rps_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",c1:"",c2:"",s1:0,s2:0});listenRps(c);};
-window.joinRpsRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("rps-code-in").value.trim(),r=doc(db,"rps_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenRps(c);};
-function listenRps(c){curRpsCode=c;document.getElementById("rps-lobby").style.display="none";document.getElementById("rps-room-view").style.display="block";if(rpsUnsub)rpsUnsub();rpsUnsub=onSnapshot(doc(db,"rps_rooms",c),(s)=>{if(s.exists())renderRps(s.data());});}
-function renderRps(room){
-  const rv=document.getElementById("rps-room-view"),u=window.getPlayerId();
-  if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز حجر ورقة مقص:</p><h1 style='font-size:2.6rem;color:#06b6d4;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}
-  let amP1=room.p1===u,myC=amP1?room.c1:room.c2,body="";
-  if(room.c1&&room.c2){
-    let res="🤝 تعادل!";
-    if((room.c1==="🪨"&&room.c2==="✂️")||(room.c1==="📄"&&room.c2==="🪨")||(room.c1==="✂️"&&room.c2==="📄"))res="🏆 الفائز: "+room.p1Name;
-    else if(room.c1!==room.c2)res="🏆 الفائز: "+room.p2Name;
-    body="<div style='font-size:2.4rem;margin:12px 0;'>"+room.c1+" 🆚 "+room.c2+"</div><h3 style='color:#34d399;margin-bottom:12px;'>"+res+"</h3><button class='btn btn-green' onclick='nextRps()'>الجولة التالية 🔄</button>";
-  }else if(myC){
-    body="<h3 style='color:#fbbf24;margin:15px 0;'>تم قفل اختيارك ("+myC+") 🔒 بانتظار الخصم...</h3>";
-  }else{
-    body="<p style='margin-bottom:10px;'>اختر حركتك بالسر:</p><div style='display:flex;gap:10px;justify-content:center;'><button class='btn' style='font-size:1.8rem;padding:12px 18px;background:#1e293b;' onclick='pickRps(0)'>🪨</button><button class='btn' style='font-size:1.8rem;padding:12px 18px;background:#1e293b;' onclick='pickRps(1)'>📄</button><button class='btn' style='font-size:1.8rem;padding:12px 18px;background:#1e293b;' onclick='pickRps(2)'>✂️</button></div>";
-  }
-  rv.innerHTML="<div style='background:var(--bg);padding:16px;border-radius:16px;text-align:center;'><div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:10px;font-size:0.85rem;'><span>"+room.p1Name+": "+room.s1+"</span><span>"+room.p2Name+": "+room.s2+"</span></div>"+body+"</div>";
-}
-window.pickRps=async(idx)=>{let ch=["🪨","📄","✂️"][idx];const r=doc(db,"rps_rooms",curRpsCode),s=await getDoc(r);if(!s.exists())return;let d=s.data(),amP1=d.p1===window.getPlayerId(),c1=amP1?ch:d.c1,c2=amP1?d.c2:ch,s1=d.s1,s2=d.s2;if(c1&&c2){if((c1==="🪨"&&c2==="✂️")||(c1==="📄"&&c2==="🪨")||(c1==="✂️"&&c2==="📄"))s1++;else if(c1!==c2)s2++;}await updateDoc(r,{c1:c1,c2:c2,s1:s1,s2:s2});};
-window.nextRps=async()=>{await updateDoc(doc(db,"rps_rooms",curRpsCode),{c1:"",c2:""});};
-
-// 28. الكلمات المتسلسلة
-var curWcCode="", wcUnsub=null;
-window.createWcRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString();let startWords=["شمس","قمر","بحر","نجم","ورد","قلم","كتاب","سيف","أسد"];let w0=startWords[Math.floor(Math.random()*startWords.length)];await setDoc(doc(db,"wc_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",lastWord:w0,used:[w0],turn:u,s1:0,s2:0,msg:""});listenWc(c);};
-window.joinWcRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("wc-code-in").value.trim(),r=doc(db,"wc_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenWc(c);};
-function listenWc(c){curWcCode=c;document.getElementById("wc-lobby").style.display="none";document.getElementById("wc-room-view").style.display="block";if(wcUnsub)wcUnsub();wcUnsub=onSnapshot(doc(db,"wc_rooms",c),(s)=>{if(s.exists())renderWc(s.data());});}
-function renderWc(room){const rv=document.getElementById("wc-room-view"),u=window.getPlayerId();if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز الكلمات المتسلسلة:</p><h1 style='font-size:2.6rem;color:#f43f5e;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}let myT=room.turn===u,reqChar=normAr(room.lastWord).slice(-1);let banner=room.msg?"<div style='background:#450a0a;border:1px solid #ef4444;color:#fca5a5;padding:8px;border-radius:10px;margin-bottom:8px;font-size:0.85rem;'>"+room.msg+"</div>":"";rv.innerHTML="<div style='background:var(--bg);padding:16px;border-radius:16px;text-align:center;'>"+banner+"<div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:10px;font-size:0.85rem;'><span>"+room.p1Name+": "+room.s1+"⭐</span><span>"+room.p2Name+": "+room.s2+"⭐</span></div><p>آخر كلمة: <strong style='color:#60a5fa;font-size:1.2rem;'>"+room.lastWord+"</strong></p><h3 style='color:#fbbf24;margin:8px 0;'>المطلوب حرف: [ "+reqChar+" ]</h3>"+(myT?"<div style='display:flex;gap:8px;'><input type='text' id='wc-word-in' placeholder='كلمة تبدأ بحرف "+reqChar+"...' style='margin:0;'><button class='btn btn-green' onclick='sendWcWord()'>إرسال ⚡</button></div>":"<p style='color:#9ca3af;'>⏳ دور خصمك...</p>")+"</div>";}
-window.sendWcWord=async()=>{const inp=document.getElementById("wc-word-in"),w=inp?inp.value.trim():"";const r=doc(db,"wc_rooms",curWcCode),s=await getDoc(r);if(!s.exists())return;let d=s.data(),u=window.getPlayerId(),amP1=d.p1===u;if(d.turn!==u)return;let req=normAr(d.lastWord).slice(-1),cleanW=normAr(w);let startWords=["شمس","قمر","بحر","نجم","ورد","قلم","كتاب","سيف","أسد"];let newW=startWords[Math.floor(Math.random()*startWords.length)];if(cleanW.length<2||cleanW[0]!==req||(d.used||new Array()).includes(w)){let reason="❌ أخطأ "+window.getNick()+" وكتب ("+(w||"فارغ")+") بدل حرف ("+req+") فخسر الجولة ونال خصمه نقطة!";await updateDoc(r,{s1:d.s1+(!amP1?1:0),s2:d.s2+(amP1?1:0),lastWord:newW,used:[newW],turn:amP1?d.p2:d.p1,msg:reason});return;}await updateDoc(r,{lastWord:w,used:[...(d.used||new Array()),w],turn:amP1?d.p2:d.p1,msg:""});};
-
-
-// 29. سباق الرياضيات الذهني 1v1
-var curMtCode="", mtUnsub=null;
-function genMathQ(){let a=Math.floor(2+Math.random()*15),b=Math.floor(2+Math.random()*15),ans=a+b;let opts=[ans,ans+2,ans-1,ans+5].sort(()=>Math.random()-0.5);return{q:a+" + "+b+" = ؟",ans:ans,opts:opts};}
-window.createMathRoom=async()=>{let u=window.getPlayerId(),c=Math.floor(1000+Math.random()*9000).toString(),mq=genMathQ();await setDoc(doc(db,"math_rooms",c),{code:c,p1:u,p1Name:window.getNick(),p2:"",p2Name:"",q:mq.q,ans:mq.ans,opts:mq.opts,s1:0,s2:0,lastWin:""});listenMath(c);};
-window.joinMathRoom=async()=>{let u=window.getPlayerId(),c=document.getElementById("mt-code-in").value.trim(),r=doc(db,"math_rooms",c),s=await getDoc(r);if(!s.exists())return alert("الغرفة غير موجودة!");let d=s.data();if(!d.p2&&d.p1!==u)await updateDoc(r,{p2:u,p2Name:window.getNick()});listenMath(c);};
-function listenMath(c){curMtCode=c;document.getElementById("mt-lobby").style.display="none";document.getElementById("mt-room-view").style.display="block";if(mtUnsub)mtUnsub();mtUnsub=onSnapshot(doc(db,"math_rooms",c),(s)=>{if(s.exists())renderMath(s.data());});}
-function renderMath(room){const rv=document.getElementById("mt-room-view");if(!room.p2){rv.innerHTML="<div style='background:var(--bg);padding:20px;border-radius:16px;text-align:center;'><p>رمز سباق الرياضيات:</p><h1 style='font-size:2.6rem;color:#22c55e;'>"+room.code+"</h1><p>بانتظار الخصم...</p></div>";return;}let btns=room.opts.map(o=>"<button class='btn' style='background:#1e293b;font-size:1.3rem;padding:12px;' onclick='ansMath("+o+")'>"+o+"</button>").join("");rv.innerHTML="<div style='background:var(--bg);padding:16px;border-radius:16px;text-align:center;'><div style='display:flex;justify-content:space-between;background:#111827;padding:8px;border-radius:10px;margin-bottom:10px;font-size:0.85rem;'><span>"+room.p1Name+": "+room.s1+"⭐</span><span>"+room.p2Name+": "+room.s2+"⭐</span></div>"+(room.lastWin?"<p style='color:#34d399;font-size:0.85rem;margin-bottom:6px;'>⚡ أسرع إجابة: "+room.lastWin+"</p>":"")+"<h1 style='font-size:2rem;color:#fbbf24;margin:12px 0;'>"+room.q+"</h1><div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>"+btns+"</div></div>";}
-window.ansMath=async(val)=>{const r=doc(db,"math_rooms",curMtCode),s=await getDoc(r);if(!s.exists())return;let d=s.data(),amP1=d.p1===window.getPlayerId();if(val!==d.ans)return alert("❌ إجابة خاطئة! حاول بسرعة");let mq=genMathQ();await updateDoc(r,{q:mq.q,ans:mq.ans,opts:mq.opts,s1:d.s1+(amP1?1:0),s2:d.s2+(!amP1?1:0),lastWin:window.getNick()});};
-
-// 30. عجلة الحظ وصناديق التحديات الغامضة
-var wheelItems=["اعترف بسر لأول مرة 🤫","أرسل رسالة شكر لشخص عزيز 💌","قلد صوت حيوان لمدة 5 ثوانٍ 🦁","اشرب كوب ماء فوراً 💧","احكِ نكتة تضحك الجميع 😂","نفّذ حكم يختاره أصدقاؤك ⚖️","أرسل آخر صورة في معرض هاتفك 📸","تحدّى صديقك في لعبة أربعة تربح 🔴"];
-const boxChallenges=["🎁 صندوق الجرأة: أرسل إيموجي قلب لأول شخص في قائمة المحادثات!","🎁 صندوق الحقيقة: ما هو أكثر موقف محرج مررت به؟","🎁 صندوق التحدي: اكتب جملة باللهجة المصرية أو الخليجية الآن!","🎁 صندوق الحظ: لك حصانة من أي حكم في هذه الجلسة! 🛡️","🎁 صندوق السرعة: اكتب اسم 5 فواكه في 10 ثوانٍ!","🎁 صندوق المفاجأة: اختر شخصاً ينفذ حكماً بدلاً عنك! 👑"];
-window.addWheelItem=()=>{let v=document.getElementById("wh-custom-in").value.trim();if(!v)return;wheelItems.push(v);document.getElementById("wh-custom-in").value="";alert("✅ تمت إضافة ("+v+") إلى العجلة!");};
-window.spinCustomWheel=()=>{const disp=document.getElementById("wh-display");let count=0;let iv=setInterval(()=>{disp.innerText="🎡 "+wheelItems[Math.floor(Math.random()*wheelItems.length)];count++;if(count>18){clearInterval(iv);disp.style.borderColor="#34d399";}},90);};
-window.openMysteryBox=(idx)=>{const el=document.getElementById("mbox-"+idx);if(el){el.innerHTML="<span style='font-size:0.85rem;color:#fff;'>"+boxChallenges[idx]+"</span>";el.style.background="#1e3a8a";}};
-window.initMysteryBoxes=()=>{const boxEl=document.getElementById("mystery-boxes");if(!boxEl)return;boxEl.innerHTML=boxChallenges.map((txt,i)=>"<div id='mbox-"+i+"' onclick='openMysteryBox("+i+")' style='background:#1f2937;border:2px solid #eab308;border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer;font-size:1.5rem;'>🎁<br><span style='font-size:0.8rem;'>صندوق "+(i+1)+"</span></div>").join("");};
 
 window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
 window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("تعذر فتح نافذة Google، تأكد من السماح بالنوافذ المنبثقة: " + e.message); } };
