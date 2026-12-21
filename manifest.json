@@ -1,6 +1,8 @@
 {
-  "name": "موقع أحمد المحاني",
+  "id": "ahmad-mahani-app",
+  "name": "موقع أحمد المحاني التفاعلي",
   "short_name": "أحمد المحاني",
+  "description": "منصة ألعاب أونلاين وأدوات ذكاء اصطناعي وتواصل تفاعلي",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
@@ -11,7 +13,13 @@
       "src": "https://flaticon.com",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
