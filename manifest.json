@@ -1,11 +1,17 @@
 {
-  "name": "موقع أحمد المجاني 100%",
-  "short_name": "موقع أحمد",
+  "name": "موقع أحمد المحاني",
+  "short_name": "أحمد المحاني",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070a12",
+  "background_color": "#090d16",
   "theme_color": "#3b82f6",
+  "orientation": "portrait",
   "icons": [
-    { "src": "https://flaticon.com", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
