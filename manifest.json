@@ -1,0 +1,25 @@
+{
+  "id": "ahmad-mahani-app",
+  "name": "موقع أحمد المحاني التفاعلي",
+  "short_name": "أحمد المحاني",
+  "description": "منصة ألعاب أونلاين وأدوات ذكاء اصطناعي وتواصل تفاعلي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

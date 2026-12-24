@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع أحمد المجاني 100% | ألعاب أونلاين، مافيا، برا السالفة، صارحني وأدوات ذكية</title>
+<meta name="description" content="استمتع بأقوى 15 لعبة وأداة مجانية في مكان واحد: لعبة المافيا أونلاين، برا السالفة، ارسم وخمّن، القنبلة الموقوتة، معركة السفن، صارحني، مقالب الأصحاب، زخرفة الأسماء وحاسبة المعدل.">
+<meta name="keywords" content="موقع أحمد, لعبة مافيا اونلاين, لعبة برا السالفة, ارسم وخمن, صارحني, مقالب روابط, زخرفة اسماء, حاسبة المعدل, العاب جماعية اونلاين">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="⚡ موقع أحمد المجاني 100% | ألعاب جماعية وأدوات ذكية">
+<meta property="og:description" content="15 لعبة وأداة مجانية للجلسات والستوري: مافيا، برا السالفة، ارسم وخمّن، صارحني، ومقالب الأصحاب!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.io">
+<style>
+:root { --bg:#070a12; --card:#111827; --border:#1f2937; --primary:#3b82f6; --accent:#10b981; --purple:#8b5cf6; --orange:#f59e0b; --pink:#ec4899; --red:#ef4444; --text:#f9fafb; --muted:#9ca3af; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,sans-serif; }
+body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+header { background:rgba(17,24,39,0.92); border-bottom:1px solid var(--border); padding:15px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
+.logo { font-size:1.2rem; font-weight:800; color:#60a5fa; cursor:pointer; }
+.home-btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:7px 14px; border-radius:10px; cursor:pointer; font-size:0.85rem; display:none; }
+#home-view { flex:1; max-width:950px; width:100%; margin:0 auto; padding:35px 5%; text-align:center; }
+.hero-title { font-size:clamp(1.8rem,5vw,2.5rem); font-weight:900; margin-bottom:10px; background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-sub { color:var(--muted); margin-bottom:30px; font-size:0.98rem; }
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; text-align:right; }
+.menu-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; cursor:pointer; transition:0.2s; }
+.menu-card:hover { transform:translateY(-3px); border-color:var(--primary); }
+.menu-card .ico { font-size:2rem; margin-bottom:10px; display:block; }
+.menu-card h3 { font-size:1.1rem; margin-bottom:5px; }
+.menu-card p { color:var(--muted); font-size:0.83rem; line-height:1.45; }
+.sec-view { display:none; flex:1; max-width:900px; width:100%; margin:15px auto 40px; padding:0 5%; }
+.tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:15px; scrollbar-width:none; }
+.tab { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:9px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; font-weight:600; font-size:0.88rem; }
+.tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.tool-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; display:none; }
+.tool-box.active { display:block; }
+h2 { font-size:1.28rem; margin-bottom:8px; }
+p.desc { color:var(--muted); font-size:0.88rem; margin-bottom:16px; line-height:1.5; }
+input, textarea, select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:12px 14px; border-radius:12px; font-size:0.95rem; margin-bottom:12px; outline:none; }
+.btn { background:var(--primary); color:#fff; border:none; padding:11px 18px; border-radius:12px; font-weight:600; cursor:pointer; font-size:0.9rem; }
+.btn-green { background:var(--accent); } .btn-purple { background:var(--purple); } .btn-orange { background:var(--orange); color:#000; } .btn-pink { background:var(--pink); } .btn-red { background:var(--red); }
+.result-area { margin-top:16px; padding:16px; background:var(--bg); border:1px dashed var(--border); border-radius:14px; text-align:center; }
+.fancy-item, .msg-item { display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:11px 14px; border-radius:12px; border:1px solid var(--border); margin-bottom:9px; text-align:right; gap:10px; }
+.row-inputs { display:flex; gap:8px; margin-bottom:10px; } .row-inputs input { margin-bottom:0; }
+.xo-board { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:270px; margin:15px auto; }
+.xo-cell { aspect-ratio:1; background:var(--bg); border:2px solid var(--border); border-radius:14px; font-size:2.2rem; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.xo-cell.x { color:#60a5fa; } .xo-cell.o { color:#f472b6; }
+.score-bar { display:flex; justify-content:space-around; background:var(--bg); padding:10px; border-radius:12px; border:1px solid var(--border); max-width:270px; margin:0 auto; }
+.stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px; }
+.stat-card { background:var(--bg); padding:14px; border-radius:12px; text-align:center; border:1px solid var(--border); }
+.stat-card h3 { color:#60a5fa; font-size:1.4rem; }
+footer { text-align:center; padding:18px; color:var(--muted); font-size:0.82rem; border-top:1px solid var(--border); }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3b82f6">
+<style>
+body.light-mode { --bg:#f3f4f6; --card:#ffffff; --border:#d1d5db; --text:#111827; --muted:#4b5563; }
+body.light-mode input, body.light-mode textarea, body.light-mode select { color:#111827; }
+</style>
+
+<style>
+html, body { max-width: 100% !important; overflow-x: hidden !important; position: relative !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+header, #home-view, .sec-view, #ad-container, footer { max-width: 100vw !important; box-sizing: border-box !important; }
+</style>
+<style>
+html, body { max-width: 100% !important; overflow-x: hidden !important; position: relative !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+header, #home-view, .sec-view, #ad-container, footer { max-width: 100vw !important; box-sizing: border-box !important; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+<script src="./additions.js"></script>
+<script src="./wheel_fix.js"></script>
+</head>
+<body>
+<header style="padding:10px 3%;gap:6px;flex-wrap:wrap;">
+  <div class="logo" style="font-size:1.05rem;" onclick="goHome()">⚡ موقع أحمد</div>
+  <div style="display:flex;gap:5px;align-items:center;margin-right:auto;">
+    <button class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.8rem;" onclick="toggleTheme()" id="theme-btn">☀️</button>
+    <button class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.8rem;position:relative;" onclick="showNotifs()">🔔<span id="notif-dot" style="display:none;position:absolute;top:2px;right:2px;width:7px;height:7px;background:#ef4444;border-radius:50%;"></span></button>
+    <button id="admin-hdr-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;border-color:#f59e0b;color:#fbbf24;" onclick="openAdminModal()">👑 الإدارة</button>
+    <button id="edit-nick-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;border-color:#60a5fa;color:#60a5fa;" onclick="openNickModal()">✏️ اسمي</button>
+    <a href="./AhmadApp.apk" download="AhmadApp.apk" class="home-btn" style="padding:5px 9px;font-size:0.78rem;border-color:#10b981;color:#34d399;text-decoration:none;">📲 التطبيق</a>
+    <button id="auth-hdr-btn" class="home-btn" style="display:inline-block;padding:5px 8px;font-size:0.78rem;border-color:#10b981;color:#10b981;" onclick="if(window.toggleAuthHdr){window.toggleAuthHdr();}else{alert('جاري الاتصال بالسيرفر، انتظر ثانية واضغط مجدداً...');}">🔵 دخول</button>
+    <button id="home-btn" class="home-btn" style="padding:5px 8px;font-size:0.78rem;" onclick="goHome()">🏠</button>
+  </div>
+</header>
+<div id="home-view">
+  <h1 class="hero-title">مرحباً بك في موقع أحمد المجاني 100%</h1>
+  <p class="hero-sub">اختر القسم الذي يناسبك واستمتع بأقوى الأدوات والألعاب والرسائل السرية مجاناً</p>
+  <button class="btn btn-green" style="margin-bottom:25px;padding:10px 22px;" onclick="shareSite()">📤 شارك الموقع مع أصحابك</button>
+  <div style="max-width:600px;margin:0 auto 20px;">
+    <input type="text" id="home-search" placeholder="🔍 ابحث عن لعبة أو أداة (مثال: مافيا، زخرفة، صارحني)..." oninput="filterHomeCards()" style="margin-bottom:10px;text-align:center;">
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+      <button class="tab active" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('all',this)">✨ الكل (30)</button>
+      <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('online',this)">🎮 ألعاب أونلاين</button>
+      <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('social',this)">💬 تواصل ومقالب</button>
+      <button class="tab" style="padding:6px 12px;font-size:0.8rem;" onclick="setHomeCat('tools',this)">🛠️ أدوات ذكية</button>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-tools')"><span class="ico">🛠️</span><h3>1. صندوق الأدوات الذكية</h3><p>زخرفة الأسماء، حاسبة المعدل، تقسيم الفاتورة، واتساب، QR، كلمات مرور، وعداد النصوص.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-games')"><span class="ico">🕹️</span><h3>2. ركن الألعاب والمقالب</h3><p>6 مقالب مصلّحة، صراحة وتحدي، قرعة الأصحاب، X-O، واختبار سرعة ردة الفعل.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-crush')"><span class="ico">💘</span><h3>3. رادار الإعجاب السري</h3><p>اكتب يوزر الإنستا لمن تحب وأنشئ رابط تطابق سري لا يكشف اسمك إلا إذا بادلك الشعور!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-love')"><span class="ico">❤️</span><h3>4. مقياس الحب والتوافق</h3><p>اكتب اسمين واكتشف نسبة الحب والانسجام بينهما مع تحليل طريف لثنائيكما.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-ngl')"><span class="ico">📩</span><h3>5. صارحني (رسائل مجهولة)</h3><p>سجّل دخولك بحساب Google واحصل على رابط للستوري لتصلك رسائل أصدقائك بسرية.</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-chat')"><span class="ico">💬</span><h3>6. غرفة الدردشة الحية</h3><p>تحدث مباشرة مع زوار الموقع مع ميزة الرد، التفاعلات، والاسم المستعار!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-poll')"><span class="ico">🗳️</span><h3>7. مستشار القرارات (تصويت)</h3><p>محتار بين خيارين أو أكثر؟ انشر استطلاعك ودع الناس تصوّت لمساعدتك في القرار!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-confess')"><span class="ico">📢</span><h3>8. حائط الاعترافات العامة</h3><p>اكتب اعترافك أو فضفضتك للجميع بدون ظهور اسمك وتفاعل مع اعترافات الآخرين!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-ideas')"><span class="ico">💡</span><h3>9. بنك الأفكار والمقترحات</h3><p>اقترح ميزات جديدة للموقع أو أفكار مشاريع وصوّت للأفكار الأفضل!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-mafia')" style="border-color:#ef4444;"><span class="ico">🕵️</span><h3>10. لعبة المافيا أونلاين</h3><p>أنشئ غرفة مع أصحابك! توزيع أدوار سري وشات ذكي للنهار والليل وتصويت حي!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-spy')" style="border-color:#f59e0b;"><span class="ico">🕵️‍♂️</span><h3>11. لعبة برا السالفة أونلاين</h3><p>اختر الفئة واكتشف مين الشخص اللي برا السالفة من خلال الأسئلة والتصويت!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-draw')" style="border-color:#ec4899;"><span class="ico">🎨</span><h3>12. لعبة ارسم وخمّن</h3><p>ارسم الكلمة السرية بإصبعك وخلي أصحابك يخمنوها لحظة بلحظة ويكسبوا النقاط!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-bomb')" style="border-color:#ef4444;"><span class="ico">💣</span><h3>13. القنبلة الموقوتة أونلاين</h3><p>اكتب كلمة صحيحة قبل ما تنفجر القنبلة بيدك وتنتقل لصاحبك!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-court')" style="border-color:#8b5cf6;"><span class="ico">⚖️</span><h3>14. محكمة الأصحاب</h3><p>اعرض موقفك أو خلافك ودع أعضاء الموقع يحكمون: معك حق أم مخطئ!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-ship')" style="border-color:#3b82f6;"><span class="ico">🚢</span><h3>15. معركة السفن (1v1)</h3><p>اخفِ سفنك على الشبكة وأطلق القذائف لتدمير أسطول صديقك أونلاين!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-quiz')" style="border-color:#10b981;"><span class="ico">🧠</span><h3>16. تحدي المعلومات السريع</h3><p>اختبر ذكاءك وسرعتك في 10 أسئلة متنوعة وتصدر لوحة شرف الموقع!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-wyr')" style="border-color:#f59e0b;"><span class="ico">🎲</span><h3>17. لو خيروك بالنسب الحية</h3><p>اختر بين أصعب المواقف وشاهد نسبة تصويت الأعضاء الحقيقية وأضف أسئلتك!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-capsule')" style="border-color:#8b5cf6;"><span class="ico">⏳</span><h3>18. كبسولة الزمن السرية</h3><p>اكتب رسالة للمستقبل وقفلها بتاريخ محدد؛ لن تفتح إلا في موعدها!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-vocal')" style="border-color:#10b981;"><span class="ico">🎤</span><h3>19. إزالة الموسيقى بالذكاء الاصطناعي</h3><p>افصل صوت المغني عن الموسيقى مجاناً واحفظ الملف بنفس الاسم مع 🎵❌!</p></div>
+    <div class="menu-card" data-cat="tools" onclick="openSection('sec-vidvocal')" style="border-color:#f59e0b;"><span class="ico">🎬</span><h3>20. إزالة الموسيقى من الفيديو (AI)</h3><p>ارفع أي فيديو وسيحذف الذكاء الاصطناعي موسيقى الخلفية ويبقي الصوت ويرده كفيديو مع 🎵❌!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-c4')" style="border-color:#ef4444;"><span class="ico">🔴🟡</span><h3>21. أربعة تربح (Connect 4)</h3><p>صفّ 4 أقراص متتالية أفقياً أو عمودياً أو قطرياً لتهزم خصمك 1v1!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-code')" style="border-color:#10b981;"><span class="ico">🎯</span><h3>22. كاسر الشيفرة (1v1)</h3><p>خمّن الرقم السري المكون من 4 خانات لخصمك مع تلميحات ذكية!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-mem')" style="border-color:#3b82f6;"><span class="ico">🧠</span><h3>23. تحدي الذاكرة (1v1)</h3><p>بطاقات مقلوبة يتناوب اللاعبان على مطابقة أزواجها؛ الأعلى نقاطاً يفوز!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-mine')" style="border-color:#f59e0b;"><span class="ico">💣</span><h3>24. كاسحة الألغام (1v1)</h3><p>افتح المربعات الآمنة في الشبكة المشتركة وتجنب الألغام الـ 7!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-know')" style="border-color:#ec4899;"><span class="ico">💬</span><h3>25. تحدي هل تعرفني؟ (1v1)</h3><p>اختر إجابتك عن مواقف مسلية وعلى شريكك أو صديقك تخمين اختيارك!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-xo')" style="border-color:#8b5cf6;"><span class="ico">❌⭕</span><h3>26. إكس أو المتطورة (XO 1v1)</h3><p>تحدي السرعة والذكاء 1 ضد 1 مباشرة مع عداد انتصارات وزر إعادة اللعب!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-rps')" style="border-color:#06b6d4;"><span class="ico">✂️</span><h3>27. حجر ورقة مقص (1v1)</h3><p>اختر حركتك بالسر ولن تنكشف لخصمك إلا بعد أن يختار هو أيضاً!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-wchain')" style="border-color:#f43f5e;"><span class="ico">🔠</span><h3>28. الكلمات المتسلسلة (إقصاء فوري)</h3><p>ابدأ كلمتك بآخر حرف من كلمة خصمك؛ أي خطأ أو تكرار يعني خسارة الجولة فوراً!</p></div>
+    <div class="menu-card" data-cat="online" onclick="openSection('sec-math')" style="border-color:#22c55e;"><span class="ico">🧮</span><h3>29. سباق الرياضيات الذهني (1v1)</h3><p>معادلات سريعة تظهر للطرفين معاً؛ أسرع من يضغط الإجابة الصحيحة يكسب النقطة!</p></div>
+    <div class="menu-card" data-cat="social" onclick="openSection('sec-wheel')" style="border-color:#eab308;"><span class="ico">🎡</span><h3>30. عجلة الحظ وصناديق التحديات</h3><p>أدر عجلة الكلمات والحظوظ أو افتح صناديق التحديات الغامضة مع أصدقائك!</p></div>
+  </div>
+</div>
+<div id="sec-tools" class="sec-view">
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('sec-tools','fancy',this)">✨ زخرفة الأسماء</button>
+    <button class="tab" onclick="openTab('sec-tools','gpa',this)">🎓 حاسبة المعدل</button>
+    <button class="tab" onclick="openTab('sec-tools','split',this)">💸 تقسيم الحساب</button>
+    <button class="tab" onclick="openTab('sec-tools','wa',this)">💬 رابط واتساب</button>
+    <button class="tab" onclick="openTab('sec-tools','qr',this)">📱 صانع QR</button>
+    <button class="tab" onclick="openTab('sec-tools','pass',this)">🔐 كلمة مرور</button>
+    <button class="tab" onclick="openTab('sec-tools','text',this)">📝 عداد النصوص</button>
+  </div>
+  <div id="fancy" class="tool-box active">
+    <h2>زخرفة الأسماء والبايو</h2><p class="desc">اكتب اسمك واحصل على أشكال مزخرفة للنسخ</p>
+    <input type="text" id="fancy-in" placeholder="اكتب اسمك هنا..." oninput="makeFancy()"><div id="fancy-list"></div>
+  </div>
+  <div id="gpa" class="tool-box">
+    <h2>حاسبة المعدل الجامعي والمدرسي</h2><p class="desc">أدخل علاماتك (من 100) وعدد الساعات</p>
+    <div id="gpa-rows">
+      <div class="row-inputs"><input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3"></div>
+      <div class="row-inputs"><input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:10px;"><button class="btn" onclick="addGpaRow()">+ مادة</button><button class="btn btn-green" onclick="calcGPA()">احسب المعدل</button></div>
+    <div id="gpa-res" class="result-area" style="display:none;"><h3 id="gpa-val" style="font-size:1.8rem;color:#60a5fa;"></h3><p id="gpa-grade" style="color:var(--accent);margin-top:5px;font-weight:bold;"></p></div>
+  </div>
+  <div id="split" class="tool-box">
+    <h2>تقسيم الفاتورة بين الأصحاب</h2><p class="desc">احسب حصة كل شخص من الفاتورة</p>
+    <input type="number" id="sp-total" placeholder="المبلغ الإجمالي"><input type="number" id="sp-people" placeholder="عدد الأشخاص">
+    <button class="btn btn-orange" onclick="calcSplit()">قسّم المبلغ</button>
+    <div id="sp-res" class="result-area" style="display:none;"><p style="color:var(--muted);">حصة كل شخص:</p><h2 id="sp-each" style="font-size:2rem;color:#fbbf24;margin-top:6px;"></h2></div>
+  </div>
+  <div id="wa" class="tool-box">
+    <h2>صانع روابط واتساب المباشرة</h2><p class="desc">راسل أي رقم على واتساب فوراً دون حفظه</p>
+    <input type="tel" id="wa-num" placeholder="رقم الهاتف مع رمز الدولة (مثال: 9639xxxxxxxx)">
+    <input type="text" id="wa-msg" placeholder="الرسالة (اختياري)">
+    <button class="btn btn-green" onclick="makeWA()">إنشاء الرابط</button>
+    <div id="wa-res" class="result-area" style="display:none;"><p id="wa-link" style="word-break:break-all;color:#60a5fa;margin-bottom:12px;direction:ltr;"></p><button class="btn" onclick="copyRaw(document.getElementById('wa-link').innerText,this)">نسخ الرابط</button><a id="wa-open" href="#" target="_blank" class="btn btn-green" style="text-decoration:none;margin-right:8px;">فتح واتساب</a></div>
+  </div>
+  <div id="qr" class="tool-box">
+    <h2>توليد رمز QR فوري</h2><p class="desc">حوّل أي نص أو رابط إلى صورة باركود</p>
+    <input type="text" id="qr-input" placeholder="اكتب النص أو الرابط هنا...">
+    <button class="btn" onclick="makeQR()">توليد الباركود</button>
+    <div id="qr-res" class="result-area" style="display:none;"><canvas id="qr-canvas" style="border-radius:12px;background:#fff;padding:12px;max-width:100%;"></canvas><br><br><button class="btn btn-green" onclick="downloadQR()">تحميل الصورة (PNG)</button></div>
+  </div>
+  <div id="pass" class="tool-box">
+    <h2>مولد كلمات المرور القوية</h2><p class="desc">أنشئ كلمة مرور عشوائية آمنة</p>
+    <select id="pass-len"><option value="12">12 حرف</option><option value="16" selected>16 حرف</option><option value="24">24 حرف</option></select>
+    <button class="btn" onclick="makePass()">توليد كلمة مرور</button>
+    <div id="pass-res" class="result-area" style="display:none;"><h3 id="pass-val" style="font-family:monospace;letter-spacing:1px;margin-bottom:12px;direction:ltr;"></h3><button class="btn btn-green" onclick="copyRaw(document.getElementById('pass-val').innerText,this)">نسخ كلمة المرور</button></div>
+  </div>
+  <div id="text" class="tool-box">
+    <h2>محلل وعداد النصوص</h2><p class="desc">احسب عدد الكلمات والحروف ووقت القراءة</p>
+    <textarea id="txt-area" rows="5" placeholder="اكتب أو الصق النص هنا..." oninput="countText()"></textarea>
+    <div class="stats-grid"><div class="stat-card"><h3 id="c-words">0</h3><span>كلمة</span></div><div class="stat-card"><h3 id="c-chars">0</h3><span>حرف</span></div><div class="stat-card"><h3 id="c-time">0</h3><span>دقيقة قراءة</span></div></div>
+  </div>
+</div>
+<div id="sec-games" class="sec-view">
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('sec-games','prank',this)">🎭 صانع المقالب</button>
+    <button class="tab" onclick="openTab('sec-games','truth',this)">🔥 صراحة وتحدي</button>
+    <button class="tab" onclick="openTab('sec-games','wheel',this)">🎲 قرعة الأصحاب</button>
+    <button class="tab" onclick="openTab('sec-games','xo',this)">🎮 لعبة X-O</button>
+    <button class="tab" onclick="openTab('sec-games','react',this)">⏱️ سرعة ردة الفعل</button>
+  </div>
+  <div id="prank" class="tool-box active">
+    <h2>🎭 صانع روابط المقالب (6 مقالب مصلّحة)</h2>
+    <p class="desc">اختر نوع المقلب، اكتب اسم صديقك ورسالتك المضحكة، ثم انسخ الرابط وأرسله له!</p>
+    <select id="pr-type">
+      <option value="hack">💻 1. شاشة التهكير الوهمية</option>
+      <option value="run">🏃‍♂️ 2. الزر الهارب (لا يمكن الضغط على لا)</option>
+      <option value="flip">🔄 3. مقلب الشاشة المقلوبة</option>
+      <option value="bat">🪫 4. تحذير البطارية 1% وإغلاق الهاتف</option>
+      <option value="crack">💥 5. مقلب كسر زجاج الشاشة</option>
+      <option value="virus">🚨 6. فيروس تشفير الصور والملفات</option>
+    </select>
+    <input type="text" id="pr-name" placeholder="اسم صديقك (مثال: محمد)">
+    <input type="text" id="pr-q" placeholder="سؤال الزر الهارب (مثال: رح تعزمني عالعشاء؟)">
+    <textarea id="pr-msg" rows="2" placeholder="رسالتك بعد انكشاف المقلب (مثال: تعيش وتاكل غيرها 😂)"></textarea>
+    <button class="btn btn-red" onclick="makePrank()">إنشاء رابط المقلب</button>
+    <div id="pr-res" class="result-area" style="display:none;"><p id="pr-link" style="word-break:break-all;color:#f87171;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-green" onclick="copyRaw(document.getElementById('pr-link').innerText,this)">نسخ رابط المقلب</button></div>
+  </div>
+  <div id="truth" class="tool-box">
+    <h2>لعبة صراحة وتحدي (بدون تكرار)</h2><p class="desc">اختر سؤال صراحة أو تحدي جريء للجلسة!</p>
+    <div style="display:flex;gap:10px;justify-content:center;"><button class="btn btn-pink" onclick="getChallenge('truth')">🗣️ سؤال صراحة</button><button class="btn btn-orange" onclick="getChallenge('dare')">⚡ تحدي جريء</button></div>
+    <div id="td-res" class="result-area" style="display:none;"><span id="td-type" style="font-size:0.85rem;color:var(--muted);"></span><h3 id="td-text" style="font-size:1.3rem;margin-top:10px;line-height:1.6;"></h3></div>
+  </div>
+  <div id="wheel" class="tool-box">
+    <h2>قرعة الأصحاب واختيار الفائز</h2><p class="desc">اكتب الأسماء أو الخيارات واسحب القرعة!</p>
+    <textarea id="wheel-names" rows="4" placeholder="اكتب كل اسم في سطر جديد..."></textarea>
+    <button class="btn btn-purple" onclick="spinWheel()">🎲 اسحب القرعة الآن</button>
+    <div id="wheel-res" class="result-area" style="display:none;"><p style="color:var(--muted);">الاختيار الفائز:</p><h2 id="winner-name" style="font-size:2rem;color:#34d399;margin-top:8px;"></h2></div>
+  </div>
+  <div id="xo" class="tool-box">
+    <h2>تحدي X-O بين الأصحاب</h2><p class="desc">الدور الآن للاعب: <strong id="xo-turn" style="color:#60a5fa;">X</strong></p>
+    <div class="score-bar"><span>لاعب X: <strong id="sc-x" style="color:#60a5fa;">0</strong></span><span>لاعب O: <strong id="sc-o" style="color:#f472b6;">0</strong></span></div>
+    <div class="xo-board" id="xo-board"></div>
+    <div style="text-align:center;"><p id="xo-status" style="margin-bottom:12px;font-weight:bold;color:var(--accent);"></p><button class="btn" onclick="resetXO()">جولة جديدة</button></div>
+  </div>
+  <div id="react" class="tool-box">
+    <h2>⏱️ اختبار سرعة ردة الفعل</h2><p class="desc">انتظر حتى يتحول المربع إلى الأخضر ثم اضغط بأقصى سرعة!</p>
+    <div id="rt-box" onclick="handleRtClick()" style="background:#ef4444;height:170px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:bold;cursor:pointer;user-select:none;margin-bottom:15px;">اضغط هنا للبدء</div>
+    <h3 style="margin-bottom:10px;">🏆 أسرع 5 لاعبين بالموقع:</h3>
+    <div id="rt-board"><p style="color:var(--muted);font-size:0.85rem;">جاري التحميل...</p></div>
+  </div>
+</div>
+
+<div id="sec-crush" class="sec-view">
+  <div class="tool-box active">
+    <h2>💘 رادار الإعجاب السري</h2><p class="desc">اكتب يوزر الإنستا تبعك ويوزر من تحب؛ لن ينكشف اسمك إلا إذا دخل وكتب يوزرك أيضاً!</p>
+    <input type="text" id="cr-me" placeholder="يوزر الإنستا الخاص بك"><input type="text" id="cr-target" placeholder="يوزر الشخص الذي تحبه"><input type="text" id="cr-hint" placeholder="تلميح سري يظهر له">
+    <button class="btn btn-pink" onclick="makeCrushLink()">إنشاء رابط التطابق السري</button>
+    <div id="cr-res" class="result-area" style="display:none;"><p id="cr-link" style="word-break:break-all;color:#f472b6;margin-bottom:12px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-green" onclick="copyRaw(document.getElementById('cr-link').innerText,this)">نسخ الرابط السري</button></div>
+  </div>
+</div>
+
+<div id="sec-love" class="sec-view">
+  <div class="tool-box active">
+    <h2>❤️ مقياس الحب والتوافق</h2><p class="desc">اكتب اسمين لاكتشاف نسبة التوافق والانسجام!</p>
+    <input type="text" id="lv-1" placeholder="الاسم الأول"><input type="text" id="lv-2" placeholder="الاسم الثاني">
+    <button class="btn btn-pink" onclick="calcLove()">احسب نسبة الحب 💘</button>
+    <div id="lv-res" class="result-area" style="display:none;"><h2 id="lv-pct" style="font-size:2.8rem;color:#f472b6;"></h2><p id="lv-msg" style="color:#fff;font-size:1.1rem;margin-top:10px;font-weight:bold;"></p></div>
+  </div>
+</div>
+<div id="sec-ngl" class="sec-view">
+  <div class="tool-box active">
+    <h2>📩 صارحني - رسائل مجهولة للستوري</h2><p class="desc">سجّل دخولك بحساب Google للحصول على رابطك الخاص واستقبال الرسائل المجهولة!</p>
+    <div id="ngl-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 تسجيل الدخول باستخدام Google</button></div>
+    <div id="ngl-logged-in" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;background:var(--bg);padding:12px;border-radius:12px;"><span>أهلاً، <strong id="user-name" style="color:#60a5fa;"></strong></span><button class="btn btn-red" style="padding:6px 12px;font-size:0.8rem;" onclick="logoutGoogle()">خروج</button></div>
+      <div class="result-area" style="margin-top:0;margin-bottom:18px;"><p id="my-ngl-url" style="word-break:break-all;color:#a78bfa;margin-bottom:10px;direction:ltr;font-size:0.85rem;"></p><button class="btn btn-purple" onclick="copyRaw(document.getElementById('my-ngl-url').innerText,this)">نسخ رابط الستوري</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📥 صندوق الرسائل:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadMessages()">تحديث 🔄</button></div>
+      <div id="messages-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-chat" class="sec-view">
+  <div class="tool-box active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+      <h2>💬 غرفة الدردشة الاحترافية</h2>
+      <div id="nick-box" style="display:none;gap:6px;"><input type="text" id="chat-nick" placeholder="اسم مستعار..." style="width:130px;padding:6px 10px;margin:0;font-size:0.85rem;"><button class="btn" style="padding:6px 10px;font-size:0.8rem;" onclick="saveNick()">حفظ</button></div>
+    </div>
+    <div id="chat-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للمشاركة</button></div>
+    <div id="chat-logged-in" style="display:none;">
+      <div id="chat-box" style="height:340px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px;"></div>
+      <div id="reply-preview" style="display:none;background:#1e293b;padding:7px 12px;border-radius:10px;margin-bottom:8px;justify-content:space-between;align-items:center;border-right:3px solid #3b82f6;"><span id="reply-txt" style="font-size:0.82rem;color:#cbd5e1;"></span><span style="cursor:pointer;color:#ef4444;" onclick="cancelReply()">✖</span></div>
+      <div style="display:flex;gap:6px;padding-bottom:8px;"><button class="tab" style="padding:5px 10px;" onclick="addEmoji('😂')">😂</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('❤️')">❤️</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('🔥')">🔥</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('👑')">👑</button><button class="tab" style="padding:5px 10px;" onclick="addEmoji('😎')">😎</button></div>
+      <div style="display:flex;gap:8px;"><input type="text" id="chat-input" placeholder="اكتب رسالتك..." style="margin:0;" onkeypress="if(event.key==='Enter') sendChatMsg()"><button class="btn btn-green" onclick="sendChatMsg()">إرسال</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-poll" class="sec-view">
+  <div class="tool-box active">
+    <h2>🗳️ مستشار القرارات (استطلاعات الرأي)</h2>
+    <div id="poll-logged-out" style="text-align:center;padding:10px;margin-bottom:15px;background:var(--bg);border-radius:12px;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك لنشر استطلاع أو التصويت</button></div>
+    <div id="poll-creator" style="display:none;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px;">
+      <input type="text" id="poll-q" placeholder="اكتب سؤالك أو حيرتك..."><div id="poll-opts-list"><input type="text" class="p-opt" placeholder="الخيار الأول"><input type="text" class="p-opt" placeholder="الخيار الثاني"></div>
+      <div style="display:flex;gap:8px;"><button class="btn" style="background:#374151;" onclick="addPollOpt()">+ خيار</button><button class="btn btn-purple" onclick="createPoll()">نشر الاستطلاع 🚀</button></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📊 الاستطلاعات المفتوحة:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadPolls()">تحديث 🔄</button></div>
+    <div id="polls-feed"></div>
+  </div>
+</div>
+
+<div id="sec-confess" class="sec-view">
+  <div class="tool-box active">
+    <h2>📢 حائط الاعترافات العامة</h2><p class="desc">اكتب اعترافك للجميع بدون ظهور اسمك!</p>
+    <textarea id="cf-txt" rows="3" placeholder="اكتب اعترافك السري هنا..."></textarea><button class="btn btn-pink" onclick="postConfess()">نشر الاعتراف 🕵️</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;"><h3>📜 أحدث الاعترافات:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadConfess()">تحديث 🔄</button></div>
+    <div id="cf-feed"></div>
+  </div>
+</div>
+
+<div id="sec-ideas" class="sec-view">
+  <div class="tool-box active">
+    <h2>💡 بنك الأفكار والمقترحات</h2><p class="desc">اقترح أفكاراً وصوّت للأفضل!</p>
+    <input type="text" id="id-title" placeholder="عنوان الفكرة..."><textarea id="id-desc" rows="2" placeholder="شرح الفكرة..."></textarea><button class="btn btn-orange" onclick="postIdea()">نشر الفكرة 💡</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;"><h3>🚀 الأفكار المقترحة:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadIdeas()">تحديث 🔄</button></div>
+    <div id="id-feed"></div>
+  </div>
+</div>
+
+<div id="sec-mafia" class="sec-view">
+  <div class="tool-box active">
+    <h2>🕵️ لعبة المافيا أونلاين (بالشات الذكي)</h2>
+    <div id="mf-logged-out" style="display:none;" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للعب المافيا</button></div>
+    <div id="mf-lobby" style="display:block;">
+      <button class="btn btn-red" style="width:100%;margin-bottom:15px;" onclick="createMafiaRoom()">➕ إنشاء غرفة جديدة</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="mf-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinMafiaRoom()">دخول</button></div></div>
+    </div>
+    <div id="mf-room-view" style="display:none;"></div>
+    <div id="mf-chat-wrap" style="display:none;margin-top:15px;background:var(--bg);padding:15px;border-radius:16px;border:1px solid var(--border);">
+      <h4 id="mf-chat-title" style="margin-bottom:10px;color:#60a5fa;">💬 نقاش الغرفة</h4>
+      <div id="mf-chat-box" style="height:190px;overflow-y:auto;background:#070a12;padding:10px;border-radius:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;border:1px solid #1f2937;"></div>
+      <div id="mf-chat-controls" style="display:flex;gap:8px;"><input type="text" id="mf-chat-in" placeholder="اكتب رأيك..." style="margin:0;" onkeypress="if(event.key==='Enter') sendMafiaChat()"><button class="btn btn-green" onclick="sendMafiaChat()">إرسال</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="sec-spy" class="sec-view">
+  <div class="tool-box active">
+    <h2>🕵️‍♂️ لعبة برا السالفة أونلاين</h2>
+    <p class="desc">واحد منكم ما بيعرف الكلمة السرية! اسألوا بعض واكشفوه قبل ما يخمن الكلمة!</p>
+    <div id="spy-logged-out" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للعب برا السالفة</button></div>
+    <div id="spy-lobby" style="display:none;">
+      <select id="spy-cat">
+        <option value="food">🍔 فئة: أكلات ومشروبات</option>
+        <option value="animals">🦁 فئة: حيوانات</option>
+        <option value="countries">🌍 فئة: دول ومدن</option>
+        <option value="games">🎮 فئة: ألعاب فيديو</option>
+        <option value="jobs">👨‍⚕️ فئة: مهن ووظائف</option>
+      </select>
+      <button class="btn btn-orange" style="width:100%;margin-bottom:15px;" onclick="createSpyRoom()">➕ إنشاء غرفة برا السالفة</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="spy-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinSpyRoom()">دخول</button></div></div>
+    </div>
+    <div id="spy-room-view" style="display:none;"></div>
+  </div>
+</div>
+
+<div id="sec-draw" class="sec-view">
+  <div class="tool-box active">
+    <h2>🎨 لعبة ارسم وخمّن أونلاين</h2>
+    <p class="desc">ارسم الكلمة بإصبعك وخلي أصحابك يخمنوها في الشات لكسب النقاط!</p>
+    <div id="dr-logged-out" style="display:none;" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للعب ارسم وخمّن</button></div>
+    <div id="dr-lobby" style="display:block;">
+      <button class="btn btn-pink" style="width:100%;margin-bottom:15px;" onclick="createDrawRoom()">➕ إنشاء غرفة رسم جديدة</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="dr-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinDrawRoom()">دخول</button></div></div>
+    </div>
+    <div id="dr-room-view" style="display:none;"></div>
+  </div>
+</div>
+<div id="sec-bomb" class="sec-view">
+  <div class="tool-box active">
+    <h2>💣 لعبة القنبلة الموقوتة أونلاين</h2>
+    <p class="desc">اكتب كلمة تناسب المطلوب قبل ما تنفجر القنبلة وتخسر قلباً!</p>
+    <div id="bm-logged-out" style="display:none;" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك للعب القنبلة</button></div>
+    <div id="bm-lobby" style="display:block;">
+      <button class="btn btn-red" style="width:100%;margin-bottom:15px;" onclick="createBombRoom()">➕ إنشاء غرفة قنبلة</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="bm-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinBombRoom()">دخول</button></div></div>
+    </div>
+    <div id="bm-room-view" style="display:none;"></div>
+  </div>
+</div>
+
+<div id="sec-court" class="sec-view">
+  <div class="tool-box active">
+    <h2>⚖️ محكمة الأصحاب (من المخطئ؟)</h2>
+    <p class="desc">اعرض قضيتك أو موقفك، ودع زوار الموقع يحكمون بالعدل!</p>
+    <div id="ct-creator" style="display:none;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);margin-bottom:18px;">
+      <textarea id="ct-story" rows="3" placeholder="اشرح الموقف أو الخلاف باختصار..."></textarea>
+      <button class="btn btn-purple" onclick="postCase()">رفع القضية للمحكمة ⚖️</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📜 القضايا المعروضة:</h3><button class="btn" style="padding:5px 10px;font-size:0.8rem;" onclick="loadCases()">تحديث 🔄</button></div>
+    <div id="ct-feed"></div>
+  </div>
+</div>
+
+<div id="sec-ship" class="sec-view">
+  <div class="tool-box active">
+    <h2>🚢 معركة السفن أونلاين (Battleship 1v1)</h2>
+    <p class="desc">اخفِ 4 سفن في شبكتك، ثم تبادل إطلاق الصواريخ لتدمير سفن خصمك!</p>
+    <div id="sh-logged-out" style="display:none;" style="text-align:center;padding:15px 0;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك لمعركة السفن</button></div>
+    <div id="sh-lobby" style="display:block;">
+      <button class="btn" style="width:100%;margin-bottom:15px;" onclick="createShipRoom()">➕ إنشاء غرفة معركة (1v1)</button>
+      <div style="background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);"><div style="display:flex;gap:8px;"><input type="number" id="sh-code-in" placeholder="رمز الغرفة (4 أرقام)" style="margin:0;"><button class="btn btn-green" onclick="joinShipRoom()">دخول</button></div></div>
+    </div>
+    <div id="sh-room-view" style="display:none;"></div>
+  </div>
+</div>
+<div id="sec-quiz" class="sec-view">
+  <div class="tool-box active">
+    <h2>🧠 تحدي المعلومات السريع</h2>
+    <p class="desc">أجب عن 7 أسئلة بأسرع وقت قبل انتهاء العداد وسجّل اسمك في لوحة المتصدرين!</p>
+    <div id="qz-start" style="text-align:center;">
+      <button class="btn btn-green" style="padding:12px 28px;font-size:1.05rem;" onclick="startQuiz()">ابدأ التحدي الآن 🚀</button>
+    </div>
+    <div id="qz-play" style="display:none;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;color:#fbbf24;">
+        <span id="qz-progress">السؤال 1/7</span>
+        <span>⏱️ <strong id="qz-timer">10</strong>s | النقاط: <strong id="qz-score">0</strong></span>
+      </div>
+      <div style="background:var(--bg);padding:18px;border-radius:14px;border:1px solid var(--border);margin-bottom:12px;">
+        <h3 id="qz-q" style="line-height:1.5;"></h3>
+      </div>
+      <div id="qz-opts" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <h3 style="margin:20px 0 10px;">🏆 أذكى 5 لاعبين في الموقع:</h3>
+    <div id="qz-board"></div>
+  </div>
+</div>
+
+<div id="sec-wyr" class="sec-view">
+  <div class="tool-box active">
+    <h2>🎲 تحدي لو خيروك (بالنسب الحية)</h2>
+    <p class="desc">صوّت على المواقف المحيّرة وشاهد رأي الأغلبية، أو أضف موقفاً من عندك!</p>
+    <div id="wyr-creator" style="display:none;background:var(--bg);padding:14px;border-radius:14px;border:1px solid var(--border);margin-bottom:16px;">
+      <input type="text" id="wyr-a" placeholder="الخيار الأول (مثال: تعيش بدون إنترنت سنة)">
+      <input type="text" id="wyr-b" placeholder="الخيار الثاني (مثال: تعيش بدون أكل مطاعم سنة)">
+      <button class="btn btn-orange" onclick="postWyr()">نشر لو خيروك 🎲</button>
+    </div>
+    <div id="wyr-feed"></div>
+  </div>
+</div>
+
+<div id="sec-capsule" class="sec-view">
+  <div class="tool-box active">
+    <h2>⏳ كبسولة الزمن (رسالة للمستقبل)</h2>
+    <p class="desc">اكتب رسالة لنفسك أو لصديقك واختر تاريخ فتحها؛ ستبقى مقفلة حتى يحين موعدها!</p>
+    <div id="cap-logged-out" style="text-align:center;padding:12px;"><button class="btn" style="background:#fff;color:#000;" onclick="loginGoogle()">🔵 سجّل دخولك لحفظ كبسولة زمنية</button></div>
+    <div id="cap-logged-in" style="display:none;">
+      <textarea id="cap-msg" rows="3" placeholder="اكتب رسالتك للمستقبل هنا..."></textarea>
+      <label style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:5px;">📅 تاريخ فتح الكبسولة:</label>
+      <input type="date" id="cap-date">
+      <button class="btn btn-purple" onclick="saveCapsule()">إغلاق وحفظ الكبسولة 🔒</button>
+      <h3 style="margin:18px 0 10px;">📦 كبسولاتك المحفوظة:</h3>
+      <div id="cap-list"></div>
+    </div>
+  </div>
+</div>
+<div id="sec-vocal" class="sec-view">
+  <div class="tool-box active">
+    <h2>🎤 إزالة الموسيقى وعزل الصوت (AI)</h2>
+    <p class="desc">ارفع أي أغنية وسيقوم الذكاء الاصطناعي بعزل الصوت وإزالة الموسيقى مع الحفاظ على نفس اسم الملف + 🎵❌</p>
+    <input type="file" id="vc-file" accept="audio/*" style="padding:10px;">
+    <button id="vc-btn" class="btn btn-green" style="width:100%;" onclick="processVocalRemover()">🚀 ابدأ إزالة الموسيقى</button>
+    <div id="vc-prog-box" style="display:none;margin-top:16px;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);text-align:center;">
+      <p id="vc-status" style="color:#60a5fa;font-weight:700;margin-bottom:8px;">جاري رفع الأغنية للذكاء الاصطناعي...</p>
+      <div style="width:100%;height:14px;background:#1f2937;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+        <div id="vc-bar" style="width:5%;height:100%;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width 0.4s;"></div>
+      </div>
+      <p id="vc-eta" style="font-size:0.85rem;color:#fbbf24;">الوقت المتبقي التقريبي: 35 ثانية</p>
+    </div>
+    <div id="vc-res-box" style="display:none;margin-top:16px;background:#064e3b;border:1px solid #10b981;padding:16px;border-radius:14px;text-align:center;">
+      <h3 style="color:#34d399;margin-bottom:10px;">✅ تم إزالة الموسيقى بنجاح!</h3>
+      <audio id="vc-audio" controls style="width:100%;margin-bottom:12px;"></audio>
+      <a id="vc-dl" class="btn btn-green" style="display:inline-block;width:100%;text-decoration:none;">⬇️ تحميل الصوت بدون موسيقى</a>
+    </div>
+  </div>
+</div>
+<div id="sec-vidvocal" class="sec-view">
+  <div class="tool-box active">
+    <h2>🎬 إزالة الموسيقى من الفيديو (AI)</h2>
+    <p class="desc">ارفع مقطع فيديو وسيفصل الذكاء الاصطناعي صوت المتكلم عن الموسيقى ويعيد لك الفيديو صافياً بنفس الاسم + 🎵❌</p>
+    <input type="file" id="vv-file" accept="video/*" style="padding:10px;">
+    <button id="vv-btn" class="btn btn-orange" style="width:100%;" onclick="processVideoRemover()">🚀 ابدأ تنظيف الفيديو من الموسيقى</button>
+    <div id="vv-prog-box" style="display:none;margin-top:16px;background:var(--bg);padding:15px;border-radius:14px;border:1px solid var(--border);text-align:center;">
+      <p id="vv-status" style="color:#fbbf24;font-weight:700;margin-bottom:8px;">جاري رفع الفيديو إلى السيرفر...</p>
+      <div style="width:100%;height:14px;background:#1f2937;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+        <div id="vv-bar" style="width:5%;height:100%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width 0.4s;"></div>
+      </div>
+      <p id="vv-eta" style="font-size:0.85rem;color:#93c5fd;">الوقت المتبقي التقريبي: 25 ثانية</p>
+    </div>
+    <div id="vv-res-box" style="display:none;margin-top:16px;background:#064e3b;border:1px solid #10b981;padding:16px;border-radius:14px;text-align:center;">
+      <h3 style="color:#34d399;margin-bottom:10px;">✅ تم إزالة الموسيقى من الفيديو بنجاح!</h3>
+      <video id="vv-video" controls style="width:100%;max-height:280px;border-radius:12px;margin-bottom:12px;background:#000;"></video>
+      <a id="vv-dl" class="btn btn-green" target="_blank" style="display:inline-block;width:100%;text-decoration:none;">⬇️ تحميل الفيديو بدون موسيقى</a>
+    </div>
+  </div>
+</div>
+<div id="sec-c4" class="sec-view"><div class="tool-box active"><h2>🔴🟡 أربعة تربح (Connect 4 - 1v1)</h2><p class="desc">أول من يجمع 4 أقراص متتالية يفوز!</p><div id="c4-lobby"><button class="btn btn-red" style="width:100%;margin-bottom:8px;" onclick="createC4Room()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="c4-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinC4Room()">دخول 🚀</button></div></div><div id="c4-room-view" style="display:none;"></div></div></div>
+<div id="sec-code" class="sec-view"><div class="tool-box active"><h2>🎯 كاسر الشيفرة (4 أرقام - 1v1)</h2><p class="desc">ضع رقماً سرياً من 4 خانات وخمّن رقم خصمك!</p><div id="cd-lobby"><button class="btn btn-green" style="width:100%;margin-bottom:8px;" onclick="createCodeRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="cd-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn" onclick="joinCodeRoom()">دخول 🚀</button></div></div><div id="cd-room-view" style="display:none;"></div></div></div>
+<div id="sec-mem" class="sec-view"><div class="tool-box active"><h2>🧠 تحدي الذاكرة المتزامن (1v1)</h2><p class="desc">طابق أكبر عدد من أزواج الإيموجي لتهزم خصمك!</p><div id="mm-lobby"><button class="btn" style="width:100%;margin-bottom:8px;" onclick="createMemRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="mm-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinMemRoom()">دخول 🚀</button></div></div><div id="mm-room-view" style="display:none;"></div></div></div>
+<div id="sec-mine" class="sec-view"><div class="tool-box active"><h2>💣 كاسحة الألغام التنافسية (1v1)</h2><p class="desc">افتح المربعات الآمنة (+1 نقطة) واحذر من الألغام الـ 7 (-3 نقاط)!</p><div id="mn-lobby"><button class="btn btn-orange" style="width:100%;margin-bottom:8px;" onclick="createMineRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="mn-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinMineRoom()">دخول 🚀</button></div></div><div id="mn-room-view" style="display:none;"></div></div></div>
+<div id="sec-know" class="sec-view"><div class="tool-box active"><h2>💬 تحدي هل تعرفني؟ (1v1)</h2><p class="desc">اختبر مدى معرفة شريكك أو صديقك بتفاصيلك!</p><div id="kn-lobby"><button class="btn btn-pink" style="width:100%;margin-bottom:8px;" onclick="createKnowRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="kn-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinKnowRoom()">دخول 🚀</button></div></div><div id="kn-room-view" style="display:none;"></div></div></div>
+<div id="sec-xo" class="sec-view"><div class="tool-box active"><h2>❌⭕ إكس أو المتطورة (XO 1v1)</h2><p class="desc">تحدي سريع 1 ضد 1 مع عداد انتصارات!</p><div id="xo-lobby"><button class="btn btn-purple" style="width:100%;margin-bottom:8px;" onclick="createXoRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="xo-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinXoRoom()">دخول 🚀</button></div></div><div id="xo-room-view" style="display:none;"></div></div></div>
+<div id="sec-rps" class="sec-view"><div class="tool-box active"><h2>✂️ حجر ورقة مقص (1v1)</h2><p class="desc">اختر حركتك بالسر وتنكشف النتيجة معاً!</p><div id="rps-lobby"><button class="btn" style="width:100%;margin-bottom:8px;" onclick="createRpsRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="rps-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinRpsRoom()">دخول 🚀</button></div></div><div id="rps-room-view" style="display:none;"></div></div></div>
+<div id="sec-wchain" class="sec-view"><div class="tool-box active"><h2>🔠 الكلمات المتسلسلة (إقصاء فوري 1v1)</h2><p class="desc">ابدأ كلمتك بآخر حرف من كلمة خصمك؛ أي حرف خطأ أو تكرار يخسّرك الجولة فوراً!</p><div id="wc-lobby"><button class="btn btn-red" style="width:100%;margin-bottom:8px;" onclick="createWcRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="wc-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn btn-green" onclick="joinWcRoom()">دخول 🚀</button></div></div><div id="wc-room-view" style="display:none;"></div></div></div>
+<div id="sec-math" class="sec-view"><div class="tool-box active"><h2>🧮 سباق الرياضيات الذهني (1v1)</h2><p class="desc">أسرع من يضغط الإجابة الصحيحة يكسب النقطة!</p><div id="mt-lobby"><button class="btn btn-green" style="width:100%;margin-bottom:8px;" onclick="createMathRoom()">➕ إنشاء غرفة</button><div style="display:flex;gap:8px;"><input type="number" id="mt-code-in" placeholder="رمز الغرفة" style="margin:0;"><button class="btn" onclick="joinMathRoom()">دخول 🚀</button></div></div><div id="mt-room-view" style="display:none;"></div></div></div>
+<div id="sec-wheel" class="sec-view"><div class="tool-box active"><h2>🎡 عجلة الحظ وصناديق التحديات</h2><p class="desc">أدر العجلة لاختيار كلمة أو حكم عشوائي، أو افتح أحد صناديق التحديات الغامضة!</p><div style="display:flex;gap:8px;margin-bottom:12px;"><input type="text" id="wh-custom-in" placeholder="أضف كلمة أو اسماً للعجلة..." style="margin:0;"><button class="btn btn-orange" onclick="addWheelItem()">إضافة ➕</button></div><div style="text-align:center;margin:14px 0;"><div id="wh-display" style="background:linear-gradient(135deg,#1e3a8a,#701a75);border:3px solid #fbbf24;border-radius:20px;padding:24px;font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:12px;">🎡 اضغط تدوير العجلة!</div><button class="btn btn-green" style="width:100%;font-size:1.1rem;" onclick="spinCustomWheel()">تدوير العجلة الآن 🔄</button></div><h3 style="margin:18px 0 10px;">🎁 صناديق التحديات الغامضة (اختر صندوقاً):</h3><div id="mystery-boxes" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div></div></div>
+<div id="overlay-screen" style="display:none;position:fixed;inset:0;background:#05070c;color:#fff;z-index:9999;padding:25px;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
+  <div id="ov-stage" style="width:100%;max-width:480px;"></div>
+  <div id="ov-reveal" style="display:none;background:#111827;border:2px solid #ef4444;padding:25px;border-radius:16px;max-width:450px;width:100%;color:#fff;">
+    <h1 id="ov-title" style="font-size:2.2rem;margin-bottom:10px;">😂 مقلب!</h1><h3 id="ov-msg" style="color:#fbbf24;margin-bottom:20px;line-height:1.6;"></h3><button class="btn" onclick="location.href=location.pathname">ادخل لموقع أحمد الرئيسي</button>
+  </div>
+</div>
+<div id="nick-modal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.92);z-index:9998;padding:25px;justify-content:center;align-items:center;text-align:center;">
+  <div style="background:var(--card);border:2px solid #3b82f6;padding:25px;border-radius:20px;max-width:400px;width:100%;">
+    <h2 style="color:#60a5fa;margin-bottom:8px;">🎭 اختر اسمك المستعار</h2>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:15px;">لن يظهر اسم حسابك في Google؛ اكتب اللقب الذي تحب أن يظهر للجميع:</p>
+    <input type="text" id="modal-nick-in" placeholder="اكتب اسمك أو لقبك..." onkeypress="if(event.key==='Enter') confirmModalNick()">
+    <button class="btn btn-green" style="width:100%;" onclick="confirmModalNick()">حفظ والمتابعة ✓</button>
+  </div>
+</div>
+<div id="ad-container" style="max-width:750px;margin:25px auto 15px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:center;">
+  <span style="display:block;font-size:0.72rem;color:var(--muted);margin-bottom:6px;">مساحة إعلانية محترمة أسفل الموقع</span>
+  <div style="background:var(--bg);border:1px dashed #10b981;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+    <span id="live-ad-display" style="color:#60a5fa;font-size:0.92rem;font-weight:700;">📢 بدك إعلان لمتجرك أو صفحتك؟ احجز الآن بـ 1$ فقط!</span>
+    <button class="btn btn-green" style="padding:8px 16px;font-size:0.85rem;" onclick="openShamModal()">💳 احجز إعلانك (1$ شام كاش)</button>
+  </div>
+</div>
+
+<div id="sham-modal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.92);z-index:9998;padding:20px;justify-content:center;align-items:center;text-align:center;overflow-y:auto;">
+  <div style="background:var(--card);border:2px solid #10b981;padding:22px;border-radius:20px;max-width:420px;width:100%;text-align:right;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="color:#34d399;">💳 حجز إعلان بـ 1$ عبر شام كاش</h3>
+      <span style="cursor:pointer;color:#ef4444;font-size:1.2rem;" onclick="document.getElementById('sham-modal').style.display='none'">✖</span>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px;line-height:1.5;">احجز مساحة إعلانية محترمة أسفل الموقع لمدة أسبوع مقابل <strong>1$ فقط</strong> (أو ما يعادلها بالليرة السورية) عبر التحويل لحساب <strong>شام كاش (Sham Cash)</strong>:</p>
+    <div style="text-align:center;margin-bottom:10px;"><canvas id="sham-qr" style="background:#fff;padding:8px;border-radius:10px;"></canvas></div>
+    <div style="background:var(--bg);padding:10px;border-radius:12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:6px;">
+      <span id="sham-acc" style="font-family:monospace;color:#fbbf24;font-size:0.78rem;direction:ltr;word-break:break-all;">dc1f451054550cbf491d474969888b52</span>
+      <button class="btn" style="padding:5px 10px;font-size:0.8rem;white-space:nowrap;" onclick="copyRaw(document.getElementById('sham-acc').innerText,this)">نسخ</button>
+    </div>
+    <h4 style="font-size:0.9rem;margin-bottom:8px;color:#93c5fd;">📩 أرسل تفاصيل إعلانك بعد التحويل:</h4>
+    <input type="text" id="sh-ad-name" placeholder="اسمك أو اسم متجرك">
+    <input type="text" id="sh-ad-text" placeholder="وصف إعلانك باختصار">
+    <input type="text" id="sh-ad-contact" placeholder="رقم واتساب (مع رمز الدولة) أو رابط/يوزر إنستغرام">
+    <input type="text" id="sh-ad-tx" placeholder="رقم عملية التحويل في شام كاش">
+    <label style="display:block;font-size:0.82rem;color:#fbbf24;margin-bottom:5px;">📸 أرفق صورة وصل التحويل (Screenshot):</label>
+    <input type="file" id="sh-ad-img" accept="image/*" style="padding:8px;font-size:0.82rem;">
+    <button id="sh-sub-btn" class="btn btn-green" style="width:100%;" onclick="submitShamAd()">إرسال الطلب وصورة الوصل ✓</button>
+  </div>
+</div>
+
+<div id="admin-modal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.95);z-index:9999;padding:20px;justify-content:center;align-items:center;text-align:right;overflow-y:auto;">
+  <div style="background:var(--card);border:2px solid #f59e0b;padding:20px;border-radius:20px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="color:#fbbf24;">👑 لوحة إدارة الإعلانات (شام كاش)</h3>
+      <span style="cursor:pointer;color:#ef4444;font-size:1.3rem;" onclick="document.getElementById('admin-modal').style.display='none'">✖</span>
+    </div>
+    <div id="admin-ads-list"><p style="color:#9ca3af;text-align:center;">جاري تحميل الطلبات...</p></div>
+  </div>
+</div>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:18px;left:18px;background:var(--primary);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:45;">⬆️</button>
+<footer>جميع الحقوق محفوظة © 2026 | موقع أحمد المجاني 100%</footer>
+<script type="module">
+const cdn = 'https://www.gstatic.' + 'com/firebasejs/10.12.0/';
+const { initializeApp } = await import(cdn + 'firebase-app.js');
+const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(cdn + 'firebase-auth.js');
+const { getFirestore, collection, addDoc, query, where, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, onSnapshot, orderBy, limit, serverTimestamp } = await import(cdn + 'firebase-firestore.js');
+
+const firebaseConfig = {
+  apiKey: "AIzaSyClCOAR9fVEpYdXAzKDEkun276I1xWJtxk",
+  authDomain: "ahmadweb-e127e." + "firebaseapp.com",
+  projectId: "ahmadweb-e127e",
+  storageBucket: "ahmadweb-e127e.firebasestorage.app",
+  messagingSenderId: "1005706225680",
+  appId: "1:1005706225680:web:252b145ebe5e0ede9b0295"
+};
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+let currentUser = null, chatUnsub = null, replyToObj = null, curMafiaCode = null, mafiaUnsub = null, curSpyCode = null, spyUnsub = null, curDrawCode = null, drawUnsub = null, curBombCode = null, bombUnsub = null, bombTick = null, curShipCode = null, shipUnsub = null, mySetupShips = new Array();
+
+
+window.openShamModal = () => {
+  const m = document.getElementById("sham-modal");
+  if (m) m.style.display = "flex";
+  if (window.QRious && document.getElementById("sham-qr")) {
+    new QRious({ element: document.getElementById("sham-qr"), value: "dc1f451054550cbf491d474969888b52", size: 140, level: "H" });
+  }
+};
+window.compressReceipt = (file) => new Promise((res) => {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      const scale = Math.min(1, 500 / img.width);
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL("image/jpeg", 0.6));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+window.submitShamAd = async () => {
+  let n = document.getElementById("sh-ad-name").value.trim();
+  let t = document.getElementById("sh-ad-text").value.trim();
+  let contactVal = document.getElementById("sh-ad-contact").value.trim();
+  let tx = document.getElementById("sh-ad-tx").value.trim();
+  let f = document.getElementById("sh-ad-img").files[0];
+  if (!n || !t || !contactVal || !tx || !f) return alert("يرجى تعبئة الوصف ورقم العملية وإرفاق صورة وصل التحويل!");
+  const btn = document.getElementById("sh-sub-btn");
+  btn.innerText = "جاري رفع الوصل..."; btn.disabled = true;
+  try {
+    let imgData = await window.compressReceipt(f);
+    await addDoc(collection(db, "sham_ads"), { name: n, adText: t, contact: contactVal, txId: tx, receipt: imgData, active: false, time: serverTimestamp() });
+    document.getElementById("sh-ad-name").value = ""; document.getElementById("sh-ad-text").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-contact").value = ""; document.getElementById("sh-ad-tx").value = ""; document.getElementById("sh-ad-img").value = "";
+    document.getElementById("sham-modal").style.display = "none";
+    alert("✅ تم إرسال إعلانك وصورة الوصل للمراجعة! سيتم تفعيله فور التحقق من التحويل.");
+  } catch (e) { alert("حدث خطأ: " + e.message); }
+  btn.innerText = "إرسال الطلب وصورة الوصل ✓"; btn.disabled = false;
+};
+
+window.openAdminModal = async () => {
+  document.getElementById("admin-modal").style.display = "flex";
+  const box = document.getElementById("admin-ads-list");
+  const snap = await getDocs(collection(db, "sham_ads"));
+  if (snap.empty) { box.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد طلبات إعلان بعد..</p>"; return; }
+  let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+  box.innerHTML = arr.map(a => `<div style="background:var(--bg);border:1px solid ${a.active?"#10b981":"#374151"};border-radius:12px;padding:12px;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;"><strong style="color:#60a5fa;">${a.name}</strong><span style="font-size:0.75rem;color:#fbbf24;">رقم العملية: ${a.txId}</span></div>
+    <p style="margin:6px 0;font-size:0.9rem;">${a.adText}</p><p style="font-size:0.82rem;color:#34d399;margin-bottom:6px;">📲 التواصل: ${a.contact || "غير محدد"}</p><p style="font-size:0.82rem;color:#34d399;margin-bottom:6px;">📲 للتواصل: ${a.contact || "غير محدد"}</p>
+    ${a.receipt ? `<img src="${a.receipt}" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin:8px 0;background:#000;">` : ""}
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-green" style="flex:1;padding:6px;" onclick="activateShamAd('${a.id}')">${a.active?"✅ مفعّل حالياً":"تفعيل الإعلان 🚀"}</button>
+      <button class="btn btn-red" style="padding:6px 10px;" onclick="deleteShamAd('${a.id}')">حذف</button>
+    </div>
+  </div>`).join("");
+};
+
+window.activateShamAd = async (id) => {
+  const snap = await getDocs(collection(db, "sham_ads"));
+  for (const d of snap.docs) { await updateDoc(doc(db, "sham_ads", d.id), { active: d.id === id }); }
+  alert("تم تفعيل الإعلان بنجاح وسيظهر للجميع أسفل الموقع!");
+  window.openAdminModal(); window.loadActiveAd();
+};
+
+window.deleteShamAd = async (id) => {
+  if(!confirm("حذف هذا الطلب؟")) return;
+  await deleteDoc(doc(db, "sham_ads", id));
+  window.openAdminModal(); window.loadActiveAd();
+};
+
+window.loadActiveAd = async () => {
+  const el = document.getElementById("live-ad-display");
+  if (!el) return;
+  const snap = await getDocs(query(collection(db, "sham_ads"), where("active", "==", true)));
+  if (!snap.empty) {
+    let ad = snap.docs[0].data();
+    let link = ad.contact ? (ad.contact.startsWith("http") ? ad.contact : (/^[0-9+]+$/.test(ad.contact.replace(/\s/g,"")) ? "https://wa.me" + ad.contact.replace(/[^0-9]/g,"") : "https://instagram.com" + ad.contact.replace("@",""))) : "#";
+    el.innerHTML = `⭐ إعلان (${ad.name}): <span style="color:#fff;">${ad.adText}</span> ${ad.contact ? `<a href="${link}" target="_blank" style="background:#3b82f6;color:#fff;padding:3px 9px;border-radius:8px;text-decoration:none;font-size:0.78rem;margin-right:6px;">تواصل 📲</a>` : ""}`;
+  }
+};
+
+
+// 19. إزالة الموسيقى عبر Hugging Face Gradio Client
+async function callHfSpace(endpoint, file, isVideo, onProg) {
+  const baseUrl = "https://ahmad1058483-ahmad-vocal." + "hf.space";
+  const fd = new FormData(); fd.append("files", file);
+  const upRes = await fetch(baseUrl + "/gradio_api/upload", { method: "POST", body: fd });
+  if (!upRes.ok) throw new Error("فشل رفع الملف للسيرفر");
+  const serverPath = (await upRes.json())[0];
+
+  const fileObj = { path: serverPath, orig_name: file.name, meta: { _type: "gradio.FileData" } };
+  const payload = JSON.stringify({ data: [isVideo ? { video: fileObj } : fileObj] });
+  const callRes = await fetch(baseUrl + "/gradio_api/call/" + endpoint, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: payload
+  });
+  if (!callRes.ok) throw new Error("تأكد أن مساحة Hugging Face في وضع Running");
+  const { event_id } = await callRes.json();
+
+  const streamRes = await fetch(baseUrl + "/gradio_api/call/" + endpoint + "/" + event_id);
+  const txt = await streamRes.text();
+  for (const line of txt.split("\n")) {
+    if (line.startsWith("data:")) {
+      try {
+        const parsed = JSON.parse(line.slice(5).trim());
+        if (Array.isArray(parsed) && parsed[0]) {
+          const obj = parsed[0].video || parsed[0];
+          return obj.url || (baseUrl + "/gradio_api/file=" + obj.path);
+        }
+      } catch (err) {}
+    }
+  }
+  throw new Error("انتهت المهلة، حاول بمقطع أقصر.");
+}
+
+window.processVocalRemover = async () => {
+  const file = document.getElementById("vc-file").files[0];
+  if (!file) return alert("اختر أغنية أولاً!");
+  const btn = document.getElementById("vc-btn"), pBox = document.getElementById("vc-prog-box"), rBox = document.getElementById("vc-res-box"), bar = document.getElementById("vc-bar"), status = document.getElementById("vc-status"), eta = document.getElementById("vc-eta");
+  btn.disabled = true; pBox.style.display = "block"; rBox.style.display = "none";
+  let pct = 10; bar.style.width = "10%";
+  let iv = setInterval(() => { if (pct < 94) pct += 2; bar.style.width = pct + "%"; eta.innerText = "التقدم: " + pct + "%"; }, 900);
+  try {
+    status.innerText = "🤖 الذكاء الاصطناعي يفصل الصوت عن الموسيقى بدقة الاستوديو...";
+    const resUrl = await callHfSpace("remove_music", file, false);
+    clearInterval(iv); bar.style.width = "100%";
+    let baseName = file.name.lastIndexOf(".") !== -1 ? file.name.substring(0, file.name.lastIndexOf(".")) : file.name;
+    let finalName = baseName + " 🎵❌.mp3";
+    document.getElementById("vc-audio").src = resUrl;
+    const dl = document.getElementById("vc-dl"); dl.href = resUrl; dl.download = finalName; dl.innerText = "⬇️ تحميل (" + finalName + ")";
+    pBox.style.display = "none"; rBox.style.display = "block";
+  } catch (e) { clearInterval(iv); pBox.style.display = "none"; alert("⚠️ " + e.message); }
+  btn.disabled = false;
+};
+
+window.processVideoRemover = async () => {
+  const file = document.getElementById("vv-file").files[0];
+  if (!file) return alert("اختر فيديو أولاً!");
+  const btn = document.getElementById("vv-btn"), pBox = document.getElementById("vv-prog-box"), rBox = document.getElementById("vv-res-box"), bar = document.getElementById("vv-bar"), status = document.getElementById("vv-status"), eta = document.getElementById("vv-eta");
+  btn.disabled = true; pBox.style.display = "block"; rBox.style.display = "none";
+  let pct = 10; bar.style.width = "10%";
+  let iv = setInterval(() => { if (pct < 94) pct += 2; bar.style.width = pct + "%"; eta.innerText = "التقدم: " + pct + "%"; }, 1000);
+  try {
+    status.innerText = "🎬 الذكاء الاصطناعي يعزل موسيقى الفيديو ويرده صافياً...";
+    const resUrl = await callHfSpace("remove_video_music", file, true);
+    clearInterval(iv); bar.style.width = "100%";
+    let baseName = file.name.lastIndexOf(".") !== -1 ? file.name.substring(0, file.name.lastIndexOf(".")) : file.name;
+    let finalName = baseName + " 🎵❌.mp4";
+    document.getElementById("vv-video").src = resUrl;
+    const dl = document.getElementById("vv-dl"); dl.href = resUrl; dl.download = finalName; dl.innerText = "⬇️ تحميل (" + finalName + ")";
+    pBox.style.display = "none"; rBox.style.display = "block";
+  } catch (e) { clearInterval(iv); pBox.style.display = "none"; alert("⚠️ " + e.message); }
+  btn.disabled = false;
+};
+
+window.toggleAuthHdr = () => { if(currentUser){ if(confirm("هل تريد تسجيل الخروج؟")) signOut(auth); } else { window.loginGoogle(); } };
+window.loginGoogle = async () => { try { await signInWithPopup(auth, provider); } catch (e) { alert("تعذر فتح نافذة Google، تأكد من السماح بالنوافذ المنبثقة: " + e.message); } };
+window.logoutGoogle = () => signOut(auth);
+
+window.openNickModal = () => { let _uid = window.getPlayerId(); document.getElementById("modal-nick-in").value = localStorage.getItem("ahmad_nick_" + window.getPlayerId()) || ""; document.getElementById("nick-modal").style.display = "flex"; };
+window.confirmModalNick = () => { let _uid = window.getPlayerId(); let val = document.getElementById("modal-nick-in").value.trim(); if(!val)return alert("اكتب لقباً أولاً!"); localStorage.setItem("ahmad_nick_" + window.getPlayerId(), val); document.getElementById("nick-modal").style.display = "none"; window.applyNickEverywhere(val); };
+window.applyNickEverywhere = (nick) => { let _uid = window.getPlayerId(); document.getElementById("user-name").innerText = nick; document.getElementById("chat-nick").value = nick; document.getElementById("my-ngl-url").innerText = location.origin + location.pathname + "?to=" + window.getPlayerId() + "&uname=" + encodeURIComponent(nick); };
+window.getNick = () => currentUser ? (localStorage.getItem("ahmad_nick_" + window.getPlayerId()) || "عضو") : "زائر";
+window.checkNewNotifs = async () => {
+  let _uid = window.getPlayerId();
+  const snap = await getDocs(query(collection(db, "messages"), where("toUid", "==", window.getPlayerId())));
+  let lastSeen = parseInt(localStorage.getItem("notif_cnt_" + window.getPlayerId()) || "0");
+  if(snap.size > lastSeen) document.getElementById("notif-dot").style.display = "inline-block";
+  window.curMsgCount = snap.size;
+};
+window.showNotifs = () => {
+  if(!currentUser)return alert("سجّل دخولك أولاً!");
+  document.getElementById("notif-dot").style.display = "none";
+  localStorage.setItem("notif_cnt_" + window.getPlayerId(), window.curMsgCount || 0);
+  alert("🔔 لديك (" + (window.curMsgCount || 0) + ") رسالة مجهولة في قسم صارحني!");
+  openSection("sec-ngl");
+};
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  const show = (id, v) => { let el = document.getElementById(id); if(el) el.style.display = v; };
+  const hBtn = document.getElementById("auth-hdr-btn");
+  if (user) {
+    if(hBtn){ hBtn.innerText = "🚪 خروج"; hBtn.style.borderColor = "#ef4444"; hBtn.style.color = "#ef4444"; }
+    show("ngl-logged-out","none"); show("ngl-logged-in","block");
+    show("chat-logged-out","none"); show("chat-logged-in","block"); show("nick-box","flex");
+    show("poll-logged-out","none"); show("poll-creator","block");
+    show("mf-logged-out","none"); show("mf-lobby","block");
+    show("spy-logged-out","none"); show("spy-lobby","block");
+    show("dr-logged-out","none"); show("dr-lobby","block");
+    show("bm-logged-out","none"); show("bm-lobby","block");
+    show("ct-creator","block");
+    show("sh-logged-out","none"); show("sh-lobby","block"); show("wyr-creator","block"); show("cap-logged-out","none"); show("cap-logged-in","block"); window.loadCapsules();
+    show("edit-nick-btn","inline-block"); if(user.email && user.email.startsWith("syt19601")) show("admin-hdr-btn","inline-block");
+    let savedNick = localStorage.getItem("ahmad_nick_" + user.uid);
+    if (!savedNick) { 
+      document.getElementById("nick-modal").style.display = "flex"; 
+      savedNick = "عضو جديد"; 
+      // نحفظ علم إننا عرضنا النافذة
+      localStorage.setItem("ahmad_nick_shown_" + user.uid, "1");
+    }
+    window.applyNickEverywhere(savedNick);
+    window.loadMessages(); window.startChatListener(); window.loadPolls(); window.checkNewNotifs();
+  } else {
+    if(hBtn){ hBtn.innerText = "🔵 دخول"; hBtn.style.borderColor = "#10b981"; hBtn.style.color = "#10b981"; }
+    show("ngl-logged-out","block"); show("ngl-logged-in","none");
+    show("chat-logged-out","block"); show("chat-logged-in","none"); show("nick-box","none");
+    show("poll-logged-out","block"); show("poll-creator","none");
+    show("mf-logged-out","none"); show("mf-lobby","block"); show("mf-room-view","none");
+    show("spy-logged-out","block"); show("spy-lobby","none"); show("spy-room-view","none");
+    show("dr-logged-out","none"); show("dr-lobby","block"); show("dr-room-view","none");
+    show("bm-logged-out","none"); show("bm-lobby","block"); show("bm-room-view","none");
+    show("ct-creator","none");
+    show("sh-logged-out","none"); show("sh-lobby","block"); show("sh-room-view","none"); show("wyr-creator","none"); show("cap-logged-out","block"); show("cap-logged-in","none");
+    show("edit-nick-btn","none"); show("admin-hdr-btn","none");
+    window.loadPolls();
+  }
+});
+var nglUnsub = null;
+window.loadMessages = async () => {
+  let _uid = window.getPlayerId();
+  const listEl = document.getElementById("messages-list");
+  listEl.innerHTML = "<p style='color:#60a5fa;text-align:center;'>جاري التحديث...</p>";
+  if (nglUnsub) nglUnsub();
+  nglUnsub = onSnapshot(query(collection(db, "messages"), where("toUid", "==", window.getPlayerId())), (snap) => {
+    if(snap.empty){ listEl.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد رسائل بعد..</p>"; return; }
+    let items = new Array(); snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => (b.time?.seconds || 0) - (a.time?.seconds || 0));
+    listEl.innerHTML = items.map(m => `<div class="msg-item"><div style="flex:1;"><p style="color:#fff;">« ${m.text} »</p><span style="font-size:0.75rem;color:#9ca3af;">رسالة مجهولة 🕵️</span></div><button class="btn btn-red" style="padding:5px 10px;font-size:0.8rem;" onclick="delMsg('${m.id}')">حذف</button></div>`).join("");
+  });
+};
+window.delMsg = async (id) => { await deleteDoc(doc(db, "messages", id)); window.loadMessages(); };
+window.sendAnonMsg = async (toUid) => {
+  const txt = document.getElementById("anon-txt").value.trim(); if(!txt)return alert("اكتب رسالتك!");
+  await addDoc(collection(db, "messages"), { toUid: toUid, text: txt, time: serverTimestamp() });
+  document.getElementById("ov-stage").innerHTML = `<div style="background:#111827;border:2px solid #10b981;padding:25px;border-radius:16px;"><h2>✅ تم إرسال رسالتك المجهولة!</h2><button class="btn" style="margin-top:15px;" onclick="location.href=location.pathname">العودة للموقع</button></div>`;
+};
+
+window.saveNick = () => { let v = document.getElementById("chat-nick").value.trim(); if(v && currentUser){ localStorage.setItem("ahmad_nick_" + window.getPlayerId(), v); window.applyNickEverywhere(v); alert("تم حفظ اسمك: " + v); } };
+window.addEmoji = (em) => { document.getElementById("chat-input").value += em; document.getElementById("chat-input").focus(); };
+window.setReply = (name, text) => { replyToObj = { name: name, text: text.substring(0, 40) }; document.getElementById("reply-txt").innerText = `رد على ${name}: "${replyToObj.text}"`; document.getElementById("reply-preview").style.display = "flex"; };
+window.cancelReply = () => { replyToObj = null; document.getElementById("reply-preview").style.display = "none"; };
+window.startChatListener = () => {
+  if(chatUnsub)return;
+  chatUnsub = onSnapshot(query(collection(db, "live_chat"), orderBy("time", "asc"), limit(50)), (snap) => {
+    const box = document.getElementById("chat-box"); box.innerHTML = "";
+    snap.forEach(d => {
+      let m = d.data(), isMe = currentUser && m.uid === window.getPlayerId(), reacts = m.reacts || {};
+      let rHtml = ["❤️","😂","🔥","👍"].map(em => `<span onclick="toggleReact('${d.id}','${em}')" style="cursor:pointer;background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:8px;font-size:0.75rem;">${em}${(reacts[em]||new Array()).length>0?" "+(reacts[em]||new Array()).length:""}</span>`).join(" ");
+      let repHtml = m.replyTo ? `<div style="background:rgba(0,0,0,0.3);border-right:2px solid #60a5fa;padding:4px 8px;border-radius:6px;font-size:0.78rem;color:#cbd5e1;margin-bottom:5px;"><strong>${m.replyTo.name}:</strong> ${m.replyTo.text}</div>` : "";
+      let div = document.createElement("div"); div.style.cssText = `background:${isMe?"#1e3a8a":"#1f2937"};padding:10px 14px;border-radius:16px;max-width:85%;align-self:${isMe?"flex-start":"flex-end"};text-align:right;`;
+      div.innerHTML = `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;"><strong style="font-size:0.8rem;color:#93c5fd;">${m.name}</strong><span style="cursor:pointer;color:#34d399;font-size:0.75rem;margin-right:auto;" onclick="setReply('${m.name.replace(/'/g,"")}','${m.text.replace(/'/g,"")}')">رد</span>${isMe?`<span style="cursor:pointer;color:#f87171;font-size:0.75rem;margin-right:6px;" onclick="delChatMsg('${d.id}')">حذف</span>`:""}</div>${repHtml}<p style="font-size:0.95rem;color:#fff;margin-bottom:6px;">${m.text}</p><div>${rHtml}</div>`;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  });
+};
+window.sendChatMsg = async () => { let _uid = window.getPlayerId(); const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if(!txt)return; inp.value = ""; let p = { uid: window.getPlayerId(), name: window.getNick(), text: txt, reacts: {}, time: serverTimestamp() }; if(replyToObj){ p.replyTo = replyToObj; window.cancelReply(); } await addDoc(collection(db, "live_chat"), p); };
+window.toggleReact = async (id, em) => { let _uid = window.getPlayerId(); const r = doc(db, "live_chat", id), s = await getDoc(r); if(!s.exists())return; let rc = s.data().reacts || {}, a = rc[em] || new Array(); rc[em] = a.includes(window.getPlayerId()) ? a.filter(u => u !== window.getPlayerId()) : [...a, window.getPlayerId()]; await updateDoc(r, { reacts: rc }); };
+window.delChatMsg = async (id) => { await deleteDoc(doc(db, "live_chat", id)); };
+window.addPollOpt = () => { const l = document.getElementById("poll-opts-list"); if(l.children.length<8){ let i=document.createElement("input"); i.className="p-opt"; i.placeholder="خيار إضافي"; l.appendChild(i); } };
+window.createPoll = async () => { let _uid = window.getPlayerId(); const q = document.getElementById("poll-q").value.trim(), opts = Array.from(document.querySelectorAll(".p-opt")).map(i => i.value.trim()).filter(x => x); if(!q || opts.length < 2)return alert("اكتب السؤال وخيارين!"); await addDoc(collection(db, "polls"), { ownerUid: window.getPlayerId(), ownerName: window.getNick(), question: q, options: opts.map(o => ({ text: o, votes: 0 })), voters: new Array(), time: serverTimestamp() }); document.getElementById("poll-q").value = ""; window.loadPolls(); };
+window.loadPolls = async () => {
+  const feed = document.getElementById("polls-feed"), snap = await getDocs(collection(db, "polls"));
+  if(snap.empty){ feed.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد استطلاعات بعد..</p>"; return; }
+  let arr = new Array(); snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+  feed.innerHTML = arr.map(p => {
+    let tot = p.options.reduce((s, o) => s + o.votes, 0), isOwn = currentUser && p.ownerUid === window.getPlayerId();
+    let optsHtml = p.options.map((o, idx) => { let pct = tot > 0 ? Math.round((o.votes / tot) * 100) : 0; return `<div onclick="votePoll('${p.id}',${idx})" style="position:relative;background:#1f2937;border-radius:10px;padding:10px;margin-bottom:6px;cursor:pointer;overflow:hidden;"><div style="position:absolute;top:0;bottom:0;right:0;width:${pct}%;background:rgba(59,130,246,0.3);"></div><div style="position:relative;display:flex;justify-content:space-between;"><span>${o.text}</span><strong>${pct}% (${o.votes})</strong></div></div>`; }).join("");
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:0.8rem;color:#a78bfa;">${p.ownerName}</span>${isOwn?`<button class="btn btn-red" style="padding:4px 8px;font-size:0.75rem;" onclick="delPoll('${p.id}')">حذف</button>`:""}</div><h3 style="margin-bottom:10px;">${p.question}</h3>${optsHtml}</div>`;
+  }).join("");
+};
+window.votePoll = async (id, idx) => { if(!currentUser)return alert("سجل دخول!"); const r = doc(db, "polls", id), s = await getDoc(r); if(!s.exists())return; let d = s.data(); if(d.voters?.includes(window.getPlayerId()))return alert("صوّت مسبقاً!"); d.options[idx].votes++; await updateDoc(r, { options: d.options, voters: [...(d.voters||new Array()), window.getPlayerId()] }); window.loadPolls(); };
+window.delPoll = async (id) => { await deleteDoc(doc(db, "polls", id)); window.loadPolls(); };
+window.postConfess = async () => { let t = document.getElementById("cf-txt").value.trim(); if(!t)return; document.getElementById("cf-txt").value=""; await addDoc(collection(db,"confessions"),{text:t,likes:0,time:serverTimestamp()}); window.loadConfess(); };
+window.loadConfess = async () => { const f = document.getElementById("cf-feed"), s = await getDocs(collection(db,"confessions")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML = a.map(c=>`<div class="msg-item"><p>« ${c.text} »</p><button class="btn btn-pink" style="padding:5px 10px;" onclick="likeConfess('${c.id}',${c.likes||0})">❤️ ${c.likes||0}</button></div>`).join(""); };
+window.likeConfess = async (id, c) => { await updateDoc(doc(db,"confessions",id),{likes:c+1}); window.loadConfess(); };
+
+window.postIdea = async () => { if(!currentUser)return alert("سجل دخول!"); let t=document.getElementById("id-title").value.trim(),d=document.getElementById("id-desc").value.trim(); if(!t)return; document.getElementById("id-title").value=""; document.getElementById("id-desc").value=""; await addDoc(collection(db,"ideas"),{title:t,desc:d,author:window.getNick(),votes:1,voters:[window.getPlayerId()]}); window.loadIdeas(); };
+window.loadIdeas = async () => { const f = document.getElementById("id-feed"), s = await getDocs(collection(db,"ideas")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); a.sort((x,y)=>(y.votes||0)-(x.votes||0)); f.innerHTML = a.map(i=>`<div class="msg-item"><div><strong style="color:#fbbf24;">${i.title}</strong><p style="font-size:0.85rem;color:#cbd5e1;">${i.desc}</p></div><button class="btn btn-green" style="padding:5px 10px;" onclick="voteIdea('${i.id}')">⬆️ ${i.votes||0}</button></div>`).join(""); };
+window.voteIdea = async (id) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"ideas",id),s=await getDoc(r); let d=s.data(); if(d.voters?.includes(window.getPlayerId()))return alert("صوّت مسبقاً!"); await updateDoc(r,{votes:(d.votes||0)+1,voters:[...(d.voters||new Array()),window.getPlayerId()]}); window.loadIdeas(); };
+
+window.saveRtScore = async (ms) => { let _uid = window.getPlayerId(); await addDoc(collection(db,"reaction_scores"),{name:window.getNick(),ms:ms}); window.loadRtBoard(); };
+window.loadRtBoard = async () => { const b=document.getElementById("rt-board"),s=await getDocs(collection(db,"reaction_scores")); let a=new Array(); s.forEach(d=>a.push(d.data())); a.sort((x,y)=>x.ms-y.ms); b.innerHTML = a.slice(0,5).map((x,i)=>`<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#34d399;">${x.ms} ms</strong></div>`).join(""); };
+function roleAr(r){ return r==="mafia"?"🔫 مافيا":r==="doctor"?"💉 طبيب":r==="detective"?"🔍 محقق":"🧑‍🌾 مواطن بريء"; }
+window.createMafiaRoom = async () => { let _uid = window.getPlayerId(); let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"mafia_rooms",c),{code:c,host:window.getPlayerId(),phase:"lobby",players:[{uid:window.getPlayerId(),name:window.getNick(),role:"",alive:true}],messages:new Array(),nightActions:{},dayVotes:{},lastLog:"بانتظار اللاعبين..."}); listenMafia(c); };
+window.joinMafiaRoom = async () => { let _uid = window.getPlayerId(); let c=document.getElementById("mf-code-in").value.trim(),r=doc(db,"mafia_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===window.getPlayerId())) await updateDoc(r,{players:[...d.players,{uid:window.getPlayerId(),name:window.getNick(),role:"",alive:true}]}); listenMafia(c); };
+function listenMafia(c){ curMafiaCode=c; document.getElementById("mf-lobby").style.display="none"; document.getElementById("mf-room-view").style.display="block"; if(mafiaUnsub)mafiaUnsub(); mafiaUnsub=onSnapshot(doc(db,"mafia_rooms",c),(s)=>{ if(s.exists()) renderMafia(s.data()); }); }
+function renderMafia(room){
+  const rv=document.getElementById("mf-room-view"), isHost=currentUser&&room.host===window.getPlayerId(), me=room.players.find(p=>p.uid===window.getPlayerId());
+  const w=document.getElementById("mf-chat-wrap"),t=document.getElementById("mf-chat-title"),b=document.getElementById("mf-chat-box"),ctrl=document.getElementById("mf-chat-controls");
+  if(w&&me){ w.style.display="block"; let ms=(room.messages||new Array()).filter(m=>m.ch==="day"||(m.ch==="mafia"&&me.role==="mafia")); b.innerHTML=ms.map(m=>`<div style="background:${m.ch==="mafia"?"#3f1515":"#1f2937"};padding:6px 10px;border-radius:8px;font-size:0.85rem;"><strong>${m.s}:</strong> ${m.t}</div>`).join(""); b.scrollTop=b.scrollHeight; if(room.phase==="ended"||!me.alive){ctrl.style.display="none";t.innerText="💬 الشات مغلق";}else if(room.phase==="night"){ctrl.style.display=me.role==="mafia"?"flex":"none";t.innerText=me.role==="mafia"?"🔫 شات المافيا السري":"🌙 المدينة نائمة";}else{ctrl.style.display="flex";t.innerText="☀️ نقاش النهار";} }
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز الغرفة:</p><h1 style="font-size:2.6rem;color:#ef4444;margin:8px 0;">${room.code}</h1><p style="margin-bottom:12px;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-green" onclick="startMafia()">ابدأ اللعبة 🚀</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  if(room.phase==="ended"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">${room.lastLog}</h2><div style="margin:15px 0;">${room.players.map(p=>`<p>${p.name}: ${roleAr(p.role)}</p>`).join("")}</div><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
+  let alive=room.players.filter(p=>p.alive), head=`<div style="background:#1e293b;padding:12px;border-radius:12px;margin-bottom:12px;"><p>دورك: <strong>${roleAr(me.role)}</strong> • ${me.alive?"حي ❤️":"مُقصى 💀"}</p><p style="color:#fbbf24;margin-top:5px;">📢 ${room.lastLog}</p></div>`;
+  if(room.phase==="night"){
+    let act=`<p>الليل حلّ.. انتظر انتهاء المهام 🌙</p>`;
+    if(me.alive&&["mafia","doctor","detective"].includes(me.role)) act=room.nightActions?.[me.uid]?`<p style="color:#34d399;">✓ تم تسجيل اختيارك!</p>`:alive.filter(p=>me.role==="doctor"||p.uid!==me.uid).map(p=>`<button class="btn" style="width:100%;margin-bottom:6px;background:#1f2937;" onclick="nightAct('${p.uid}')">${p.name}</button>`).join("");
+    rv.innerHTML=head+`<div style="background:#050811;padding:15px;border-radius:14px;"><h3 style="color:#60a5fa;margin-bottom:10px;">🌙 مرحلة الليل</h3>${act}${isHost?`<button class="btn btn-orange" style="width:100%;margin-top:10px;" onclick="endNight()">إنهاء الليل ☀️</button>`:""}</div>`;
+  } else {
+    let voted=room.dayVotes?.[me.uid], vHtml=!me.alive?`<p>أنت خارج اللعبة</p>`:voted?`<p style="color:#34d399;">✓ تم التصويت</p>`:alive.filter(p=>p.uid!==me.uid).map(p=>`<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="dayVote('${p.uid}')">طرد: ${p.name}</button>`).join("");
+    rv.innerHTML=head+`<div style="background:#17150b;padding:15px;border-radius:14px;"><h3 style="color:#fbbf24;margin-bottom:10px;">☀️ مرحلة النهار</h3>${vHtml}${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:10px;" onclick="endDay()">فرز الأصوات 🌙</button>`:""}</div>`;
+  }
+}
+window.sendMafiaChat = async () => { const i=document.getElementById("mf-chat-in"),t=i.value.trim(); if(!t)return; i.value=""; const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),me=d.players.find(p=>p.uid===window.getPlayerId()); await updateDoc(r,{messages:[...(d.messages||new Array()),{s:me.name,t:t,ch:d.phase==="night"?"mafia":"day"}]}); };
+window.startMafia = async () => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),pls=[...s.data().players]; if(pls.length<3)return alert("تحتاج 3 لاعبين!"); let rl=["mafia","doctor","detective"]; while(rl.length<pls.length)rl.push("citizen"); rl.sort(()=>Math.random()-0.5); pls.forEach((p,i)=>p.role=rl[i]); await updateDoc(r,{players:pls,phase:"night",nightActions:{},dayVotes:{},lastLog:"حل الليل الأول!"}); };
+window.nightAct = async (tid) => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),me=d.players.find(p=>p.uid===window.getPlayerId()); if(me.role==="detective"){let tg=d.players.find(p=>p.uid===tid);alert(`${tg.name} هو ${tg.role==="mafia"?"مافيا 🔫":"بريء 🧑‍🌾"}`);} let a=d.nightActions||{}; a[window.getPlayerId()]={role:me.role,target:tid}; await updateDoc(r,{nightActions:a}); };
+window.endNight = async () => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),acts=Object.values(d.nightActions||{}); let k=acts.find(a=>a.role==="mafia"),sv=acts.find(a=>a.role==="doctor"),log="لم يُقتل أحد ☀️"; if(k){if(sv&&sv.target===k.target)log="💉 أنقذ الطبيب الضحية!";else{let v=d.players.find(p=>p.uid===k.target);if(v){v.alive=false;log=`💀 اغتيل ${v.name}!`;}}} let m=d.players.filter(p=>p.alive&&p.role==="mafia").length,g=d.players.filter(p=>p.alive&&p.role!=="mafia").length,w=m===0?"🎉 فاز المواطنون!":m>=g?"🔫 فازت المافيا!":null; await updateDoc(r,{players:d.players,phase:w?"ended":"day",dayVotes:{},lastLog:w||log}); };
+window.dayVote = async (tid) => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),v=s.data().dayVotes||{}; v[window.getPlayerId()]=tid; await updateDoc(r,{dayVotes:v}); };
+window.endDay = async () => { const r=doc(db,"mafia_rooms",curMafiaCode),s=await getDoc(r),d=s.data(),c={}; Object.values(d.dayVotes||{}).forEach(u=>c[u]=(c[u]||0)+1); let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],log="لم يُطرد أحد."; if(top){let ex=d.players.find(p=>p.uid===top);if(ex){ex.alive=false;log=`⚖️ طُرد ${ex.name} (${roleAr(ex.role)})!`;}} let m=d.players.filter(p=>p.alive&&p.role==="mafia").length,g=d.players.filter(p=>p.alive&&p.role!=="mafia").length,w=m===0?"🎉 فاز المواطنون!":m>=g?"🔫 فازت المافيا!":null; await updateDoc(r,{players:d.players,phase:w?"ended":"night",nightActions:{},lastLog:w||log}); };
+const spyWords = { food:["شاورما","بيتزا","منسف","برغر","كبة","فلافل"], animals:["أسد","فيل","زرافة","قرش","بطريق","نمر"], countries:["سوريا","مصر","اليابان","البرازيل","إيطاليا","تركيا"], games:["ببجي","فري فاير","ماينكرافت","فيفا","فورتنايت","جاتا"], jobs:["طبيب","مهندس","مبرمج","طيار","معلم","محامي"] };
+window.createSpyRoom = async () => { let _uid = window.getPlayerId(); let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"spy_rooms",c),{code:c,host:window.getPlayerId(),cat:document.getElementById("spy-cat").value,phase:"lobby",players:[{uid:window.getPlayerId(),name:window.getNick()}],spyUid:"",word:"",options:new Array(),votes:{},messages:new Array()}); listenSpy(c); };
+window.joinSpyRoom = async () => { let _uid = window.getPlayerId(); let c=document.getElementById("spy-code-in").value.trim(),r=doc(db,"spy_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===window.getPlayerId())) await updateDoc(r,{players:[...d.players,{uid:window.getPlayerId(),name:window.getNick()}]}); listenSpy(c); };
+function listenSpy(c){ curSpyCode=c; document.getElementById("spy-lobby").style.display="none"; document.getElementById("spy-room-view").style.display="block"; if(spyUnsub)spyUnsub(); spyUnsub=onSnapshot(doc(db,"spy_rooms",c),(s)=>{ if(s.exists()) renderSpy(s.data()); }); }
+function renderSpy(room){
+  const rv=document.getElementById("spy-room-view"), isHost=currentUser&&room.host===window.getPlayerId(), isSpy=currentUser&&room.spyUid===window.getPlayerId();
+  let chat=`<div style="margin-top:12px;background:var(--bg);padding:12px;border-radius:14px;"><h4>💬 نقاش الغرفة:</h4><div style="height:120px;overflow-y:auto;margin:8px 0;">${(room.messages||new Array()).map(m=>`<p style="font-size:0.85rem;"><strong>${m.s}:</strong> ${m.t}</p>`).join("")}</div><div style="display:flex;gap:6px;"><input type="text" id="spy-chat-in" placeholder="اكتب..." style="margin:0;"><button class="btn btn-green" onclick="sendSpyChat()">إرسال</button></div></div>`;
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز برا السالفة:</p><h1 style="font-size:2.6rem;color:#f59e0b;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-green" onclick="startSpyGame()">ابدأ 🚀</button>`:`<p style="color:#60a5fa;">بانتظار صاحب الغرفة...</p>`}</div>`+chat; return; }
+  if(room.phase==="playing"){ let sec=isSpy?`<div style="background:#450a0a;padding:15px;border-radius:14px;margin-bottom:10px;"><h2 style="color:#f87171;">🕵️‍♂️ أنت برا السالفة!</h2></div>`:`<div style="background:#064e3b;padding:15px;border-radius:14px;margin-bottom:10px;"><p>الكلمة السرية:</p><h1 style="color:#fff;">${room.word}</h1></div>`; rv.innerHTML=sec+`<div style="background:var(--bg);padding:15px;border-radius:14px;">${room.players.filter(p=>p.uid!==window.getPlayerId()).map(p=>`<button class="btn btn-red" style="width:100%;margin-bottom:6px;" onclick="voteSpy('${p.uid}')">تصويت ضد: ${p.name}</button>`).join("")}${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="revealSpyStage()">فرصة الجاسوس 🔍</button>`:""}</div>`+chat; return; }
+  if(room.phase==="guess"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h3>فرصة الجاسوس لتخمين الكلمة:</h3><div style="margin-top:12px;">${isSpy?room.options.map(o=>`<button class="btn" style="width:100%;margin-bottom:6px;" onclick="spyFinalGuess('${o}')">${o}</button>`).join(""):`<p>بانتظار تخمين الجاسوس...</p>`}</div></div>`; return; }
+  rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h2 style="color:#34d399;">${room.endMsg}</h2><p style="margin:10px 0;">الكلمة: <strong>${room.word}</strong></p><button class="btn" onclick="location.reload()">خروج</button></div>`;
+}
+window.sendSpyChat = async () => { const i=document.getElementById("spy-chat-in"),t=i.value.trim(); if(!t)return; i.value=""; const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r); await updateDoc(r,{messages:[...(s.data().messages||new Array()),{s:window.getNick(),t:t}]}); };
+window.startSpyGame = async () => { const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r),d=s.data(); if(d.players.length<3)return alert("تحتاج 3 لاعبين!"); let l=[...spyWords[d.cat]].sort(()=>Math.random()-0.5); await updateDoc(r,{phase:"playing",spyUid:d.players[Math.floor(Math.random()*d.players.length)].uid,word:l[0],options:l.slice(0,4).sort(()=>Math.random()-0.5),votes:{}}); };
+window.voteSpy = async (u) => { const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r),v=s.data().votes||{}; v[window.getPlayerId()]=u; await updateDoc(r,{votes:v}); alert("تم التصويت!"); };
+window.revealSpyStage = async () => { await updateDoc(doc(db,"spy_rooms",curSpyCode),{phase:"guess"}); };
+window.spyFinalGuess = async (c) => { const r=doc(db,"spy_rooms",curSpyCode),s=await getDoc(r),d=s.data(); await updateDoc(r,{phase:"ended",endMsg:c===d.word?"🎉 الجاسوس خمن الكلمة وفاز!":"❌ أخطأ الجاسوس! فاز البقية!"}); };
+var drawPool = [
+  "شمس","قمر","نجمة","سحابة","مطر","برق","قوس قزح","جبل","بحر","نهر","شلال","جزيرة","صحراء","بركان","كهف",
+  "شجرة","وردة","نخلة","صبار","ورقة شجر","غابة","نار","ثلج","رجل ثلج","موجة","صخرة","كوكب زحل","صاروخ فضاء","طبق طائر","تلسكوب",
+  "قطة","كلب","أسد","نمر","فيل","زرافة","قرد","دب","أرنب","ثعلب","ذئب","حصان","جمل","بقرة","خروف",
+  "سمكة","قرش","حوت","دولفين","أخطبوط","سلطعون","نجمة بحر","قنديل بحر","فراشة","نحلة","عنكبوت","عقرب","سلحفاة","ثعبان","تمساح",
+  "عصفور","نسر","بومة","بطريق","طاووس","بطة","ديك","ببغاء","خفاش","ديناصور","حلزون","نملة","دعسوقة","فأر","كنغر",
+  "سيارة","طائرة","سفينة","قارب","غواصة","دراجة","دراجة نارية","قطار","حافلة","شاحنة","إشارة مرور","مفتاح","قفل","ساعة","نظارة",
+  "هاتف","كمبيوتر","كاميرا","تلفاز","سماعات","ميكروفون","بطارية","مصباح","شمعة","مروحة","ثلاجة","غسالة","مكواة","مكنسة","روبوت",
+  "بيت","قلعة","خيمة","جسر","هرم","مسجد","برج","منارة","سلم","باب","نافذة","سرير","كرسي","طاولة","أريكة",
+  "كتاب","قلم","مقص","مسطرة","حقيبة","حذاء","قبعة","تاج","خاتم","عقد","مظلة","فرشاة أسنان","مشط","مرآة","ساعة رملية",
+  "تفاحة","موزة","بطيخ","فراولة","عنب","برتقالة","ليمونة","أناناس","كرز","جزرة","طماطم","ذرة","فطر","بيتزا","برغر",
+  "آيس كريم","كيك","دونات","شوكولاتة","فنجان قهوة","إبريق شاي","ملعقة","شوكة","سكين","صحن","كرة قدم","كرة سلة","مضرب تنس","سيف","درع"
+];
+
+window.createDrawRoom = async () => { let _uid = window.getPlayerId(); let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"draw_rooms",c),{code:c,host:window.getPlayerId(),phase:"lobby",players:[{uid:window.getPlayerId(),name:window.getNick(),score:0}],drawerUid:"",word:"",imgData:"",guesses:new Array()}); listenDraw(c); };
+window.joinDrawRoom = async () => { let _uid = window.getPlayerId(); let c=document.getElementById("dr-code-in").value.trim(),r=doc(db,"draw_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===window.getPlayerId())) await updateDoc(r,{players:[...d.players,{uid:window.getPlayerId(),name:window.getNick(),score:0}]}); listenDraw(c); };
+function listenDraw(c){ curDrawCode=c; document.getElementById("dr-lobby").style.display="none"; document.getElementById("dr-room-view").style.display="block"; if(drawUnsub)drawUnsub(); drawUnsub=onSnapshot(doc(db,"draw_rooms",c),(s)=>{ if(s.exists()) renderDraw(s.data()); }); }
+var drPenColor = "#000000";
+window.setDrCol = (c) => { drPenColor = c; };
+
+function renderDraw(room){
+  const rv=document.getElementById("dr-room-view"), isHost=currentUser&&room.host===window.getPlayerId(), isDr=currentUser&&room.drawerUid===window.getPlayerId();
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة الرسم:</p><h1 style="font-size:2.6rem;color:#ec4899;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>`${p.name} (${p.score||0}⭐)`).join(" • ")}</p>${isHost?`<button class="btn btn-pink" onclick="nextDrawRound()">ابدأ الجولة 🎨</button>`:`<p>بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  let scBar = `<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">${room.players.map(p=>`<span style="background:#1f2937;padding:4px 9px;border-radius:10px;font-size:0.8rem;">${p.name}: <strong style="color:#34d399;">${p.score||0}⭐</strong></span>`).join("")}</div>`;
+  if(isDr){
+    if(!document.getElementById("dr-canvas")){
+      rv.innerHTML=scBar+`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="color:#fbbf24;margin-bottom:8px;">ارسم كلمة: <strong style="font-size:1.3rem;">${room.word}</strong></p><canvas id="dr-canvas" width="270" height="220" style="background:#fff;border-radius:12px;touch-action:none;"></canvas><div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap;"><button class="btn" style="background:#000;padding:6px 10px;" onclick="setDrCol('#000000')">⚫</button><button class="btn" style="background:#ef4444;padding:6px 10px;" onclick="setDrCol('#ef4444')">🔴</button><button class="btn" style="background:#3b82f6;padding:6px 10px;" onclick="setDrCol('#3b82f6')">🔵</button><button class="btn" style="background:#10b981;padding:6px 10px;" onclick="setDrCol('#10b981')">🟢</button><button class="btn btn-orange" style="padding:6px 10px;" onclick="clearDr()">مسح 🗑️</button></div>${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>`:""}</div>`;
+      initDr();
+    }
+  } else {
+    rv.innerHTML=scBar+`<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><p style="margin-bottom:8px;">خمّن الرسمة:</p><img src="${room.imgData||""}" style="width:270px;height:220px;background:#fff;border-radius:12px;"><div style="display:flex;gap:8px;margin-top:10px;"><input type="text" id="dr-guess-in" placeholder="تخمينك..." style="margin:0;" onkeypress="if(event.key==='Enter') submitDrGuess()"><button class="btn btn-green" onclick="submitDrGuess()">تخمين</button></div><div style="margin-top:8px;">${(room.guesses||new Array()).slice(-4).map(g=>`<p style="font-size:0.85rem;color:${g.ok?"#34d399":"#cbd5e1"};"><strong>${g.s}:</strong> ${g.t}</p>`).join("")}</div>${isHost?`<button class="btn btn-purple" style="width:100%;margin-top:8px;" onclick="nextDrawRound()">الجولة التالية ⏭️</button>`:""}</div>`;
+  }
+}
+window.clearDr = () => { const c=document.getElementById("dr-canvas"); if(c){c.getContext("2d").clearRect(0,0,c.width,c.height); updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:""});} };
+function initDr(){ const c=document.getElementById("dr-canvas"),ctx=c.getContext("2d"); ctx.lineWidth=4; ctx.lineCap="round"; let dr=false,tm=null; const pos=e=>{let r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}; const st=e=>{dr=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}; const mv=e=>{if(!dr)return;e.preventDefault();let p=pos(e);ctx.strokeStyle=drPenColor;ctx.lineTo(p.x,p.y);ctx.stroke();clearTimeout(tm);tm=setTimeout(()=>updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)}),400);}; const en=()=>{dr=false;updateDoc(doc(db,"draw_rooms",curDrawCode),{imgData:c.toDataURL("image/png",0.4)});}; c.addEventListener("mousedown",st);c.addEventListener("mousemove",mv);c.addEventListener("mouseup",en);c.addEventListener("touchstart",st);c.addEventListener("touchmove",mv);c.addEventListener("touchend",en); }
+window.nextDrawRound = async () => {
+  const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r); if(!s.exists())return;
+  const d=s.data(); let used=d.usedWords||new Array();
+  let avail=drawPool.filter(w=>!used.includes(w));
+  if(avail.length===0){ used=new Array(); avail=drawPool; }
+  let w=avail[Math.floor(Math.random()*avail.length)];
+  let nextIdx=(d.players.findIndex(p=>p.uid===d.drawerUid)+1)%d.players.length;
+  await updateDoc(r,{phase:"playing",drawerUid:d.players[nextIdx].uid,word:w,usedWords:[...used,w],imgData:"",guesses:new Array()});
+};
+window.submitDrGuess = async () => {
+  const i=document.getElementById("dr-guess-in"),t=i.value.trim(); if(!t)return; i.value="";
+  const r=doc(db,"draw_rooms",curDrawCode),s=await getDoc(r),d=s.data(),ok=t===d.word;
+  let pls=d.players;
+  if(ok){
+    pls=pls.map(p=>p.uid===window.getPlayerId()?{...p,score:(p.score||0)+10}:p);
+    await updateDoc(r,{players:pls,guesses:[...(d.guesses||new Array()),{s:window.getNick(),t:"🎉 عرف الكلمة ("+d.word+") +10 نقاط! جولة جديدة تلقائياً...",ok:true}]});
+    setTimeout(()=>window.nextDrawRound(), 2000);
+    return;
+  }
+  await updateDoc(r,{players:pls,guesses:[...(d.guesses||new Array()),{s:window.getNick(),t:t,ok:false}]});
+};
+var bombLetters = ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ر", "ز", "س", "ش", "ص", "ط", "ع", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
+var lastBoomId = 0;
+
+window.playBoomSound = () => {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 0.7, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) { data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.15)); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 320;
+    src.connect(filter); filter.connect(ctx.destination); src.start();
+  } catch (e) {}
+};
+
+function normAr(str) { return str.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim(); }
+
+window.createBombRoom = async () => { let _uid = window.getPlayerId(); let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"bomb_rooms",c),{code:c,host:window.getPlayerId(),phase:"lobby",players:[{uid:window.getPlayerId(),name:window.getNick(),hearts:3}],turnUid:"",letter:"",used:new Array(),deadline:0,boomId:0,boomMsg:""}); listenBomb(c); };
+window.joinBombRoom = async () => { let _uid = window.getPlayerId(); let c=document.getElementById("bm-code-in").value.trim(),r=doc(db,"bomb_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.players.some(p=>p.uid===window.getPlayerId())) await updateDoc(r,{players:[...d.players,{uid:window.getPlayerId(),name:window.getNick(),hearts:3}]}); listenBomb(c); };
+function listenBomb(c){ curBombCode=c; document.getElementById("bm-lobby").style.display="none"; document.getElementById("bm-room-view").style.display="block"; if(bombUnsub)bombUnsub(); bombUnsub=onSnapshot(doc(db,"bomb_rooms",c),(s)=>{ if(s.exists()) renderBomb(s.data()); }); }
+
+function renderBomb(room){
+  const rv=document.getElementById("bm-room-view"), isHost=currentUser&&room.host===window.getPlayerId(); clearInterval(bombTick);
+  if(room.boomId && room.boomId !== lastBoomId){ lastBoomId = room.boomId; window.playBoomSound(); if(navigator.vibrate) navigator.vibrate(400); }
+  if(room.phase==="lobby"){ rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز القنبلة:</p><h1 style="font-size:2.6rem;color:#ef4444;">${room.code}</h1><p style="margin:10px 0;">اللاعبون: ${room.players.map(p=>p.name).join(" • ")}</p>${isHost?`<button class="btn btn-red" onclick="startBombGame()">ابدأ 💣</button>`:`<p>بانتظار صاحب الغرفة...</p>`}</div>`; return; }
+  if(room.phase==="ended"){ let w=room.players.find(p=>p.hearts>0); rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h1 style="font-size:3rem;">💥🏆</h1><h2 style="color:#34d399;margin:10px 0;">الفائز الصامد: ${w?w.name:""}</h2><button class="btn" onclick="location.reload()">خروج</button></div>`; return; }
+  let myT=currentUser&&room.turnUid===window.getPlayerId(), hld=room.players.find(p=>p.uid===room.turnUid);
+  let boomBanner = room.boomMsg ? `<div style="background:#450a0a;border:1px solid #ef4444;color:#fca5a5;padding:8px;border-radius:10px;margin-bottom:10px;font-size:0.85rem;">💥 ${room.boomMsg}</div>` : "";
+  rv.innerHTML=`<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;">${boomBanner}<div style="margin-bottom:10px;">${room.players.map(p=>`${p.name}: ${"❤️".repeat(p.hearts)||"💀"}`).join(" | ")}</div><h1>💣 <span id="bm-sec">10</span>s</h1><p>القنبلة بيد: <strong>${hld?hld.name:""}</strong></p><h2 style="margin:10px 0;color:#60a5fa;">اكتب كلمة تبدأ بحرف: <span style="font-size:1.8rem;color:#fbbf24;">[ ${room.letter} ]</span></h2>${myT?`<div style="display:flex;gap:8px;"><input type="text" id="bm-word-in" placeholder="اكتب كلمة بحرف ${room.letter}..." style="margin:0;" onkeypress="if(event.key==='Enter') passBomb()"><button class="btn btn-green" onclick="passBomb()">مرر ⚡</button></div>`:`<p>انتظر دورك...</p>`}</div>`;
+  bombTick=setInterval(()=>{ let rem=Math.max(0,Math.ceil((room.deadline-Date.now())/1000)),el=document.getElementById("bm-sec"); if(el)el.innerText=rem; if(rem<=0&&myT){clearInterval(bombTick);explodeBomb("انتهى الوقت وانفجرت القنبلة بيد " + window.getNick() + "!");} },300);
+}
+
+window.startBombGame = async () => { const r=doc(db,"bomb_rooms",curBombCode),s=await getDoc(r),d=s.data(); if(d.players.length<2)return alert("تحتاج لاعبين!"); let l=bombLetters[Math.floor(Math.random()*bombLetters.length)]; await updateDoc(r,{phase:"playing",turnUid:d.players[0].uid,letter:l,used:new Array(),deadline:Date.now()+10000,boomMsg:""}); };
+
+window.passBomb = async () => {
+  const i=document.getElementById("bm-word-in"), w=i?i.value.trim():"";
+  if(w.length < 2) return explodeBomb("كتب " + window.getNick() + " كلمة قصيرة جداً فانفجرت القنبلة!");
+  const r=doc(db,"bomb_rooms",curBombCode), s=await getDoc(r), d=s.data();
+  let reqL = normAr(d.letter.replace("ـ","")), userFirst = normAr(w)[0];
+  if(userFirst !== reqL) return explodeBomb("أخطأ " + window.getNick() + " وكتب (" + w + ") بدل حرف (" + d.letter + ") فانفجرت القنبلة!");
+  if((d.used||new Array()).includes(w)) return explodeBomb("كرر " + window.getNick() + " كلمة مستخدمة (" + w + ") فانفجرت القنبلة!");
+  let al=d.players.filter(p=>p.hearts>0), nx=al[(al.findIndex(p=>p.uid===window.getPlayerId())+1)%al.length];
+  let nextL=bombLetters[Math.floor(Math.random()*bombLetters.length)];
+  await updateDoc(r,{turnUid:nx.uid,letter:nextL,used:[...(d.used||new Array()),w],deadline:Date.now()+10000,boomMsg:""});
+};
+
+async function explodeBomb(reason){
+  const r=doc(db,"bomb_rooms",curBombCode), s=await getDoc(r), d=s.data();
+  let pls=d.players.map(p=>p.uid===window.getPlayerId()?{...p,hearts:Math.max(0,p.hearts-1)}:p);
+  let al=pls.filter(p=>p.hearts>0);
+  if(al.length<=1){ await updateDoc(r,{players:pls,phase:"ended",boomId:Date.now(),boomMsg:reason}); return; }
+  let nextP=al[Math.floor(Math.random()*al.length)];
+  let nextL=bombLetters[Math.floor(Math.random()*bombLetters.length)];
+  await updateDoc(r,{players:pls,turnUid:nextP.uid,letter:nextL,deadline:Date.now()+10000,boomId:Date.now(),boomMsg:reason});
+}
+window.postCase = async () => { let _uid = window.getPlayerId(); let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); };
+window.loadCases = async () => { const f=document.getElementById("ct-feed"); if(!f)return; const s=await getDocs(collection(db,"court_cases")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML=a.map(c=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;"><span>${c.author}</span><p style="margin:8px 0;">« ${c.story} »</p><button class="btn btn-green" onclick="judgeCase('${c.id}',true)">✅ معك حق (${c.r||0})</button> <button class="btn btn-red" onclick="judgeCase('${c.id}',false)">❌ مخطئ (${c.w||0})</button></div>`).join(""); };
+window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(window.getPlayerId()))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),window.getPlayerId()]}); window.loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); };
+window.playShipSfx = (hit) => {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = hit ? "sawtooth" : "sine";
+    osc.frequency.setValueAtTime(hit ? 140 : 420, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(hit ? 35 : 180, ctx.currentTime + (hit ? 0.45 : 0.2));
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + (hit ? 0.45 : 0.2));
+    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.45);
+  } catch (e) {}
+};
+
+window.createShipRoom = async () => {
+  const u = auth.currentUser || currentUser; if(!u) return alert("يرجى تسجيل الدخول أولاً!");
+  let c = Math.floor(1000 + Math.random() * 9000).toString();
+  await setDoc(doc(db, "ship_rooms", c), { code: c, phase: "wait", p1: u.uid, p1Name: window.getNick(), p2: "", p2Name: "", s1: new Array(), s2: new Array(), h1: new Array(), h2: new Array(), turn: u.uid, winner: "", lastHit: 0 });
+  mySetupShips = new Array(); listenShip(c);
+};
+
+window.joinShipRoom = async () => {
+  const u = auth.currentUser || currentUser; if(!u) return alert("يرجى تسجيل الدخول أولاً!");
+  let c = document.getElementById("sh-code-in").value.trim(), r = doc(db, "ship_rooms", c), s = await getDoc(r);
+  if(!s.exists()) return alert("الغرفة غير موجودة!");
+  let d = s.data();
+  if(!d.p2 && d.p1 !== u.uid) await updateDoc(r, { p2: u.uid, p2Name: window.getNick(), phase: "setup" });
+  mySetupShips = new Array(); listenShip(c);
+};
+
+let lastShipHitTs = 0;
+function listenShip(c) {
+  curShipCode = c;
+  document.getElementById("sh-lobby").style.display = "none";
+  document.getElementById("sh-room-view").style.display = "block";
+  if(shipUnsub) shipUnsub();
+  shipUnsub = onSnapshot(doc(db, "ship_rooms", c), (s) => { if(s.exists()) renderShip(s.data()); });
+}
+
+window.randShipSetup = () => {
+  mySetupShips = new Array();
+  while(mySetupShips.length < 6) {
+    let r = Math.floor(Math.random() * 25);
+    if(!mySetupShips.includes(r)) mySetupShips.push(r);
+  }
+  getDoc(doc(db, "ship_rooms", curShipCode)).then(s => { if(s.exists()) renderShip(s.data()); });
+};
+
+window.rematchShip = async () => {
+  const r = doc(db, "ship_rooms", curShipCode), s = await getDoc(r); if(!s.exists()) return;
+  let d = s.data();
+  mySetupShips = new Array();
+  await updateDoc(r, { phase: "setup", s1: new Array(), s2: new Array(), h1: new Array(), h2: new Array(), winner: "", turn: d.p1 });
+};
+
+function renderShip(room) {
+  const rv = document.getElementById("sh-room-view"), u = auth.currentUser || currentUser;
+  const amP1 = u && room.p1 === u.uid;
+  const myS = amP1 ? room.s1 : room.s2, oppS = amP1 ? room.s2 : room.s1;
+  const myH = amP1 ? room.h1 : room.h2, oppHOnMe = amP1 ? room.h2 : room.h1;
+  const oppName = amP1 ? (room.p2Name || "الخصم") : (room.p1Name || "الخصم");
+
+  if(room.lastHit && room.lastHit !== lastShipHitTs) {
+    lastShipHitTs = room.lastHit;
+    window.playShipSfx(room.wasBoom);
+  }
+
+  if(room.phase === "wait") {
+    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة التحدي:</p><h1 style="font-size:2.8rem;color:#3b82f6;letter-spacing:4px;">${room.code}</h1><p style="color:#9ca3af;">أعطي الرمز لأختك للدخول...</p></div>`;
+    return;
+  }
+  if(room.phase === "setup") {
+    if(myS && myS.length === 6) {
+      rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><h3>✅ أسطولك جاهز!</h3><p style="color:#fbbf24;margin-top:6px;">بانتظار ${oppName} لترتيب سفنها...</p></div>`;
+      return;
+    }
+    let g = "";
+    for(let i = 0; i < 25; i++) {
+      let sel = mySetupShips.includes(i);
+      g += `<div onclick="tgShip(${i})" style="aspect-ratio:1;background:${sel?"#2563eb":"#1f2937"};border:1px solid ${sel?"#60a5fa":"#374151"};border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;">${sel?"🚢":""}</div>`;
+    }
+    rv.innerHTML = `<div style="background:var(--bg);padding:15px;border-radius:16px;text-align:center;"><h3>⚓ وزّعي 6 سفن حربية (${mySetupShips.length}/6):</h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:250px;margin:12px auto;">${g}</div><div style="display:flex;gap:8px;justify-content:center;"><button class="btn btn-purple" onclick="randShipSetup()">توزيع عشوائي 🎲</button><button class="btn btn-green" onclick="cfShip()">تأكيد الأسطول ✓</button></div></div>`;
+    return;
+  }
+  if(room.phase === "ended") {
+    rv.innerHTML = `<div style="background:var(--bg);padding:22px;border-radius:16px;text-align:center;"><h1 style="font-size:2.5rem;">🏆🚢</h1><h2 style="color:#34d399;margin:10px 0;">الفائز بالمعركة: ${room.winner}</h2><div style="display:flex;gap:8px;justify-content:center;margin-top:12px;"><button class="btn btn-green" onclick="rematchShip()">جولة جديدة 🔄</button><button class="btn" onclick="goHome()">خروج</button></div></div>`;
+    return;
+  }
+
+  let myT = u && room.turn === u.uid, gOpp = "", gMe = "";
+  for(let i = 0; i < 25; i++) {
+    let h = myH.includes(i), isS = oppS.includes(i);
+    gOpp += `<div onclick="${myT&&!h?`frShip(${i})`:""}" style="aspect-ratio:1;background:${h?(isS?"#dc2626":"#334155"):"#1e293b"};border:1px solid #334155;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:${myT&&!h?"pointer":"default"};font-size:1.1rem;">${h?(isS?"💥":"🌊"):"🎯"}</div>`;
+    let hitMe = oppHOnMe.includes(i), myShipHere = myS.includes(i);
+    gMe += `<div style="aspect-ratio:1;background:${hitMe?(myShipHere?"#991b1b":"#334155"):(myShipHere?"#1d4ed8":"#0f172a")};border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;">${hitMe?(myShipHere?"🔥":"💦"):(myShipHere?"🚢":"")}</div>`;
+  }
+  let myAlive = 6 - myS.filter(pos => oppHOnMe.includes(pos)).length;
+  let oppAlive = 6 - oppS.filter(pos => myH.includes(pos)).length;
+
+  rv.innerHTML = `<div style="background:var(--bg);padding:14px;border-radius:16px;text-align:center;">
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:8px;padding:6px 10px;background:#111827;border-radius:10px;">
+      <span style="color:#60a5fa;">سفنك: <strong>${myAlive}/6</strong> 🚢</span>
+      <span style="color:#f87171;">سفن ${oppName}: <strong>${oppAlive}/6</strong> 🎯</span>
+    </div>
+    <h3 style="color:${myT?"#34d399":"#fbbf24"};margin-bottom:6px;">${myT?"🚀 دورك الآن! اقصف شبكة "+oppName:"⏳ دور "+oppName+"..."}</h3>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:240px;margin:8px auto 12px;">${gOpp}</div>
+    <p style="font-size:0.8rem;color:#9ca3af;margin-bottom:4px;">🛡️ شاشتك (سفنك الخاصة):</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:185px;margin:0 auto;">${gMe}</div>
+  </div>`;
+}
+
+window.tgShip = (i) => {
+  if(mySetupShips.includes(i)) mySetupShips = mySetupShips.filter(x => x !== i);
+  else if(mySetupShips.length < 6) mySetupShips.push(i);
+  getDoc(doc(db, "ship_rooms", curShipCode)).then(s => { if(s.exists()) renderShip(s.data()); });
+};
+
+window.cfShip = async () => {
+  if(mySetupShips.length !== 6) return alert("يرجى اختيار 6 سفن أو الضغط على توزيع عشوائي!");
+  const r = doc(db, "ship_rooms", curShipCode), s = await getDoc(r), d = s.data(), u = auth.currentUser || currentUser;
+  let amP1 = d.p1 === u.uid, up = amP1 ? { s1: mySetupShips } : { s2: mySetupShips };
+  if((amP1 && d.s2.length === 6) || (!amP1 && d.s1.length === 6)) up.phase = "play";
+  await updateDoc(r, up);
+};
+
+window.frShip = async (i) => {
+  const r = doc(db, "ship_rooms", curShipCode), s = await getDoc(r), d = s.data(), u = auth.currentUser || currentUser;
+  let amP1 = d.p1 === u.uid, nh = [...(amP1 ? d.h1 : d.h2), i], opp = amP1 ? d.s2 : d.s1;
+  let hit = opp.includes(i), won = opp.every(x => nh.includes(x));
+  let up = amP1 ? { h1: nh, turn: hit ? u.uid : d.p2, lastHit: Date.now(), wasBoom: hit } : { h2: nh, turn: hit ? u.uid : d.p1, lastHit: Date.now(), wasBoom: hit };
+  if(won) { up.phase = "ended"; up.winner = window.getNick(); }
+  await updateDoc(r, up);
+};
+
+
+var bombLetters = ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ر", "ز", "س", "ش", "ص", "ط", "ع", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
+var lastBoomId = 0;
+
+window.playBoomSound = () => {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 0.7, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) { data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.15)); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 320;
+    src.connect(filter); filter.connect(ctx.destination); src.start();
+  } catch (e) {}
+};
+
+
+window.postCase = async () => { let _uid = window.getPlayerId(); let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); };
+window.loadCases = async () => { const f=document.getElementById("ct-feed"); if(!f)return; const s=await getDocs(collection(db,"court_cases")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML=a.map(c=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;"><span>${c.author}</span><p style="margin:8px 0;">« ${c.story} »</p><button class="btn btn-green" onclick="judgeCase('${c.id}',true)">✅ معك حق (${c.r||0})</button> <button class="btn btn-red" onclick="judgeCase('${c.id}',false)">❌ مخطئ (${c.w||0})</button></div>`).join(""); };
+window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(window.getPlayerId()))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),window.getPlayerId()]}); window.loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); };
+window.createShipRoom = async () => { let _uid = window.getPlayerId(); let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"ship_rooms",c),{code:c,p1:window.getPlayerId(),p1Name:window.getNick(),p2:"",p2Name:"",phase:"wait",turn:window.getPlayerId(),s1:new Array(),s2:new Array(),h1:new Array(),h2:new Array(),winner:""}); mySetupShips=new Array(); listenShip(c); };
+window.joinShipRoom = async () => { let _uid = window.getPlayerId(); let c=document.getElementById("sh-code-in").value.trim(),r=doc(db,"ship_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.p2&&d.p1!==window.getPlayerId()) await updateDoc(r,{p2:window.getPlayerId(),p2Name:window.getNick(),phase:"setup"}); mySetupShips=new Array(); listenShip(c); };
+
+window.tgShip = (i) => { if(mySetupShips.includes(i))mySetupShips=mySetupShips.filter(x=>x!==i); else if(mySetupShips.length<4)mySetupShips.push(i); renderShip({phase:"setup",p1:window.getPlayerId(),s1:new Array(),s2:new Array()}); };
+window.cfShip = async () => { if(mySetupShips.length!==4)return alert("اختر 4 سفن!"); const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===window.getPlayerId(),u=amP1?{s1:mySetupShips}:{s2:mySetupShips}; if(amP1?(d.s2?.length===4):(d.s1?.length===4))u.phase="battle"; await updateDoc(r,u); };
+window.frShip = async (i) => { const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===window.getPlayerId(),h=amP1?[...d.h1,i]:[...d.h2,i],opp=amP1?d.s2:d.s1,u=amP1?{h1:h,turn:d.p2}:{h2:h,turn:d.p1}; if(opp.filter(p=>h.includes(p)).length===4){u.phase="ended";u.winner=amP1?d.p1Name:d.p2Name;} await updateDoc(r,u); };
+
+
+
+// 16. تحدي المعلومات السريع
+var quizBank = [
+  { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], ans: 1 },
+  { q: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب؟", opts: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], ans: 2 },
+  { q: "ما هو أسرع حيوان بري في العالم؟", opts: ["الأسد", "الفهد", "الغزال", "النمر"], ans: 1 },
+  { q: "ما هي عاصمة اليابان؟", opts: ["بكين", "سيول", "طوكيو", "بانكوك"], ans: 2 },
+  { q: "كم عدد كواكب المجموعة الشمسية؟", opts: ["7 كواكب", "8 كواكب", "9 كواكب", "10 كواكب"], ans: 1 },
+  { q: "ما هو العنصر الكيميائي الذي رمزه O؟", opts: ["الذهب", "الأكسجين", "الحديد", "الفضة"], ans: 1 },
+  { q: "في أي قارة تقع دولة البرازيل؟", opts: ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], ans: 0 },
+  { q: "ما هو أطول نهر في العالم؟", opts: ["نهر الأمازون", "نهر النيل", "نهر الفرات", "نهر المسيسيبي"], ans: 1 },
+  { q: "كم عدد ألوان قوس قزح؟", opts: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], ans: 2 },
+  { q: "ما هي اللغة الرسمية في البرازيل؟", opts: ["الإسبانية", "البرتغالية", "الإنجليزية", "الفرنسية"], ans: 1 }
+];
+var qzList = new Array(), qzIdx = 0, qzScore = 0, qzTick = null;
+
+
+window.startQuiz = () => {
+  qzList = [...quizBank].sort(() => Math.random() - 0.5).slice(0, 7);
+  qzIdx = 0; qzScore = 0;
+  document.getElementById("qz-start").style.display = "none";
+  document.getElementById("qz-play").style.display = "block";
+  showQuizQ();
+};
+
+function showQuizQ() {
+  clearInterval(qzTick);
+  if (qzIdx >= qzList.length) { finishQuiz(); return; }
+  let item = qzList[qzIdx], sec = 10;
+  document.getElementById("qz-progress").innerText = `السؤال ${qzIdx + 1}/${qzList.length}`;
+  document.getElementById("qz-score").innerText = qzScore;
+  document.getElementById("qz-timer").innerText = sec;
+  document.getElementById("qz-q").innerText = item.q;
+  document.getElementById("qz-opts").innerHTML = item.opts.map((o, i) => `<button class="btn" style="background:#1f2937;text-align:right;" onclick="ansQuiz(${i})">${o}</button>`).join("");
+  qzTick = setInterval(() => {
+    sec--; let el = document.getElementById("qz-timer"); if (el) el.innerText = sec;
+    if (sec <= 0) { clearInterval(qzTick); qzIdx++; showQuizQ(); }
+  }, 1000);
+}
+
+window.ansQuiz = (i) => {
+  clearInterval(qzTick);
+  if (i === qzList[qzIdx].ans) qzScore += 10;
+  qzIdx++; showQuizQ();
+};
+
+async function finishQuiz() {
+  document.getElementById("qz-play").style.display = "none";
+  document.getElementById("qz-start").style.display = "block";
+  alert(`🎉 انتهى التحدي! نتيجتك: ${qzScore} من 70 نقطة!`);
+  if (currentUser && qzScore > 0) {
+    await addDoc(collection(db, "quiz_scores"), { name: window.getNick(), score: qzScore, time: serverTimestamp() });
+    window.loadQuizBoard();
+  }
+}
+
+window.loadQuizBoard = async () => {
+  const b = document.getElementById("qz-board"); if (!b) return;
+  const s = await getDocs(collection(db, "quiz_scores"));
+  let a = new Array(); s.forEach(d => a.push(d.data()));
+  a.sort((x, y) => y.score - x.score);
+  b.innerHTML = a.slice(0, 5).map((x, i) => `<div class="msg-item"><span>#${i+1} ${x.name}</span><strong style="color:#fbbf24;">${x.score} نقطة ⭐</strong></div>`).join("") || "<p style='color:#9ca3af;text-align:center;'>كن أول متصدر!</p>";
+};
+
+
+
+// 17. لو خيروك بالنسب الحية
+
+window.postWyr = async () => {
+  if (!currentUser) return;
+  let a = document.getElementById("wyr-a").value.trim(), b = document.getElementById("wyr-b").value.trim();
+  if (!a || !b) return alert("اكتب الخيارين أولاً!");
+  document.getElementById("wyr-a").value = ""; document.getElementById("wyr-b").value = "";
+  await addDoc(collection(db, "wyr_items"), { a: a, b: b, va: 0, vb: 0, voters: new Array(), time: serverTimestamp() });
+  window.loadWyr();
+};
+
+window.loadWyr = async () => {
+  const f = document.getElementById("wyr-feed"); if (!f) return;
+  const s = await getDocs(collection(db, "wyr_items"));
+  let arr = [
+    { id: "def1", a: "تعيش بدون إنترنت سنة كاملة 📵", b: "تعيش بدون أكل مطاعم سنة كاملة 🍔", va: 14, vb: 22, voters: new Array() },
+    { id: "def2", a: "تقرأ أفكار الناس من حولك 🧠", b: "تسافر عبر الزمن للمستقبل ⏳", va: 19, vb: 17, voters: new Array() }
+  ];
+  s.forEach(d => arr.unshift({ id: d.id, ...d.data() }));
+  f.innerHTML = arr.map(w => {
+    let tot = (w.va || 0) + (w.vb || 0);
+    let pa = tot > 0 ? Math.round((w.va / tot) * 100) : 50, pb = 100 - pa;
+    return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;">
+      <h4 style="color:#fbbf24;margin-bottom:10px;text-align:center;">🎲 لو خيروك بين:</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn" style="background:#1e3a8a;justify-content:space-between;display:flex;" onclick="voteWyr('${w.id}','a')"><span>${w.a}</span><strong>${pa}%</strong></button>
+        <button class="btn" style="background:#701a75;justify-content:space-between;display:flex;" onclick="voteWyr('${w.id}','b')"><span>${w.b}</span><strong>${pb}%</strong></button>
+      </div>
+    </div>`;
+  }).join("");
+};
+
+window.voteWyr = async (id, ch) => {
+  if (id.startsWith("def")) return alert("✅ تم تسجيل اختيارك! (أضف أسئلتك الخاصة لحفظها دائماً)");
+  if (!currentUser) return alert("سجّل دخولك للتصويت!");
+  const r = doc(db, "wyr_items", id), s = await getDoc(r); if (!s.exists()) return;
+  let d = s.data(); if (d.voters?.includes(window.getPlayerId())) return alert("صوّت مسبقاً!");
+  await updateDoc(r, { va: (d.va||0)+(ch==="a"?1:0), vb: (d.vb||0)+(ch==="b"?1:0), voters: [...(d.voters||new Array()), window.getPlayerId()] });
+  window.loadWyr();
+};
+
+
+// 18. كبسولة الزمن
+
+window.saveCapsule = async () => {
+  if (!currentUser) return;
+  let msg = document.getElementById("cap-msg").value.trim(), dt = document.getElementById("cap-date").value;
+  if (!msg || !dt) return alert("اكتب الرسالة وحدد تاريخ الفتح!");
+  await addDoc(collection(db, "time_capsules"), { uid: window.getPlayerId(), msg: msg, openDate: dt, time: serverTimestamp() });
+  document.getElementById("cap-msg").value = ""; document.getElementById("cap-date").value = "";
+  alert("🔒 تم قفل كبسولة الزمن بنجاح! لن تفتح إلا في تاريخ: " + dt);
+  window.loadCapsules();
+};
+
+window.loadCapsules = async () => {
+  if (!currentUser) return;
+  const box = document.getElementById("cap-list"); if (!box) return;
+  const s = await getDocs(query(collection(db, "time_capsules"), where("uid", "==", window.getPlayerId())));
+  if (s.empty) { box.innerHTML = "<p style='color:#9ca3af;text-align:center;'>لا توجد كبسولات محفوظة..</p>"; return; }
+  let today = new Date().toISOString().split("T")[0], items = new Array();
+  s.forEach(d => items.push(d.data()));
+  box.innerHTML = items.map(c => {
+    let unlocked = today >= c.openDate;
+    return `<div class="msg-item" style="flex-direction:column;align-items:flex-start;gap:6px;">
+      <span style="font-size:0.8rem;color:${unlocked?"#34d399":"#f59e0b"};">${unlocked ? "🔓 مفتوحة (موعدها: "+c.openDate+")" : "🔒 مقفلة حتى تاريخ: "+c.openDate}</span>
+      <p style="color:#fff;">${unlocked ? "« " + c.msg + " »" : "•••••••••• (محتوى سري مقفل زمنياً)"}</p>
+    </div>`;
+  }).join("");
+};
+
+window.addEventListener("DOMContentLoaded",()=>{ setTimeout(()=>{ loadConfess(); loadIdeas(); loadRtBoard(); loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); },1200); });
+
+
+
+
+var sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
+function encObj(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function decObj(s){ let b=s.replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4)b+="="; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+var curHomeCat = "all";
+window.setHomeCat = (cat, btn) => {
+  curHomeCat = cat;
+  btn.parentElement.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  window.filterHomeCards();
+};
+window.filterHomeCards = () => {
+  let q = (document.getElementById("home-search").value || "").trim().toLowerCase();
+  document.querySelectorAll(".menu-card").forEach(card => {
+    let matchCat = curHomeCat === "all" || card.getAttribute("data-cat") === curHomeCat;
+    let matchTxt = !q || card.innerText.toLowerCase().includes(q);
+    card.style.display = (matchCat && matchTxt) ? "block" : "none";
+  });
+};
+window.goHome = () => {
+  if(typeof shipUnsub==="function"&&shipUnsub){shipUnsub();shipUnsub=null;}
+  if(typeof mafiaUnsub==="function"&&mafiaUnsub){mafiaUnsub();mafiaUnsub=null;}
+  if(typeof spyUnsub==="function"&&spyUnsub){spyUnsub();spyUnsub=null;}
+  if(typeof drawUnsub==="function"&&drawUnsub){drawUnsub();drawUnsub=null;}
+  if(typeof bombUnsub==="function"&&bombUnsub){bombUnsub();bombUnsub=null;}
+  clearInterval(bombTick); document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); document.getElementById('home-view').style.display='block'; document.getElementById('home-btn').style.display='none'; };
+window.openSection = (id) => {
+  const u = (typeof auth !== "undefined" && auth.currentUser) ? auth.currentUser : currentUser;
+  if (u) {
+    currentUser = u;
+    if(document.getElementById("sh-logged-out")) document.getElementById("sh-logged-out").style.display = "none";
+    if(document.getElementById("sh-lobby") && (!curShipCode)) document.getElementById("sh-lobby").style.display = "block";
+    if(document.getElementById("mf-logged-out")) document.getElementById("mf-logged-out").style.display = "none";
+    if(document.getElementById("sp-logged-out")) document.getElementById("sp-logged-out").style.display = "none";
+    if(document.getElementById("dr-logged-out")) document.getElementById("dr-logged-out").style.display = "none";
+    if(document.getElementById("bm-logged-out")) document.getElementById("bm-logged-out").style.display = "none";
+  } document.getElementById('home-view').style.display='none'; document.querySelectorAll('.sec-view').forEach(s=>s.style.display='none'); let el=document.getElementById(id); if(el)el.style.display='block'; document.getElementById('home-btn').style.display='inline-block'; };
+window.openTab = (secId,tabId,el) => { let sec=document.getElementById(secId); sec.querySelectorAll('.tool-box').forEach(b=>b.classList.remove('active')); sec.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.getElementById(tabId).classList.add('active'); el.classList.add('active'); };
+window.toggleTheme = () => { document.body.classList.toggle("light-mode"); let isL=document.body.classList.contains("light-mode"); document.getElementById("theme-btn").innerText=isL?"🌙":"☀️"; localStorage.setItem("ahmad_theme",isL?"light":"dark"); };
+if(localStorage.getItem("ahmad_theme")==="light"){ document.body.classList.add("light-mode"); setTimeout(()=>{let b=document.getElementById("theme-btn");if(b)b.innerText="🌙";},200); }
+
+function makeFancy(){ let t=document.getElementById('fancy-in').value.trim(),l=document.getElementById('fancy-list'); if(!t){l.innerHTML='';return;} let s=[`꧁༒☬ ${t} ☬༒꧂`,`★彡[ ${t} ]彡★`,`♛『 ${t} 』♛`,`⚡ ${t.split('').join(' ')} ⚡`,`༺LeGenD༻ ${t}`,`乡 ${t} 乡`]; l.innerHTML=s.map(x=>`<div class="fancy-item"><span>${x}</span><button class="btn" style="padding:5px 12px;" onclick="copyRaw('${x}',this)">نسخ</button></div>`).join(''); }
+function addGpaRow(){ let d=document.createElement('div'); d.className='row-inputs'; d.innerHTML='<input type="number" class="g-mark" placeholder="العلامة"><input type="number" class="g-hour" placeholder="الساعات" value="3">'; document.getElementById('gpa-rows').appendChild(d); }
+function calcGPA(){ let m=document.querySelectorAll('.g-mark'),h=document.querySelectorAll('.g-hour'),tp=0,th=0; for(let i=0;i<m.length;i++){let mv=parseFloat(m[i].value),hv=parseFloat(h[i].value);if(!isNaN(mv)&&!isNaN(hv)&&hv>0){tp+=mv*hv;th+=hv;}} if(th===0)return alert('أدخل علامة!'); let avg=(tp/th).toFixed(2); document.getElementById('gpa-val').innerText=avg+' %'; document.getElementById('gpa-grade').innerText='التقدير: '+(avg>=90?'امتياز 🌟':avg>=80?'جيد جداً 👏':avg>=70?'جيد 👍':'مقبول 👌'); document.getElementById('gpa-res').style.display='block'; }
+function calcSplit(){ let t=parseFloat(document.getElementById('sp-total').value),p=parseInt(document.getElementById('sp-people').value); if(!t||!p)return alert('أدخل البيانات!'); document.getElementById('sp-each').innerText=(t/p).toLocaleString('en-US',{maximumFractionDigits:2}); document.getElementById('sp-res').style.display='block'; }
+function makeWA(){ let n=document.getElementById('wa-num').value.replace(/[^0-9]/g,''),m=document.getElementById('wa-msg').value.trim(); if(!n)return alert('أدخل الرقم!'); let u='https://wa.'+'me/'+n+(m?'?text='+encodeURIComponent(m):''); document.getElementById('wa-link').innerText=u; document.getElementById('wa-open').href=u; document.getElementById('wa-res').style.display='block'; }
+function makeQR(){ let v=document.getElementById('qr-input').value.trim(); if(!v)return alert('أدخل نص!'); new QRious({element:document.getElementById('qr-canvas'),value:v,size:220,level:'H'}); document.getElementById('qr-res').style.display='block'; }
+function downloadQR(){ let a=document.createElement('a'); a.download='qr.png'; a.href=document.getElementById('qr-canvas').toDataURL('image/png'); a.click(); }
+function makePass(){ let l=parseInt(document.getElementById('pass-len').value),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#\$%^&*_+'; let p=''; for(let i=0;i<l;i++)p+=c.charAt(Math.floor(Math.random()*c.length)); document.getElementById('pass-val').innerText=p; document.getElementById('pass-res').style.display='block'; }
+function countText(){ let t=document.getElementById('txt-area').value,w=t.trim()?t.trim().split(/\s+/).length:0; document.getElementById('c-words').innerText=w; document.getElementById('c-chars').innerText=t.length; document.getElementById('c-time').innerText=Math.ceil(w/200); }
+function makePrank(){ let t=document.getElementById('pr-type').value,n=document.getElementById('pr-name').value.trim()||'صديقي',q=document.getElementById('pr-q').value.trim()||'هل تعترف إني أذكى منك؟ 😎',m=document.getElementById('pr-msg').value.trim()||'تعيش وتاكل غيرها 😂'; document.getElementById('pr-link').innerText=location.origin+location.pathname+'?p='+encObj({t:t,n:n,q:q,m:m}); document.getElementById('pr-res').style.display='block'; }
+function revealOv(title,msg,color){ document.body.style.transform='none'; document.getElementById('ov-stage').style.display='none'; document.getElementById('ov-title').innerText=title; document.getElementById('ov-msg').innerText=msg; document.getElementById('ov-reveal').style.borderColor=color||'#ef4444'; document.getElementById('ov-reveal').style.display='block'; }
+function moveRunBtn(){ let b=document.getElementById('run-btn'); if(b){b.style.position='fixed';b.style.left=Math.floor(Math.random()*65+10)+'%';b.style.top=Math.floor(Math.random()*65+15)+'%';} }
+const truths=["شو أكتر موقف محرج صار معك؟","مين أكتر شخص بتوثق فيه بالجلسة؟","شو أكتر كذبة كذبتها ومشيت؟","لو معك مليون دولار هلا شو بتعمل؟","شو أكتر سر مخبيه عن أهلك؟"];
+const dares=["اتصل على آخر رقم وقول له: جهز الشاي وسكّر!","خلي اللي جنبك يكتب حالة واتساب من حسابك!","اعمل 20 ضغط قدام الكل هلا!","افتح آخر صورة بموبايلك وورجيها للكل!","تحدى أقوى واحد بالجلسة بمكاسرة أيدي!"];
+let uT=new Array(),uD=new Array();
+function getChallenge(tp){ let l=tp==='truth'?truths:dares,u=tp==='truth'?uT:uD; if(u.length>=l.length)u.length=0; let av=l.map((_,i)=>i).filter(i=>!u.includes(i)); let pk=av[Math.floor(Math.random()*av.length)]; u.push(pk); document.getElementById('td-type').innerText=(tp==='truth'?'🗣️ صراحة':'⚡ تحدي')+` (${u.length}/${l.length}):`; document.getElementById('td-text').innerText=l[pk]; document.getElementById('td-res').style.display='block'; }
+function spinWheel(){ let r=document.getElementById('wheel-names').value.split('\n').map(x=>x.trim()).filter(x=>x); if(r.length<2)return alert('اكتب اسمين!'); document.getElementById('wheel-res').style.display='block'; let w=document.getElementById('winner-name'),c=0; let iv=setInterval(()=>{w.innerText=r[Math.floor(Math.random()*r.length)];c++;if(c>15){clearInterval(iv);w.innerText='🎉 '+r[Math.floor(Math.random()*r.length)]+' 🎉';}},80); }
+let board=new Array(9).fill(''),turn='X',activeGame=true,scX=0,scO=0;
+function renderXO(){ const b=document.getElementById('xo-board'); b.innerHTML=''; board.forEach((c,i)=>{let d=document.createElement('div');d.className='xo-cell '+c.toLowerCase();d.innerText=c;d.onclick=()=>playXO(i);b.appendChild(d);}); }
+function playXO(i){ if(!activeGame||board[i])return; board[i]=turn; renderXO(); const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; if(wins.some(w=>w.every(idx=>board[idx]===turn))){document.getElementById('xo-status').innerText=`🏆 فاز ${turn}`;activeGame=false;if(turn==='X'){scX++;document.getElementById('sc-x').innerText=scX;}else{scO++;document.getElementById('sc-o').innerText=scO;}return;} if(!board.includes('')){document.getElementById('xo-status').innerText='🤝 تعادل!';activeGame=false;return;} turn=turn==='X'?'O':'X'; document.getElementById('xo-turn').innerText=turn; }
+function resetXO(){ board=new Array(9).fill(''); activeGame=true; turn='X'; document.getElementById('xo-status').innerText=''; renderXO(); } renderXO();
+let rtState="idle",rtStart=0,rtTimeout=null;
+function handleRtClick(){ const box=document.getElementById("rt-box"); if(rtState==="idle"){rtState="waiting";box.style.background="#f59e0b";box.innerText="انتظر الأخضر...";rtTimeout=setTimeout(()=>{rtState="ready";rtStart=Date.now();box.style.background="#10b981";box.innerText="اضغط الآن!! ⚡";},Math.floor(Math.random()*2500)+1200);} else if(rtState==="waiting"){clearTimeout(rtTimeout);rtState="idle";box.style.background="#ef4444";box.innerText="مبكراً! حاول مجدداً";} else if(rtState==="ready"){let diff=Date.now()-rtStart;rtState="idle";box.style.background="#3b82f6";box.innerText=`سرعتك: ${diff} ms!`;if(window.saveRtScore)window.saveRtScore(diff);} }
+function makeCrushLink(){ let me=document.getElementById('cr-me').value.replace('@','').trim().toLowerCase(),tg=document.getElementById('cr-target').value.replace('@','').trim().toLowerCase(),hint=document.getElementById('cr-hint').value.trim()||'شخص قريب منك 😉'; if(!me||!tg)return alert('أدخل اليوزرات!'); document.getElementById('cr-link').innerText=location.origin+location.pathname+'?c='+encObj({m:me,t:tg,h:hint}); document.getElementById('cr-res').style.display='block'; }
+function verifyCrush(meEnc,hint){ let g=document.getElementById('cr-guess').value.replace('@','').trim().toLowerCase(); if(g===meEnc)revealOv('🎉 تطابق!','الشخص المعجب بك هو (@'+meEnc+')! ❤️','#10b981'); else alert('❌ ليس هو! تلميح: '+hint); }
+function calcLove(){ let n1=document.getElementById('lv-1').value.trim(),n2=document.getElementById('lv-2').value.trim(); if(!n1||!n2)return; let c=(n1+n2).toLowerCase(),s=0; for(let i=0;i<c.length;i++)s+=c.charCodeAt(i)*(i+1); let p=(s%51)+50; document.getElementById('lv-pct').innerText=p+'%'; document.getElementById('lv-msg').innerText=p>=85?'توافق أسطوري 💍❤️':'انسجام جميل جداً 😍✨'; document.getElementById('lv-res').style.display='block'; }
+(function handleLinks(){
+  let params=new URLSearchParams(location.search),scr=document.getElementById('overlay-screen'),stg=document.getElementById('ov-stage');
+  if(params.get('p')){
+    try{
+      let o=decObj(params.get('p')); scr.style.display='flex';
+      if(o.t==='hack'){ scr.style.background='#000';scr.style.color='#0f0';scr.style.fontFamily='monospace';stg.style.whiteSpace='pre-line';let lines=['> Connecting to ['+o.n+']...','> Reading Chats... [100%]','⚠️ SYSTEM COMPROMISED!'];let i=0,iv=setInterval(()=>{if(i<lines.length){stg.innerText+=lines[i]+'\n\n';i++;}else{clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),1400);}},800); }
+      else if(o.t==='run'){ window.prMsg='كنت متأكد! 😂\n'+o.m; stg.innerHTML=`<h2>يا ${o.n}.. جاوب بصراحة 👇</h2><p style="font-size:1.3rem;color:#60a5fa;margin:20px 0;">${o.q}</p><button class="btn btn-green" onclick="revealOv('😂 مقلب!',window.prMsg)">نعم أكيد 😍</button> <button id="run-btn" class="btn btn-red" onmouseover="moveRunBtn()" ontouchstart="moveRunBtn()" onclick="moveRunBtn()">لا ❌</button>`; }
+      else if(o.t==='flip'){ document.body.style.transform='rotate(180deg)'; stg.innerHTML=`<h1>🙃</h1><h2>تم قلب شاشتك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
+      else if(o.t==='bat'){ scr.style.background='#1a0505';let sec=5; stg.innerHTML=`<h1 style="font-size:4rem;color:#ef4444;">🪫 1%</h1><h2>تحذير حرج يا ${o.n}! إغلاق خلال <span id="b-sec">5</span> ثوانٍ...</h2>`; let iv=setInterval(()=>{sec--;let el=document.getElementById('b-sec');if(el)el.innerText=sec;if(sec<=0){clearInterval(iv);revealOv('😂 مقلب!',o.m);}},900); }
+      else if(o.t==='crack'){ scr.style.background='#000'; stg.innerHTML=`<h1 style="font-size:4rem;">💥</h1><h2 style="color:#ef4444;">انكسرت شاشة هاتفك يا ${o.n}!</h2>`; setTimeout(()=>revealOv('😂 مقلب!',o.m),3200); }
+      else if(o.t==='virus'){ scr.style.background='#220404';let pct=0; stg.innerHTML=`<h1 style="font-size:3.5rem;">🚨</h1><h2>تشفير ملفات ${o.n}... <span id="v-txt">0%</span></h2>`; let iv=setInterval(()=>{pct+=25;let tx=document.getElementById('v-txt');if(tx)tx.innerText=pct+'%';if(pct>=100){clearInterval(iv);setTimeout(()=>revealOv('😂 مقلب!',o.m),700);}},700); }
+    }catch(e){}
+  } else if(params.get('c')){
+    try{ let o=decObj(params.get('c')); scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #ec4899;padding:25px;border-radius:20px;"><h1>💘</h1><h2>في شخص معجب فيك سراً!</h2><p style="margin:12px 0;">تلميح: <strong>"${o.h}"</strong></p><input type="text" id="cr-guess" placeholder="اكتب يوزر الشخص الذي تحبه..."><button class="btn btn-pink" style="width:100%;" onclick="verifyCrush('${o.m}','${o.h}')">كشف التطابق 🔍</button></div>`; }catch(e){}
+  } else if(params.get('to')){
+    let toUid=params.get('to'),uName=params.get('uname')||'صديقك'; scr.style.display='flex'; stg.innerHTML=`<div style="background:#111827;border:2px solid #8b5cf6;padding:25px;border-radius:20px;"><h1>📩</h1><h2>أرسل رسالة مجهولة إلى (${uName})</h2><textarea id="anon-txt" rows="4" placeholder="اكتب رسالتك السرية..."></textarea><button class="btn btn-purple" style="width:100%;" onclick="sendAnonMsg('${toUid}')">إرسال 🕵️</button></div>`;
+  }
+})();
+window.shareSite = () => {
+  let u = location.origin + location.pathname;
+  if (navigator.share) { navigator.share({ title: "موقع أحمد المجاني 100%", text: "جرب هذا الموقع فيه 15 لعبة وأداة مجانية (مافيا، برا السالفة، صارحني، ومقالب)! 🔥", url: u }); }
+  else { navigator.clipboard.writeText(u); alert("تم نسخ رابط الموقع! شاركه الآن مع أصحابك 🚀"); }
+};
+
+function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerText; btn.innerText='تم النسخ ✓'; setTimeout(()=>btn.innerText=o,1500); }
+
+
+
+
+
+
+var sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
+
+
+
+
+
+// ===== ربط كل الدوال بـ window (تلقائي) =====
+Object.assign(window, {
+  addGpaRow,
+  calcGPA,
+  calcLove,
+  calcSplit,
+  callHfSpace,
+  copyRaw,
+  countText,
+  decObj,
+  downloadQR,
+  encObj,
+  explodeBomb,
+  finishQuiz,
+  getChallenge,
+  handleLinks,
+  handleRtClick,
+  initDr,
+  listenBomb,
+  listenDraw,
+  listenMafia,
+  listenShip,
+  listenSpy,
+  makeCrushLink,
+  makeFancy,
+  makePass,
+  makePrank,
+  makeQR,
+  makeWA,
+  moveRunBtn,
+  normAr,
+  playXO,
+  renderBomb,
+  renderDraw,
+  renderMafia,
+  renderShip,
+  renderSpy,
+  renderXO,
+  resetXO,
+  revealOv,
+  roleAr,
+  showQuizQ,
+  spinWheel,
+  verifyCrush,
+});
+
+// ===== عجلة الحظ + صناديق التحديات =====
+(function(){
+  let wheelItems = JSON.parse(localStorage.getItem("ahmad_wheel_items") || "null") || ["😂😂","👑","🔥","💣","🎯","⭐","🎁","🤡","😎","💘"];
+  let isSpinning = false;
+
+  const challenges = [
+    { emoji:"🎤", title:"تحدي الصوت", text:"غني مقطع من أغنية مشهورة بصوت عالٍ أمام الجميع!" },
+    { emoji:"💃", title:"تحدي الرقص", text:"ارقص 15 ثانية بدون موسيقى!" },
+    { emoji:"📱", title:"تحدي الرسالة", text:"أرسل رسالة غريبة لآخر شخص راسلته (مثل: أهلاً يا نجم)!" },
+    { emoji:"🤪", title:"تحدي الوجه", text:"اعمل أضحك وجه ممكن لمدة 10 ثوانٍ!" },
+    { emoji:"🗣️", title:"تحدي اللسان", text:"قل جملة: (شنو شو صار شو صار) 3 مرات بسرعة!" },
+    { emoji:"👀", title:"تحدي النظرات", text:"انظر في عيون الشخص اللي جنبك 10 ثواني بدون تضحك!" },
+    { emoji:"🎭", title:"تحدي التمثيل", text:"مثّل شخصية مشهورة وخلي الباقين يخمنون!" },
+    { emoji:"📸", title:"تحدي الصورة", text:"التقط صورة سيلفي بأغرب تعبير وجه!" },
+    { emoji:"🍋", title:"تحدي الحامض", text:"قشر ليمونة بدون ما تعصر عينك!" },
+    { emoji:"🔤", title:"تحدي الكلمة", text:"اذكر 5 أسماء تبدأ بحرف (م) بسرعة!" },
+    { emoji:"🎬", title:"تحدي المشهد", text:"مثّل مشهد من فيلم مشهور خلال 10 ثوانٍ!" },
+    { emoji:"💬", title:"تحدي الصراحة", text:"قل شيئاً لم تقله لأحد من قبل!" },
+    { emoji:"🏃", title:"تحدي الحركة", text:"اقفز 10 قفزات بسرعة!" },
+    { emoji:"✍️", title:"تحدي الكتابة", text:"اكتب اسمك باليد اليسرى (أو غير المفضلة)!" },
+    { emoji:"🎵", title:"تحدي الأغنية", text:"غني أغنية أطفال بصوت جدي!" },
+    { emoji:"🤫", title:"تحدي الصمت", text:"ابقَ صامتاً لدقيقة كاملة مهما فعلوا!" },
+    { emoji:"👅", title:"تحدي النطق", text:"قل: (خميس خمسة خمش) 5 مرات بسرعة!" },
+    { emoji:"🤝", title:"تحدي الثقة", text:"اقفل عينيك ودع صديقك يقودك 5 خطوات!" },
+    { emoji:"📝", title:"تحدي الاعتراف", text:"اعترف بشيء محرج صار معك!" },
+    { emoji:"🕺", title:"تحدي الرقصة", text:"ارقص أغنية شعبية 20 ثانية!" }
+  ];
+
+  function saveWheel(){
+    localStorage.setItem("ahmad_wheel_items", JSON.stringify(wheelItems));
+  }
+
+  window.addWheelItem = function(){
+    const inp = document.getElementById("wh-custom-in");
+    if (!inp) return;
+    const v = inp.value.trim();
+    if (!v) return alert("اكتب كلمة أو اسماً أولاً!");
+    wheelItems.push(v);
+    saveWheel();
+    inp.value = "";
+    alert("✅ تمت الإضافة: " + v);
+  };
+
+  window.spinCustomWheel = function(){
+    if (isSpinning) return;
+    isSpinning = true;
+    const disp = document.getElementById("wh-display");
+    if (!disp) { isSpinning = false; return; }
+    let ticks = 0;
+    const maxTicks = 25;
+    const interval = setInterval(() => {
+      const rand = wheelItems[Math.floor(Math.random() * wheelItems.length)];
+      disp.innerText = "🎡 " + rand;
+      ticks++;
+      if (ticks >= maxTicks) {
+        clearInterval(interval);
+        const winner = wheelItems[Math.floor(Math.random() * wheelItems.length)];
+        disp.innerText = "🎉 الفائز: " + winner;
+        disp.style.transform = "scale(1.1)";
+        setTimeout(() => { disp.style.transform = "scale(1)"; }, 400);
+        isSpinning = false;
+      }
+    }, 80);
+  };
+
+  // ===== صناديق التحديات =====
+  window.openMysteryBox = function(index){
+    const ch = challenges[index % challenges.length];
+    const modal = document.createElement("div");
+    modal.style.cssText = "position:fixed;inset:0;background:rgba(5,7,12,0.95);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;";
+    modal.innerHTML = `
+      <div style="background:#111827;border:2px solid #f59e0b;border-radius:20px;padding:25px;max-width:400px;width:100%;">
+        <div style="font-size:3rem;margin-bottom:10px;">${ch.emoji}</div>
+        <h2 style="color:#fbbf24;margin-bottom:10px;">${ch.title}</h2>
+        <p style="color:#fff;font-size:1.05rem;line-height:1.7;margin-bottom:20px;">${ch.text}</p>
+        <button class="btn btn-green" style="width:100%;" onclick="this.closest('div').parentElement.remove()">تم! ✓</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  };
+
+  // نرسم الصناديق عند التحميل
+  window.addEventListener("load", () => {
+    const boxes = document.getElementById("mystery-boxes");
+    if (!boxes) return;
+    if (boxes.children.length > 0) return; // موجودة
+    boxes.innerHTML = "";
+    for (let i = 0; i < 9; i++) {
+      const btn = document.createElement("button");
+      btn.className = "btn btn-orange";
+      btn.style.cssText = "padding:18px 8px;font-size:1.3rem;";
+      btn.innerText = "🎁";
+      btn.onclick = () => window.openMysteryBox(i);
+      boxes.appendChild(btn);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
