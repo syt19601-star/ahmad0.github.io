@@ -67,8 +67,6 @@ header, #home-view, .sec-view, #ad-container, footer { max-width: 100vw !importa
 </style>
 <script src="./additions.js"></script>
 <script src="./wheel_fix.js"></script>
-<script src="./notifications.js"></script>
-<script src="./ship_new.js"></script>
 </head>
 <body>
 <header style="padding:10px 3%;gap:6px;flex-wrap:wrap;">
@@ -1031,12 +1029,29 @@ window.playShipSfx = (hit) => {
   } catch (e) {}
 };
 
-// [REMOVED]
+window.createShipRoom = async () => {
+  const u = auth.currentUser || currentUser; if(!u) return alert("يرجى تسجيل الدخول أولاً!");
+  let c = Math.floor(1000 + Math.random() * 9000).toString();
+  await setDoc(doc(db, "ship_rooms", c), { code: c, phase: "wait", p1: u.uid, p1Name: window.getNick(), p2: "", p2Name: "", s1: new Array(), s2: new Array(), h1: new Array(), h2: new Array(), turn: u.uid, winner: "", lastHit: 0 });
+  mySetupShips = new Array(); listenShip(c);
+};
 
-// [REMOVED]
+window.joinShipRoom = async () => {
+  const u = auth.currentUser || currentUser; if(!u) return alert("يرجى تسجيل الدخول أولاً!");
+  let c = document.getElementById("sh-code-in").value.trim(), r = doc(db, "ship_rooms", c), s = await getDoc(r);
+  if(!s.exists()) return alert("الغرفة غير موجودة!");
+  let d = s.data();
+  if(!d.p2 && d.p1 !== u.uid) await updateDoc(r, { p2: u.uid, p2Name: window.getNick(), phase: "setup" });
+  mySetupShips = new Array(); listenShip(c);
+};
 
 let lastShipHitTs = 0;
-// [REMOVED]);
+function listenShip(c) {
+  curShipCode = c;
+  document.getElementById("sh-lobby").style.display = "none";
+  document.getElementById("sh-room-view").style.display = "block";
+  if(shipUnsub) shipUnsub();
+  shipUnsub = onSnapshot(doc(db, "ship_rooms", c), (s) => { if(s.exists()) renderShip(s.data()); });
 }
 
 window.randShipSetup = () => {
@@ -1068,7 +1083,7 @@ function renderShip(room) {
   }
 
   if(room.phase === "wait") {
-    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة التحدي:</p><h1 style="font-size:2.8rem;color:#3b82f6;letter-spacing:4px;">${room.code}</h1><p style="color:#9ca3af;">أعطِ الرمز لصديقك للدخول...</p></div>`;
+    rv.innerHTML = `<div style="background:var(--bg);padding:20px;border-radius:16px;text-align:center;"><p>رمز غرفة التحدي:</p><h1 style="font-size:2.8rem;color:#3b82f6;letter-spacing:4px;">${room.code}</h1><p style="color:#9ca3af;">أعطي الرمز لأختك للدخول...</p></div>`;
     return;
   }
   if(room.phase === "setup") {
@@ -1154,7 +1169,38 @@ window.playBoomSound = () => {
 window.postCase = async () => { let _uid = window.getPlayerId(); let st=document.getElementById("ct-story").value.trim(); if(!st)return; document.getElementById("ct-story").value=""; await addDoc(collection(db,"court_cases"),{author:window.getNick(),story:st,r:0,w:0,voters:new Array()}); window.loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); };
 window.loadCases = async () => { const f=document.getElementById("ct-feed"); if(!f)return; const s=await getDocs(collection(db,"court_cases")); let a=new Array(); s.forEach(d=>a.push({id:d.id,...d.data()})); f.innerHTML=a.map(c=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;"><span>${c.author}</span><p style="margin:8px 0;">« ${c.story} »</p><button class="btn btn-green" onclick="judgeCase('${c.id}',true)">✅ معك حق (${c.r||0})</button> <button class="btn btn-red" onclick="judgeCase('${c.id}',false)">❌ مخطئ (${c.w||0})</button></div>`).join(""); };
 window.judgeCase = async (id,ok) => { if(!currentUser)return alert("سجل دخول!"); const r=doc(db,"court_cases",id),s=await getDoc(r),d=s.data(); if(d.voters?.includes(window.getPlayerId()))return alert("حكمت مسبقاً!"); await updateDoc(r,{r:(d.r||0)+(ok?1:0),w:(d.w||0)+(ok?0:1),voters:[...(d.voters||new Array()),window.getPlayerId()]}); window.loadCases(); loadActiveAd(); initMysteryBoxes(); loadQuizBoard(); loadWyr(); };
-// [REMOVED]
+window.createShipRoom = async () => { let _uid = window.getPlayerId(); let c=Math.floor(1000+Math.random()*9000).toString(); await setDoc(doc(db,"ship_rooms",c),{code:c,p1:window.getPlayerId(),p1Name:window.getNick(),p2:"",p2Name:"",phase:"wait",turn:window.getPlayerId(),s1:new Array(),s2:new Array(),h1:new Array(),h2:new Array(),winner:""}); mySetupShips=new Array(); listenShip(c); };
+window.joinShipRoom = async () => { let _uid = window.getPlayerId(); let c=document.getElementById("sh-code-in").value.trim(),r=doc(db,"ship_rooms",c),s=await getDoc(r); if(!s.exists())return alert("الغرفة غير موجودة!"); let d=s.data(); if(!d.p2&&d.p1!==window.getPlayerId()) await updateDoc(r,{p2:window.getPlayerId(),p2Name:window.getNick(),phase:"setup"}); mySetupShips=new Array(); listenShip(c); };
+
+window.tgShip = (i) => { if(mySetupShips.includes(i))mySetupShips=mySetupShips.filter(x=>x!==i); else if(mySetupShips.length<4)mySetupShips.push(i); renderShip({phase:"setup",p1:window.getPlayerId(),s1:new Array(),s2:new Array()}); };
+window.cfShip = async () => { if(mySetupShips.length!==4)return alert("اختر 4 سفن!"); const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===window.getPlayerId(),u=amP1?{s1:mySetupShips}:{s2:mySetupShips}; if(amP1?(d.s2?.length===4):(d.s1?.length===4))u.phase="battle"; await updateDoc(r,u); };
+window.frShip = async (i) => { const r=doc(db,"ship_rooms",curShipCode),s=await getDoc(r),d=s.data(),amP1=d.p1===window.getPlayerId(),h=amP1?[...d.h1,i]:[...d.h2,i],opp=amP1?d.s2:d.s1,u=amP1?{h1:h,turn:d.p2}:{h2:h,turn:d.p1}; if(opp.filter(p=>h.includes(p)).length===4){u.phase="ended";u.winner=amP1?d.p1Name:d.p2Name;} await updateDoc(r,u); };
+
+
+
+// 16. تحدي المعلومات السريع
+var quizBank = [
+  { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", opts: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], ans: 1 },
+  { q: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب؟", opts: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], ans: 2 },
+  { q: "ما هو أسرع حيوان بري في العالم؟", opts: ["الأسد", "الفهد", "الغزال", "النمر"], ans: 1 },
+  { q: "ما هي عاصمة اليابان؟", opts: ["بكين", "سيول", "طوكيو", "بانكوك"], ans: 2 },
+  { q: "كم عدد كواكب المجموعة الشمسية؟", opts: ["7 كواكب", "8 كواكب", "9 كواكب", "10 كواكب"], ans: 1 },
+  { q: "ما هو العنصر الكيميائي الذي رمزه O؟", opts: ["الذهب", "الأكسجين", "الحديد", "الفضة"], ans: 1 },
+  { q: "في أي قارة تقع دولة البرازيل؟", opts: ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], ans: 0 },
+  { q: "ما هو أطول نهر في العالم؟", opts: ["نهر الأمازون", "نهر النيل", "نهر الفرات", "نهر المسيسيبي"], ans: 1 },
+  { q: "كم عدد ألوان قوس قزح؟", opts: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], ans: 2 },
+  { q: "ما هي اللغة الرسمية في البرازيل؟", opts: ["الإسبانية", "البرتغالية", "الإنجليزية", "الفرنسية"], ans: 1 }
+];
+var qzList = new Array(), qzIdx = 0, qzScore = 0, qzTick = null;
+
+
+window.startQuiz = () => {
+  qzList = [...quizBank].sort(() => Math.random() - 0.5).slice(0, 7);
+  qzIdx = 0; qzScore = 0;
+  document.getElementById("qz-start").style.display = "none";
+  document.getElementById("qz-play").style.display = "block";
+  showQuizQ();
+};
 
 function showQuizQ() {
   clearInterval(qzTick);
@@ -1382,155 +1428,6 @@ window.addEventListener("load", () => {
     });
   } catch(e) { console.log(e); }
 });
-
-// ===== ربط الدوال بـ window =====
-try { window.makeFancy = makeFancy; } catch(e) {}
-try { window.addGpaRow = addGpaRow; } catch(e) {}
-try { window.calcGPA = calcGPA; } catch(e) {}
-try { window.calcSplit = calcSplit; } catch(e) {}
-try { window.makeWA = makeWA; } catch(e) {}
-try { window.makeQR = makeQR; } catch(e) {}
-try { window.downloadQR = downloadQR; } catch(e) {}
-try { window.makePass = makePass; } catch(e) {}
-try { window.countText = countText; } catch(e) {}
-try { window.makePrank = makePrank; } catch(e) {}
-try { window.getChallenge = getChallenge; } catch(e) {}
-try { window.spinWheel = spinWheel; } catch(e) {}
-try { window.resetXO = resetXO; } catch(e) {}
-try { window.handleRtClick = handleRtClick; } catch(e) {}
-try { window.copyRaw = copyRaw; } catch(e) {}
-
-// ===== ربط كل الدوال بـ window =====
-window.addGpaRow = addGpaRow;
-window.calcGPA = calcGPA;
-window.calcLove = calcLove;
-window.calcSplit = calcSplit;
-window.callHfSpace = callHfSpace;
-window.copyRaw = copyRaw;
-window.countText = countText;
-window.decObj = decObj;
-window.downloadQR = downloadQR;
-window.encObj = encObj;
-window.explodeBomb = explodeBomb;
-window.finishQuiz = finishQuiz;
-window.getChallenge = getChallenge;
-window.handleLinks = handleLinks;
-window.handleRtClick = handleRtClick;
-window.initDr = initDr;
-window.listenBomb = listenBomb;
-window.listenDraw = listenDraw;
-window.listenMafia = listenMafia;
-window.listenShip = listenShip;
-window.listenSpy = listenSpy;
-window.makeCrushLink = makeCrushLink;
-window.makeFancy = makeFancy;
-window.makePass = makePass;
-window.makePrank = makePrank;
-window.makeQR = makeQR;
-window.makeWA = makeWA;
-window.moveRunBtn = moveRunBtn;
-window.normAr = normAr;
-window.playXO = playXO;
-window.renderBomb = renderBomb;
-window.renderDraw = renderDraw;
-window.renderMafia = renderMafia;
-window.renderShip = renderShip;
-window.renderSpy = renderSpy;
-window.renderXO = renderXO;
-window.resetXO = resetXO;
-window.revealOv = revealOv;
-window.roleAr = roleAr;
-window.showQuizQ = showQuizQ;
-window.spinWheel = spinWheel;
-window.verifyCrush = verifyCrush;
-
-// ===== ربط الدوال =====
-window.addGpaRow = addGpaRow;
-window.calcGPA = calcGPA;
-window.calcLove = calcLove;
-window.calcSplit = calcSplit;
-window.callHfSpace = callHfSpace;
-window.copyRaw = copyRaw;
-window.countText = countText;
-window.decObj = decObj;
-window.downloadQR = downloadQR;
-window.encObj = encObj;
-window.explodeBomb = explodeBomb;
-window.finishQuiz = finishQuiz;
-window.getChallenge = getChallenge;
-window.handleLinks = handleLinks;
-window.handleRtClick = handleRtClick;
-window.initDr = initDr;
-window.listenBomb = listenBomb;
-window.listenDraw = listenDraw;
-window.listenMafia = listenMafia;
-window.listenShip = listenShip;
-window.listenSpy = listenSpy;
-window.makeCrushLink = makeCrushLink;
-window.makeFancy = makeFancy;
-window.makePass = makePass;
-window.makePrank = makePrank;
-window.makeQR = makeQR;
-window.makeWA = makeWA;
-window.moveRunBtn = moveRunBtn;
-window.normAr = normAr;
-window.playXO = playXO;
-window.renderBomb = renderBomb;
-window.renderDraw = renderDraw;
-window.renderMafia = renderMafia;
-window.renderShip = renderShip;
-window.renderSpy = renderSpy;
-window.renderXO = renderXO;
-window.resetXO = resetXO;
-window.revealOv = revealOv;
-window.roleAr = roleAr;
-window.showQuizQ = showQuizQ;
-window.spinWheel = spinWheel;
-window.verifyCrush = verifyCrush;
-
-// ===== ربط الدوال بـ window =====
-  try { window.addGpaRow = addGpaRow; } catch(e) {}
-  try { window.calcGPA = calcGPA; } catch(e) {}
-  try { window.calcLove = calcLove; } catch(e) {}
-  try { window.calcSplit = calcSplit; } catch(e) {}
-  try { window.callHfSpace = callHfSpace; } catch(e) {}
-  try { window.copyRaw = copyRaw; } catch(e) {}
-  try { window.countText = countText; } catch(e) {}
-  try { window.decObj = decObj; } catch(e) {}
-  try { window.downloadQR = downloadQR; } catch(e) {}
-  try { window.encObj = encObj; } catch(e) {}
-  try { window.explodeBomb = explodeBomb; } catch(e) {}
-  try { window.finishQuiz = finishQuiz; } catch(e) {}
-  try { window.getChallenge = getChallenge; } catch(e) {}
-  try { window.handleLinks = handleLinks; } catch(e) {}
-  try { window.handleRtClick = handleRtClick; } catch(e) {}
-  try { window.initDr = initDr; } catch(e) {}
-  try { window.listenBomb = listenBomb; } catch(e) {}
-  try { window.listenDraw = listenDraw; } catch(e) {}
-  try { window.listenMafia = listenMafia; } catch(e) {}
-  try { window.listenShip = listenShip; } catch(e) {}
-  try { window.listenSpy = listenSpy; } catch(e) {}
-  try { window.makeCrushLink = makeCrushLink; } catch(e) {}
-  try { window.makeFancy = makeFancy; } catch(e) {}
-  try { window.makePass = makePass; } catch(e) {}
-  try { window.makePrank = makePrank; } catch(e) {}
-  try { window.makeQR = makeQR; } catch(e) {}
-  try { window.makeWA = makeWA; } catch(e) {}
-  try { window.moveRunBtn = moveRunBtn; } catch(e) {}
-  try { window.normAr = normAr; } catch(e) {}
-  try { window.playXO = playXO; } catch(e) {}
-  try { window.renderBomb = renderBomb; } catch(e) {}
-  try { window.renderDraw = renderDraw; } catch(e) {}
-  try { window.renderMafia = renderMafia; } catch(e) {}
-  try { window.renderShip = renderShip; } catch(e) {}
-  try { window.renderSpy = renderSpy; } catch(e) {}
-  try { window.renderXO = renderXO; } catch(e) {}
-  try { window.resetXO = resetXO; } catch(e) {}
-  try { window.revealOv = revealOv; } catch(e) {}
-  try { window.roleAr = roleAr; } catch(e) {}
-  try { window.showQuizQ = showQuizQ; } catch(e) {}
-  try { window.spinWheel = spinWheel; } catch(e) {}
-  try { window.verifyCrush = verifyCrush; } catch(e) {}
 </script>
 </body>
 </html>
