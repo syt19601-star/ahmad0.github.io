@@ -65,6 +65,8 @@ header, #home-view, .sec-view, #ad-container, footer { max-width: 100vw !importa
 html, body { max-width: 100% !important; overflow-x: hidden !important; position: relative !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 header, #home-view, .sec-view, #ad-container, footer { max-width: 100vw !important; box-sizing: border-box !important; }
 </style>
+<script src="./additions.js"></script>
+<script src="./wheel_fix.js"></script>
 </head>
 <body>
 <header style="padding:10px 3%;gap:6px;flex-wrap:wrap;">
@@ -573,7 +575,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
-window.app = app; window.auth = auth; window.db = db; window.provider = provider;
+window.db = db; window.auth = auth; window.provider = provider;
 let currentUser = null, chatUnsub = null, replyToObj = null, curMafiaCode = null, mafiaUnsub = null, curSpyCode = null, spyUnsub = null, curDrawCode = null, drawUnsub = null, curBombCode = null, bombUnsub = null, bombTick = null, curShipCode = null, shipUnsub = null, mySetupShips = new Array();
 
 
@@ -757,7 +759,6 @@ window.showNotifs = () => {
 };
 
 onAuthStateChanged(auth, (user) => {
-  window.currentUser = user;
   currentUser = user;
   const show = (id, v) => { let el = document.getElementById(id); if(el) el.style.display = v; };
   const hBtn = document.getElementById("auth-hdr-btn");
@@ -1416,6 +1417,17 @@ function copyRaw(txt,btn){ navigator.clipboard.writeText(txt); let o=btn.innerTe
 
 var sTag=document.createElement('script'); sTag.src='https://cdnjs.cloudflare.'+'com/ajax/libs/qrious/4.0.2/qrious.min.js'; document.head.appendChild(sTag);
 
+
+window.addEventListener("load", () => {
+  try {
+    const needed = ["makeFancy","addGpaRow","calcGPA","calcSplit","makeWA","makeQR","downloadQR","makePass","countText","makePrank","getChallenge","spinWheel","resetXO","handleRtClick","toggleTheme","goHome","openSection","openTab","copyRaw"];
+    needed.forEach(fn => {
+      if (typeof window[fn] !== "function" && typeof eval(fn) === "function") {
+        window[fn] = eval(fn);
+      }
+    });
+  } catch(e) { console.log(e); }
+});
 </script>
 </body>
 </html>
