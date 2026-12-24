@@ -173,3 +173,71 @@
 
   console.log("✅ notifications.js loaded");
 })();
+
+/* ===== ربط الإشعارات بأحداث الموقع ===== */
+window.addEventListener("load", () => {
+  // 1) مراقبة رسائل صارحني الجديدة
+  setTimeout(() => {
+    if (typeof window.loadMessages === "function") {
+      const origLoadMessages = window.loadMessages;
+      let lastMsgCount = parseInt(localStorage.getItem("ahmad_last_msg_count") || "0");
+
+      window.loadMessages = async function () {
+        await origLoadMessages();
+        // بعد التحميل، نحسب عدد الرسائل
+        setTimeout(() => {
+          const items = document.querySelectorAll("#messages-list .msg-item");
+          const currentCount = items.length;
+          if (currentCount > lastMsgCount && lastMsgCount > 0) {
+            const diff = currentCount - lastMsgCount;
+            window.sendSystemNotif(
+              "📩 رسالة مجهولة جديدة!",
+              "وصلك " + diff + " رسالة جديدة على صارحني"
+            );
+            window.showToast("📩 وصلك " + diff + " رسالة مجهولة جديدة!", "purple");
+          }
+          localStorage.setItem("ahmad_last_msg_count", currentCount.toString());
+        }, 500);
+      };
+    }
+  }, 3000);
+});
+
+// ملاحظة: عند تسجيل الدخول، نخزن العدد الحالي كبداية
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const items = document.querySelectorAll("#messages-list .msg-item");
+    if (items.length > 0 && !localStorage.getItem("ahmad_last_msg_count")) {
+      localStorage.setItem("ahmad_last_msg_count", items.length.toString());
+    }
+  }, 5000);
+});
+
+console.log("✅ Notification hooks loaded");
+
+/* ===== إشعار لما توصلك رسالة صارحني جديدة ===== */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    if (typeof window.loadMessages !== "function") return;
+    const orig = window.loadMessages;
+    let lastCount = parseInt(localStorage.getItem("ahmad_last_msg_count") || "0");
+
+    window.loadMessages = async function () {
+      await orig();
+      setTimeout(() => {
+        const items = document.querySelectorAll("#messages-list .msg-item");
+        const now = items.length;
+        if (now > lastCount && lastCount > 0) {
+          const diff = now - lastCount;
+          if (window.sendSystemNotif) {
+            window.sendSystemNotif("📩 رسالة مجهولة جديدة!", "وصلك " + diff + " رسالة على صارحني");
+          }
+          if (window.showToast) {
+            window.showToast("📩 وصلك " + diff + " رسالة مجهولة!", "purple");
+          }
+        }
+        localStorage.setItem("ahmad_last_msg_count", now.toString());
+      }, 500);
+    };
+  }, 3000);
+});
