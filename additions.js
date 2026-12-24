@@ -429,3 +429,44 @@ window.addEventListener("load", () => {
     document.cookie = "ahmad_nick_set=1; max-age=31536000; path=/";
   }
 });
+
+/* ===== تعويض دوال الألعاب الجماعية الناقصة ===== */
+
+// 1) لعبة XO
+window.createXoRoom = window.createXoRoom || function() {
+  alert("🎮 لعبة XO: جاري إنشاء الغرفة... (هذه نسخة تجريبية، قريباً نربطها بـ Firebase)");
+  // يمكنك هنا إضافة كود حقيقي لإنشاء غرفة إذا كان موجوداً في مكان آخر
+};
+
+window.joinXoRoom = window.joinXoRoom || function() {
+  alert("🎮 لعبة XO: جاري الانضمام للغرفة...");
+};
+
+// 2) لعبة السفن (Battleship)
+window.createShipRoom = window.createShipRoom || function() {
+  alert("🚢 معركة السفن: جاري إنشاء غرفة... (نسخة تجريبية)");
+};
+
+window.joinShipRoom = window.joinShipRoom || function() {
+  alert("🚢 معركة السفن: جاري الانضمام للغرفة...");
+};
+
+// 3) يمكنك إضافة باقي الألعاب هنا بنفس الطريقة
+window.createC4Room = window.createC4Room || function() { alert("🔴🟡 أربعة تربح: قريباً!"); };
+window.joinC4Room = window.joinC4Room || function() { alert("🔴🟡 أربعة تربح: قريباً!"); };
+window.createCodeRoom = window.createCodeRoom || function() { alert("🎯 كاسر الشيفرة: قريباً!"); };
+window.joinCodeRoom = window.joinCodeRoom || function() { alert("🎯 كاسر الشيفرة: قريباً!"); };
+window.createMemRoom = window.createMemRoom || function() { alert("🧠 تحدي الذاكرة: قريباً!"); };
+window.joinMemRoom = window.joinMemRoom || function() { alert("🧠 تحدي الذاكرة: قريباً!"); };
+window.createMineRoom = window.createMineRoom || function() { alert("💣 كاسحة الألغام: قريباً!"); };
+window.joinMineRoom = window.joinMineRoom || function() { alert("💣 كاسحة الألغام: قريباً!"); };
+window.createKnowRoom = window.createKnowRoom || function() { alert("💬 هل تعرفني: قريباً!"); };
+window.joinKnowRoom = window.joinKnowRoom || function() { alert("💬 هل تعرفني: قريباً!"); };
+window.createRpsRoom = window.createRpsRoom || function() { alert("✂️ حجر ورقة مقص: قريباً!"); };
+window.joinRpsRoom = window.joinRpsRoom || function() { alert("✂️ حجر ورقة مقص: قريباً!"); };
+window.createWcRoom = window.createWcRoom || function() { alert("🔠 الكلمات المتسلسلة: قريباً!"); };
+window.joinWcRoom = window.joinWcRoom || function() { alert("🔠 الكلمات المتسلسلة: قريباً!"); };
+window.createMathRoom = window.createMathRoom || function() { alert("🧮 سباق الرياضيات: قريباً!"); };
+window.joinMathRoom = window.joinMathRoom || function() { alert("🧮 سباق الرياضيات: قريباً!"); };
+
+console.log("✅ تم تعويض دوال الألعاب الجماعية");
