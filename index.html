@@ -573,6 +573,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+window.app = app; window.auth = auth; window.db = db; window.provider = provider;
 let currentUser = null, chatUnsub = null, replyToObj = null, curMafiaCode = null, mafiaUnsub = null, curSpyCode = null, spyUnsub = null, curDrawCode = null, drawUnsub = null, curBombCode = null, bombUnsub = null, bombTick = null, curShipCode = null, shipUnsub = null, mySetupShips = new Array();
 
 
@@ -756,6 +757,7 @@ window.showNotifs = () => {
 };
 
 onAuthStateChanged(auth, (user) => {
+  window.currentUser = user;
   currentUser = user;
   const show = (id, v) => { let el = document.getElementById(id); if(el) el.style.display = v; };
   const hBtn = document.getElementById("auth-hdr-btn");
